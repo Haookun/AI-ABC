@@ -3,3 +3,12 @@ archive/
 *.mp4
 *.mov
 *.tmp
+
+# Prevent accidental secret/key commits
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*secret*
+*credential*
