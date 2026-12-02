@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 工具入门第一课：以“汽车后市场与维修研究”为例打通所有 AI 核心名词</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f1f5fb;
+      --ink: #162033;
+      --ink-secondary: #3b4a62;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #1d5bd6;
+      --accent-soft: #eaf1ff;
+      --teal: #0f766e;
+      --teal-soft: #e6f6f4;
+      --amber: #b45309;
+      --amber-soft: #fef6e4;
+      --purple: #6d28d9;
+      --purple-soft: #f3efff;
+      --red: #b91c1c;
+      --red-soft: #fef2f2;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --radius: 14px;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+      font-size: 15.5px;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 272px minmax(0, 1fr);
+      max-width: 1340px;
+      margin: 0 auto;
+      gap: 28px;
+      padding: 24px 24px 80px;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      align-self: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 14px;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+    }
+
+    .sidebar-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.6px;
+      margin-bottom: 10px;
+      padding: 0 8px;
+    }
+
+    .toc-group { margin-bottom: 12px; }
+
+    .toc-link {
+      display: block;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .toc-link:hover { background: var(--surface-soft); color: var(--accent); text-decoration: none; }
+    .toc-link.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .toc-sub { padding-left: 18px; font-size: 12.5px; color: var(--muted); }
+
+    /* Main Content */
+    .main { display: flex; flex-direction: column; gap: 26px; min-width: 0; }
+
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #ebf3ff 100%);
+      border: 1px solid #d5e3ff;
+      border-radius: 18px;
+      padding: 36px 40px;
+      box-shadow: var(--shadow);
+    }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .badge.teal { background: var(--teal-soft); color: var(--teal); }
+    .badge.amber { background: var(--amber-soft); color: var(--amber); }
+
+    .hero h1 { font-size: 30px; line-height: 1.32; margin-bottom: 12px; }
+    .hero p { font-size: 15.6px; color: var(--ink-secondary); max-width: 840px; }
+
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 30px 34px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-kicker { font-size: 12.5px; font-weight: 700; color: var(--accent); margin-bottom: 6px; letter-spacing: 0.4px; }
+    .section h2 { font-size: 24px; line-height: 1.35; margin-bottom: 8px; }
+    .section-lead { color: var(--muted); margin-bottom: 20px; font-size: 15px; }
+
+    /* Interactive Tree Box */
+    .tree-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 22px 24px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14px;
+      line-height: 1.95;
+      overflow-x: auto;
+    }
+
+    .tree-hint {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      font-size: 12.8px;
+      color: #94a3b8;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tree-node {
+      color: #f8fafc;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+      transition: background 0.15s, color 0.15s;
+      display: inline-block;
+    }
+    .tree-node:hover { background: rgba(96, 165, 250, 0.25); color: #93c5fd; }
+    .tree-branch { color: #64748b; user-select: none; }
+    .tree-desc { color: #94a3b8; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+    .tree-new {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* Story Stage Cards */
+    .stage-list { display: flex; flex-direction: column; gap: 22px; }
+
+    .stage-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      background: #fcfdff;
+      scroll-margin-top: 24px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .stage-card.flash {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 91, 214, 0.15);
+    }
+
+    .stage-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stage-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 18.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .stage-idx {
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .pill {
+      font-size: 12.8px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .pill.teal { background: var(--teal-soft); color: var(--teal); }
+    .pill.amber { background: var(--amber-soft); color: var(--amber); }
+    .pill.purple { background: var(--purple-soft); color: var(--purple); }
+    .pill.red { background: var(--red-soft); color: var(--red); }
+
+    /* Story Problem Strip */
+    .story-bar {
+      background: #eef4ff;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 11px 15px;
+      font-size: 14.5px;
+      color: #16336d;
+      margin-bottom: 14px;
+    }
+
+    .story-bar.warn { background: var(--red-soft); border-left-color: var(--red); color: #7f1d1d; }
+    .story-bar.amber { background: var(--amber-soft); border-left-color: var(--amber); color: #5c3405; }
+    .story-bar.teal { background: var(--teal-soft); border-left-color: var(--teal); color: #114b46; }
+
+    .stage-card p { margin-bottom: 10px; color: var(--ink-secondary); }
+
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+
+    .mini-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 14px;
+    }
+
+    .mini-box h4 { font-size: 13.8px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+    .mini-box ul { padding-left: 18px; color: var(--ink-secondary); }
+    .mini-box li { margin-bottom: 4px; }
+
+    .callout {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      background: var(--amber-soft);
+      border-left: 4px solid var(--amber);
+      color: #5c3405;
+    }
+    .callout.blue { background: var(--accent-soft); border-left-color: var(--accent); color: #16336d; }
+    .callout.teal { background: var(--teal-soft); border-left-color: var(--teal); color: #114b46; }
+
+    /* Visual Diagrams & Animations */
+    .viz-box {
+      margin: 14px 0 8px;
+      background: #f8fafd;
+      border: 1px solid #dbe5f4;
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .viz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .viz-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .viz-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e0edff;
+      color: var(--accent);
+    }
+
+    .viz-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .viz-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .viz-btn:hover, .viz-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* Token + Probability Animation */
+    .token-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; align-items: center; }
+    .token-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .tk-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      animation: tkPop 3.6s ease-in-out infinite;
+    }
+    .tk-word { font-size: 13.5px; font-weight: 700; }
+    .tk-id { font-size: 10.5px; opacity: 0.75; font-family: ui-monospace, monospace; }
+    .tk-c1 { background: #e0edff; color: #1d4ed8; border-color: #bfdbfe; animation-delay: 0s; }
+    .tk-c2 { background: #e6f6f4; color: #0f766e; border-color: #99f6e4; animation-delay: 0.25s; }
+    .tk-c3 { background: #fef3c7; color: #b45309; border-color: #fde68a; animation-delay: 0.5s; }
+    .tk-c4 { background: #f3e8ff; color: #7e22ce; border-color: #e9d5ff; animation-delay: 0.75s; }
+    .tk-c5 { background: #fee2e2; color: #b91c1c; border-color: #fecaca; animation-delay: 1s; }
+
+    @keyframes tkPop {
+      0%, 100% { transform: translateY(0); }
+      15% { transform: translateY(-4px); box-shadow: 0 4px 10px rgba(29, 91, 214, 0.14); }
+      30% { transform: translateY(0); }
+    }
+
+    .prob-box { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; }
+    .prob-row { display: grid; grid-template-columns: 52px 1fr 38px; gap: 8px; align-items: center; margin-top: 6px; }
+    .prob-bar { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .prob-fill { height: 100%; background: var(--accent); border-radius: 999px; animation: barBreath 2.8s ease-in-out infinite; }
+    @keyframes barBreath { 0%, 100% { opacity: 0.85; } 50% { opacity: 1; } }
+
+    /* Context Desk Simulator */
+    .desk-stage { display: grid; grid-template-columns: 160px 1fr; gap: 12px; align-items: stretch; }
+    .desk-trash {
+      border: 1px dashed #f87171;
+      background: #fef2f2;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12px;
+      color: #991b1b;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 86px;
+    }
+    .desk-table {
+      border: 2px solid #93c5fd;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .desk-items { display: flex; flex-wrap: wrap; gap: 6px; min-height: 36px; align-items: center; }
+    .desk-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: #eaf1ff;
+      color: #1e40af;
+      animation: fadeSlideIn 0.3s ease;
+    }
+    .desk-chip.pdf { background: #fef3c7; color: #92400e; }
+    .desk-chip.ppt { background: #f3e8ff; color: #6d28d9; }
+    .desk-chip.dropped { background: #fee2e2; color: #991b1b; text-decoration: line-through; }
+    .desk-meter { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .desk-meter-fill { height: 100%; background: var(--accent); transition: width 0.35s ease, background 0.35s ease; }
+
+    @keyframes fadeSlideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+
+    /* SVG Flow Animations */
+    .dash-flow { stroke-dasharray: 7 6; animation: dashMove 1.4s linear infinite; }
+    .dash-flow-slow { stroke-dasharray: 8 6; animation: dashMove 2.2s linear infinite; }
+    @keyframes dashMove { to { stroke-dashoffset: -26; } }
+    .pulse-node { animation: nodePulse 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes nodePulse { 0%, 100% { opacity: 0.92; transform: scale(1); } 50% { opacity: 1; transform: scale(1.03); } }
+
+    /* Interactive Harness Guardrail Demo */
+    .guard-modal {
+      background: #172033;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+    .guard-alert { background: #1e293b; border: 1px solid #f59e0b; border-radius: 10px; padding: 14px 16px; }
+    .guard-btns { display: flex; gap: 10px; margin-top: 12px; }
+    .btn-ok { background: #16a34a; color: #fff; border: none; padding: 7px 16px; border-radius: 7px; font-weight: 700; cursor: pointer; font-size: 13px; }
+    .btn-no { background: #dc2626; color: #fff; border: none; padding: 7px 16px; border-radius: 7px; font-weight: 700; cursor: pointer; font-size: 13px; }
+    .guard-result { font-size: 13px; color: #cbd5e1; margin-top: 10px; min-height: 22px; }
+
+    /* 7-Layer Evolution Stack */
+    .stack { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+    .stack-row {
+      display: grid;
+      grid-template-columns: 245px 1fr;
+      gap: 14px;
+      align-items: center;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 580px; }
+    th, td { padding: 11px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--surface-soft); font-weight: 700; color: var(--ink); }
+    td.col-highlight { background: #f4f8ff; }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink-secondary);
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .step-list { display: grid; gap: 10px; margin-top: 10px; }
+    .step-item { display: flex; gap: 12px; align-items: flex-start; background: var(--surface-soft); padding: 11px 15px; border-radius: 10px; font-size: 14.2px; }
+    .step-num {
+      flex-shrink: 0; width: 23px; height: 23px; border-radius: 50%;
+      background: var(--accent); color: #fff; font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; margin-top: 2px;
+    }
+    .step-num.gray { background: #64748b; }
+
+    /* WorkBuddy Mockup & Simulator */
+    .wb-grid {
+      display: grid; grid-template-columns: 24% 44% 32%; gap: 12px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; margin: 14px 0;
+    }
+    .wb-col { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .wb-col-title { font-size: 14px; font-weight: 700; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    .wb-chip { font-size: 13px; background: #f8fafc; border: 1px solid var(--border); border-radius: 7px; padding: 7px 9px; color: var(--ink-secondary); }
+
+    .sim-shell { border: 1px solid #cbd5e1; border-radius: 12px; overflow: hidden; background: #fff; }
+    .sim-topbar { background: #172033; color: #e2e8f0; padding: 8px 14px; font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; }
+    .sim-dots { display: flex; gap: 6px; }
+    .sim-dot { width: 9px; height: 9px; border-radius: 50%; }
+    .sim-dot.r { background: #ef4444; } .sim-dot.y { background: #f59e0b; } .sim-dot.g { background: #22c55e; }
+    .sim-body { display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; padding: 14px; background: #f8fafc; }
+    .sim-chat, .sim-preview { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; min-height: 205px; display: flex; flex-direction: column; gap: 8px; }
+    .sim-msg { font-size: 13px; background: #eef4ff; color: #1e3a8a; padding: 8px 10px; border-radius: 8px; }
+    .sim-step { font-size: 12.5px; color: #64748b; padding: 5px 8px; border-radius: 6px; background: #f8fafc; border: 1px solid transparent; opacity: 0.35; transition: all 0.35s ease; }
+    .sim-step.done { opacity: 1; color: #0f766e; background: #e6f6f4; border-color: #99f6e4; font-weight: 600; }
+    .sim-file { border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; font-size: 12.5px; background: #f8fafc; opacity: 0.25; transform: translateY(6px); transition: all 0.4s ease; }
+    .sim-file.ready { opacity: 1; transform: translateY(0); background: #f0f9ff; border-color: #93c5fd; }
+
+    .demo-card { border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; background: #fcfdff; }
+    .demo-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+    .demo-prompt { background: #f1f5fa; border-radius: 8px; padding: 11px 14px; font-size: 14px; color: var(--ink); margin: 8px 0 0; border-left: 3px solid var(--accent); }
+    .copy-btn { border: 1px solid var(--border); background: #fff; color: var(--ink); padding: 5px 12px; border-radius: 6px; font-size: 12.5px; cursor: pointer; }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+    .ref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .ref-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: #f8fafc; font-size: 13.5px; }
+
+    /* Spacious Airy Overrides */
+    body { line-height: 1.88; font-size: 16px; }
+    .layout { max-width: 1380px; gap: 36px; padding: 36px 32px 110px; }
+    .main { gap: 42px; }
+    .hero { padding: 44px 48px; }
+    .section { padding: 42px 46px; }
+    .section-lead { margin-bottom: 28px; }
+    .stage-list { gap: 38px; }
+    .stage-card { padding: 32px 36px; }
+    .stage-top { margin-bottom: 18px; padding-bottom: 16px; }
+    .stage-card p { margin-bottom: 15px; }
+    .story-bar { padding: 14px 18px; margin-bottom: 20px; }
+    .detail-grid { gap: 20px; margin-top: 18px; }
+    .mini-box { padding: 18px 22px; }
+    .viz-box { margin: 22px 0 14px; padding: 22px 24px; }
+    .callout { margin-top: 18px; padding: 15px 18px; }
+
+    /* Realistic Simulated AI Tool Windows */
+    .ai-win {
+      margin: 20px 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .ai-win-bar {
+      background: #172033;
+      color: #e2e8f0;
+      padding: 10px 16px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ai-win-left { display: flex; align-items: center; gap: 10px; }
+
+    .ai-win-tag {
+      font-size: 11px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(147, 197, 253, 0.2);
+      color: #bfdbfe;
+      font-weight: 600;
+    }
+
+    .ai-win-tag.good { background: rgba(74, 222, 128, 0.2); color: #86efac; }
+    .ai-win-tag.warn { background: rgba(248, 113, 113, 0.22); color: #fca5a5; }
+
+    .ai-win-body {
+      padding: 20px 22px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .chat-row { display: flex; gap: 12px; align-items: flex-start; }
+    .chat-row.user { flex-direction: row-reverse; }
+
+    .chat-av {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .chat-av.u { background: #1d5bd6; color: #fff; }
+    .chat-av.a { background: #172033; color: #93c5fd; }
+
+    .chat-bubble {
+      max-width: 84%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .chat-row.user .chat-bubble {
+      background: #1d5bd6;
+      color: #ffffff;
+      border-top-right-radius: 4px;
+    }
+
+    .chat-row.ai .chat-bubble {
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #e2e8f0;
+      border-top-left-radius: 4px;
+    }
+
+    .chat-files { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+
+    .chat-file-pill {
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .tool-call-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.2px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: #eef4ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      margin-bottom: 8px;
+      margin-right: 6px;
+    }
+
+    .tool-call-pill.mcp {
+      background: #e6f6f4;
+      color: #0f766e;
+      border-color: #99f6e4;
+    }
+
+    .cite-chip {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 5px;
+      background: #fef3c7;
+      color: #92400e;
+      margin-left: 4px;
+    }
+
+    .ai-win-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin: 20px 0;
+    }
+
+    .ai-win-split .ai-win { margin: 0; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; padding: 20px 16px 64px; }
+      .sidebar { position: static; max-height: none; }
+      .detail-grid, .token-grid, .desk-stage, .guard-modal, .wb-grid, .sim-body, .ref-grid, .stack-row, .ai-win-split { grid-template-columns: 1fr; }
+      .hero, .section, .stage-card { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <!-- Sticky Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-title">培训手册目录</div>
+      <div class="toc-group">
+        <a class="toc-link active" href="#tree">零、全景知识树（点击跳转）</a>
+      </div>
+      <div class="toc-group">
+        <a class="toc-link" href="#story">一、案例主线：汽车后市场与维修研究</a>
+        <a class="toc-link toc-sub" href="#s1">第 1 关：LLM 与 Token（笼统回答）</a>
+        <a class="toc-link toc-sub" href="#s2">第 2 关：Prompt（把研究要求说清）</a>
+        <a class="toc-link toc-sub" href="#s3">第 3 关：Context / 窗口 / Memory（读文献与 PPT）</a>
+        <a class="toc-link toc-sub" href="#s4">第 4 关：RAG 知识库（调机构内部报告）</a>
+        <a class="toc-link toc-sub" href="#s5">第 5 关：联网工具 + ev-diagnosis-mcp</a>
+        <a class="toc-link toc-sub" href="#s6">第 6 关：Agent 与 CLI / 桌面工作台</a>
+        <a class="toc-link toc-sub" href="#s7">第 7 关：Skill 技能包与渐进式加载</a>
+        <a class="toc-link toc-sub" href="#s8">第 8 关：Harness 驾驭工程与定时自动化</a>
+      </div>
+      <div class="toc-group">
+        <a class="toc-link" href="#summary-stack">二、能力演进全景阶梯图</a>
+      </div>
+      <div class="toc-group">
+        <a class="toc-link" href="#compare">三、Web 对话 vs. Harness 工具</a>
+      </div>
+      <div class="toc-group">
+        <a class="toc-link" href="#workbuddy">四、免费案例：腾讯 WorkBuddy</a>
+      </div>
+      <div class="toc-group">
+        <a class="toc-link" href="#safety">五、安全底线与参考资料</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Hero -->
+      <header class="hero">
+        <div class="badges">
+          <span class="badge">内部 AI 入门培训 · 第一期</span>
+          <span class="badge teal">行业案例：汽车后市场与维修领域研究</span>
+          <span class="badge amber">循序渐进 + 动图演示 + WorkBuddy 免费实战</span>
+        </div>
+        <h1>AI 工具入门第一课：从“笼统问答”到“全自动行业研究助手”</h1>
+        <p>
+          LLM、Token、Prompt、RAG、MCP、CLI、Agent、Skill、Harness……这些词不是凭空冒出的黑话，而是<strong>在真实研究工作中每遇到一个卡点，就叠加上去的一层新能力</strong>。本手册以我们最熟悉的<strong>“汽车后市场与维修领域研究”</strong>为贯穿案例，带大家一步步看懂 AI 如何从“只会泛泛而谈”，升级到“联网查数 + 读内部报告与 PPT + 调用 <code>ev-diagnosis-mcp</code> 诊断维修数据 + 跑成每周定时自动化任务”。
+        </p>
+      </header>
+
+      <!-- Part 0: Expanded Knowledge Tree -->
+      <section class="section" id="tree">
+        <div class="section-kicker">PART 00 · 全景导航地图</div>
+        <h2>一张树状图看清所有名词的归属（点击可跳转）</h2>
+        <p class="section-lead">
+          所有概念都长在 <strong>LLM（大脑）</strong>这棵树上：上半部分管“听懂与记忆”，中间部分管“连网、连内部资料、连专业 MCP 工具”，下半部分管“自主交付、安全兜底与定时自动化”。
+        </p>
+
+        <div class="tree-box">
+          <div class="tree-hint">
+            <span>提示：点击下方任意名词，直接跳到对应的汽车后市场研究关卡与动图演示</span>
+            <span>绿色标签为 2026 年日常研究与办公中最常新增的高频概念</span>
+          </div>
+          <div><span class="tree-node" onclick="jumpTo('s1')">LLM</span> <span class="tree-desc">（大脑：大语言模型）</span></div>
+          <div><span class="tree-branch">├── </span><span class="tree-node" onclick="jumpTo('s1')">Token</span> <span class="tree-desc">（最小语言单位 / Token ID / 额度刻度）</span></div>
+          <div><span class="tree-branch">├── </span><span class="tree-node" onclick="jumpTo('s2')">Prompt</span> <span class="tree-desc">（输入指令 &amp; Prompt Engineering）</span></div>
+          <div><span class="tree-branch">│   ├── </span><span class="tree-node" onclick="jumpTo('s2')">System Prompt</span> <span class="tree-desc">（研究角色 / 口径规范 / 禁用红线）</span></div>
+          <div><span class="tree-branch">│   └── </span><span class="tree-node" onclick="jumpTo('s2')">User Prompt</span> <span class="tree-desc">（本次具体研究问题与输出格式）</span></div>
+          <div><span class="tree-branch">├── </span><span class="tree-node" onclick="jumpTo('s3')">Context</span> <span class="tree-desc">（记忆内容：多轮对话 + 手动上传的参考文献/PPT）</span></div>
+          <div><span class="tree-branch">├── </span><span class="tree-node" onclick="jumpTo('s3')">Context Window</span> <span class="tree-desc">（记忆容量：2026 主流达 200K–1M Token）</span></div>
+          <div><span class="tree-branch">│   └── </span><span class="tree-node" onclick="jumpTo('s3')">Memory</span> <span class="tree-desc">（压缩提炼后的长期研究偏好记忆）</span><span class="tree-new">2026 常用</span></div>
+          <div><span class="tree-branch">├── </span><span class="tree-node" onclick="jumpTo('s4')">RAG / 知识库</span> <span class="tree-desc">（外挂书架：检索机构内部历年调研报告）</span><span class="tree-new">研究高频</span></div>
+          <div><span class="tree-branch">│</span></div>
+          <div><span class="tree-branch">├── </span><span class="tree-node" onclick="jumpTo('s5')">Tool</span> <span class="tree-desc">（外部能力：联网搜索 + 专业数据接口）</span></div>
+          <div><span class="tree-branch">│   ├── </span><span class="tree-node" onclick="jumpTo('s5')">Function Calling</span> <span class="tree-desc">（函数调用：模型按格式发出工具调用指令）</span><span class="tree-new">原理衔接</span></div>
+          <div><span class="tree-branch">│   ├── </span><span class="tree-node" onclick="jumpTo('s5')">MCP</span> <span class="tree-desc">（工具接入标准：如接入 ev-diagnosis-mcp 维修诊断服务）</span></div>
+          <div><span class="tree-branch">│   └── </span><span class="tree-node" onclick="jumpTo('s6')">CLI</span> <span class="tree-desc">（命令行通道：批量处理本地文献、数据表与脚本）</span><span class="tree-new">2026 常用</span></div>
+          <div><span class="tree-branch">│</span></div>
+          <div><span class="tree-branch">└── </span><span class="tree-node" onclick="jumpTo('s6')">Agent</span> <span class="tree-desc">（自主执行系统：自己拆步骤、调工具、交付报告）</span></div>
+          <div><span class="tree-branch">    ├── </span><span class="tree-node" onclick="jumpTo('s7')">Agent Skill</span> <span class="tree-desc">（领域能力模块：沉淀成团队可复用的研究 SOP 技能包）</span></div>
+          <div><span class="tree-branch">    ├── </span><span class="tree-node" onclick="jumpTo('s8')">Harness</span> <span class="tree-desc">（驾驭工程 / 马具：权限控制、红线拦截、自动验收修复）</span><span class="tree-new">2026 核心</span></div>
+          <div><span class="tree-branch">    └── </span><span class="tree-node" onclick="jumpTo('s8')">Automation</span> <span class="tree-desc">（定时自动化任务：每周自动追踪产出监测简报）</span><span class="tree-new">终极提效</span></div>
+        </div>
+      </section>
+
+      <!-- Part 1: Step-by-Step Story -->
+      <section class="section" id="story">
+        <div class="section-kicker">PART 01 · 循序渐进主线</div>
+        <h2>以“汽车后市场与维修领域研究”为例，8 关打通所有 AI 能力</h2>
+        <p class="section-lead">
+          假设我们要启动一项<strong>“新能源汽车后市场与维修领域专题研究”</strong>。看看从打开对话框随口问第一句开始，每遇到一个研究卡点，AI 是怎么一层层叠加能力的。
+        </p>
+
+        <div class="stage-list">
+          <!-- Stage 1 -->
+          <article class="stage-card" id="s1">
+            <div class="stage-top">
+              <div class="stage-num"><span class="stage-idx">第 1 关</span> LLM（大语言模型）与 Token（词元）</div>
+              <span class="pill">起点：只能给出笼统的常识回答</span>
+            </div>
+            <div class="story-bar">
+              <strong>研究起步：</strong>刚接到课题，你打开 AI 对话窗口随口一问，看看通用大模型（LLM）默认会怎么回答：
+            </div>
+            <div class="ai-win">
+              <div class="ai-win-bar">
+                <div class="ai-win-left">
+                  <div class="sim-dots"><span class="sim-dot r"></span><span class="sim-dot y"></span><span class="sim-dot g"></span></div>
+                  <span>AI 对话窗口 · 纯大模型模式</span>
+                </div>
+                <span class="ai-win-tag warn">回答偏笼统</span>
+              </div>
+              <div class="ai-win-body">
+                <div class="chat-row user">
+                  <div class="chat-av u">我</div>
+                  <div class="chat-bubble">新能源汽车后市场与维修领域有什么趋势？</div>
+                </div>
+                <div class="chat-row ai">
+                  <div class="chat-av a">AI</div>
+                  <div class="chat-bubble">
+                    新能源汽车后市场正处于快速发展阶段，主要趋势包括：<br />
+                    1. <strong>保有量持续增长</strong>，带动售后维保需求扩大；<br />
+                    2. <strong>三电系统（电池、电机、电控）</strong>成为维修核心；<br />
+                    3. 传统汽修门店正在向新能源服务转型……<br />
+                    <span style="font-size:12.5px; color:#64748b;">（点评：听起来都对，但像百科科普，缺少具体维度，没法直接写进研究报告。）</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p>
+              这背后干活的是 <strong>LLM（大语言模型，AI 的“大脑”）</strong>，比如 DeepSeek、豆包、Kimi、通义千问、Claude、Gemini。它读懂你的话时，会先把中文切成一个个最小处理单元——<strong>Token（词元）</strong>（中文约 1 个汉字 ≈ 1–2 个 Token），每个 Token 对应一个数字编号（Token ID）。大脑通过概率计算，<strong>预测下一个最该接哪个 Token</strong>，像接龙一样拼出整段回答。
+            </p>
+            <div class="viz-box">
+              <div class="viz-header">
+                <div class="viz-title">动态原理：切分 Token → 赋予编号 → 概率接龙预测下一个词 <span class="viz-badge">动图</span></div>
+              </div>
+              <div class="token-grid">
+                <div>
+                  <div style="font-size:13px; color:var(--muted);">① 把研究提问切成 Token 并编上 ID：</div>
+                  <div class="token-row">
+                    <div class="tk-card tk-c1"><span class="tk-word">新能源</span><span class="tk-id">#18420</span></div>
+                    <div class="tk-card tk-c2"><span class="tk-word">汽车</span><span class="tk-id">#4219</span></div>
+                    <div class="tk-card tk-c3"><span class="tk-word">维修</span><span class="tk-id">#9631</span></div>
+                    <div class="tk-card tk-c4"><span class="tk-word">领域</span><span class="tk-id">#5102</span></div>
+                    <div class="tk-card tk-c5"><span class="tk-word">有什么</span><span class="tk-id">#4521</span></div>
+                    <div class="tk-card tk-c1"><span class="tk-word">趋势</span><span class="tk-id">#7784</span></div>
+                    <div class="tk-card tk-c2"><span class="tk-word">？</span><span class="tk-id">#11</span></div>
+                  </div>
+                </div>
+                <div class="prob-box">
+                  <div style="font-weight:700; color:var(--ink);">② 预测 “新能源维修重点是” 后面接什么：</div>
+                  <div class="prob-row"><strong>三电</strong><div class="prob-bar"><div class="prob-fill" style="width:84%;"></div></div><span>46%</span></div>
+                  <div class="prob-row"><span>电池</span><div class="prob-bar"><div class="prob-fill" style="width:45%; background:#64748b;"></div></div><span>24%</span></div>
+                  <div class="prob-row"><span>高压</span><div class="prob-bar"><div class="prob-fill" style="width:32%; background:#94a3b8;"></div></div><span>17%</span></div>
+                  <div class="prob-row"><span>诊断</span><div class="prob-bar"><div class="prob-fill" style="width:24%; background:#cbd5e1;"></div></div><span>13%</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="callout blue">
+              <strong>为什么日常要关心 Token？</strong> 额度消耗、积分计费和单次能读多少文献，全按 Token 算。一份 5,000 字的研究简报大约占 7,000–9,000 Token。
+            </div>
+          </article>
+
+          <!-- Stage 2 -->
+          <article class="stage-card" id="s2">
+            <div class="stage-top">
+              <div class="stage-num"><span class="stage-idx">第 2 关</span> Prompt（系统与用户提示词）与 Prompt Engineering</div>
+              <span class="pill">卡点：回答太像百科科普，无法写进调研提纲</span>
+            </div>
+            <div class="story-bar amber">
+              <strong>遇到卡点：</strong>第 1 关的回答太像百科科普。把需求说清楚（设定角色 + 明确维度 + 限定字数与格式），对比一下同一个 AI 的回答效果：
+            </div>
+            <div class="ai-win-split">
+              <div class="ai-win">
+                <div class="ai-win-bar">
+                  <div class="ai-win-left"><div class="sim-dots"><span class="sim-dot r"></span><span class="sim-dot y"></span><span class="sim-dot g"></span></div><span>随口提问（模糊 Prompt）</span></div>
+                  <span class="ai-win-tag warn">泛泛而谈</span>
+                </div>
+                <div class="ai-win-body">
+                  <div class="chat-row user"><div class="chat-av u">我</div><div class="chat-bubble">帮我写一份新能源车维修调研提纲。</div></div>
+                  <div class="chat-row ai"><div class="chat-av a">AI</div><div class="chat-bubble">一、市场背景<br />二、行业现状<br />三、存在问题<br />四、未来展望<br /><span style="font-size:12px; color:#64748b;">（太宽泛，套在任何行业都成立）</span></div></div>
+                </div>
+              </div>
+              <div class="ai-win">
+                <div class="ai-win-bar">
+                  <div class="ai-win-left"><div class="sim-dots"><span class="sim-dot r"></span><span class="sim-dot y"></span><span class="sim-dot g"></span></div><span>结构化提问（System + User Prompt）</span></div>
+                  <span class="ai-win-tag good">立刻可用</span>
+                </div>
+                <div class="ai-win-body">
+                  <div class="chat-row user"><div class="chat-av u">我</div><div class="chat-bubble">按①三电技术门槛、②独立门店转型难点、③配件授权与维修成本三个维度，列一份 500 字内企业访谈提纲，语气客观平实。</div></div>
+                  <div class="chat-row ai"><div class="chat-av a">AI</div><div class="chat-bubble"><strong>1. 三电技术与资质：</strong>高压作业持证比例、专用诊断设备投入成本；<br /><strong>2. 独立门店转型：</strong>进厂台次结构、主机厂质保期外流客源占比；<br /><strong>3. 配件与成本：</strong>电池包模组级维修可行性、工时定价机制。</div></div>
+                </div>
+              </div>
+            </div>
+            <p>
+              发给 AI 的指令叫 <strong>Prompt（提示词）</strong>，把研究需求讲清楚的方法叫 <strong>Prompt Engineering（提示词工程）</strong>。在工具里它分成两层：
+            </p>
+            <div class="detail-grid">
+              <div class="mini-box">
+                <h4>System Prompt（系统提示词 = 角色与研究红线）</h4>
+                <ul>
+                  <li>像<strong>机构研究员的岗位规范</strong>，配置一次长期生效。</li>
+                  <li><strong>示例</strong>：“你是新能源汽车产业研究员，语言客观平实，不使用夸张形容词；所有结论须区分事实与推测，严禁编造具体统计数字。”</li>
+                </ul>
+              </div>
+              <div class="mini-box">
+                <h4>User Prompt（用户提示词 = 本次具体任务）</h4>
+                <ul>
+                  <li>写清 4 要素：<strong>背景 + 分析维度 + 输出格式 + 边界限制</strong>。</li>
+                  <li><strong>示例</strong>：“围绕新能源车后市场，请从①三电维修技术门槛、②独立售后门店转型痛点、③配件授权与维修成本三个维度，输出一份 600 字以内的调研访谈提纲。”</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Stage 3 -->
+          <article class="stage-card" id="s3">
+            <div class="stage-top">
+              <div class="stage-num"><span class="stage-idx">第 3 关</span> Context、Context Window 与 Memory（读上传的参考文献与 PPT）</div>
+              <span class="pill">卡点：多轮追问 + 塞入多份文献与 PPT，AI 开始遗忘开头要求</span>
+            </div>
+            <div class="story-bar">
+              <strong>研究深入：</strong>你继续补充地区限制，并<strong>手动上传了参考文献 PDF 和去年课题汇报 PPT</strong>。系统会把前序对话和附件打包发给模型（Context）；但文件越传越多，超过“桌子面积”（Context Window）时，最早的要求就会被挤掉！
+            </div>
+            <div class="ai-win">
+              <div class="ai-win-bar">
+                <div class="ai-win-left"><div class="sim-dots"><span class="sim-dot r"></span><span class="sim-dot y"></span><span class="sim-dot g"></span></div><span>AI 对话窗口 · 多轮追问 + 手动上传资料</span></div>
+                <span class="ai-win-tag">Context 上下文打包</span>
+              </div>
+              <div class="ai-win-body">
+                <div class="chat-row user">
+                  <div class="chat-av u">我</div>
+                  <div class="chat-bubble">
+                    <div class="chat-files"><span class="chat-file-pill">📄 2025三电维修参考文献.pdf</span><span class="chat-file-pill">📊 去年售后课题汇报.pptx</span></div>
+                    重点聚焦深圳及大湾区，排除纯燃油车常规保养，请结合我刚上传的文献和 PPT 补充关键数据。
+                  </div>
+                </div>
+                <div class="chat-row ai">
+                  <div class="chat-av a">AI</div>
+                  <div class="chat-bubble">收到，已结合您上传的 2 份材料与前文“三电成本”维度进行补充：根据《去年售后课题汇报》第 9 页，深圳独立售后门店最突出的瓶颈集中在电池包检测设备投入与原厂诊断授权……</div>
+                </div>
+              </div>
+            </div>
+            <p>
+              为了不让 AI 失忆，系统会把前序对话里的关键约束压缩成精炼标签长期保留，这就是 <strong>Memory（记忆）</strong>；同时，2026 年主流模型的“桌子面积”也已大幅扩容：
+            </p>
+
+            <!-- Memory Compression Visual -->
+            <div class="viz-box">
+              <div class="viz-header">
+                <div class="viz-title">动态示意：把多轮研究要求压缩成 Memory（长期记忆标签） <span class="viz-badge">动图</span></div>
+              </div>
+              <svg viewBox="0 0 860 135" width="100%" height="132" role="img" aria-label="研究对话压缩为Memory动图">
+                <rect x="10" y="12" width="295" height="110" rx="10" fill="#f1f5fa" stroke="#cbd5e1" />
+                <text x="24" y="33" font-size="12.5" font-weight="700" fill="#475569">原始多轮研究对话（Context）</text>
+                <text x="24" y="55" font-size="11.5" fill="#64748b">• “研究新能源车后市场与维修领域”</text>
+                <text x="24" y="75" font-size="11.5" fill="#64748b">• “重点聚焦深圳及大湾区案例”</text>
+                <text x="24" y="95" font-size="11.5" fill="#64748b">• “排除传统燃油车常规保养内容”</text>
+                <text x="24" y="114" font-size="11.5" fill="#64748b">• “报告语言保持客观平实，不编数据”</text>
+                <line x1="308" y1="67" x2="408" y2="67" stroke="#1d5bd6" stroke-width="2.4" class="dash-flow" />
+                <rect x="320" y="42" width="76" height="20" rx="99" fill="#e0edff" />
+                <text x="358" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#1d5bd6">压缩提炼</text>
+                <rect x="414" y="12" width="436" height="110" rx="10" fill="#eef4ff" stroke="#93c5fd" class="pulse-node" />
+                <text x="430" y="34" font-size="13" font-weight="700" fill="#1d4ed8">Memory（长期记忆：省空间、下次开新任务依然记得）</text>
+                <rect x="430" y="48" width="128" height="26" rx="13" fill="#fff" stroke="#93c5fd" /><text x="494" y="65" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a8a">新能源三电维修</text>
+                <rect x="566" y="48" width="120" height="26" rx="13" fill="#fff" stroke="#93c5fd" /><text x="626" y="65" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a8a">深圳 / 大湾区</text>
+                <rect x="694" y="48" width="132" height="26" rx="13" fill="#fff" stroke="#93c5fd" /><text x="760" y="65" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a8a">排除纯燃油保养</text>
+                <rect x="430" y="84" width="146" height="26" rx="13" fill="#fff" stroke="#93c5fd" /><text x="503" y="101" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a8a">客观平实研究风格</text>
+                <rect x="584" y="84" width="136" height="26" rx="13" fill="#fff" stroke="#93c5fd" /><text x="652" y="101" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a8a">严禁编造数据</text>
+              </svg>
+            </div>
+
+            <!-- Interactive Context Window Desk -->
+            <div class="viz-box">
+              <div class="viz-header">
+                <div class="viz-title">互动演示：不断上传参考文献和 PPT 后，“会议桌”会怎样？ <span class="viz-badge">可点击演示</span></div>
+                <div class="viz-controls">
+                  <button class="viz-btn active" id="btnDeskSmall" onclick="setDeskMode('small')">小桌子 (16K)</button>
+                  <button class="viz-btn" id="btnDeskBig" onclick="setDeskMode('big')">2026 大桌子 (1M)</button>
+                  <button class="viz-btn" onclick="addDeskItem('chat')">＋ 追问一轮 (4K)</button>
+                  <button class="viz-btn" onclick="addDeskItem('pdf')">＋ 传文献PDF (8K)</button>
+                  <button class="viz-btn" onclick="addDeskItem('ppt')">＋ 传汇报PPT (6K)</button>
+                  <button class="viz-btn" onclick="resetDesk()">重置</button>
+                </div>
+              </div>
+              <div class="desk-stage">
+                <div class="desk-trash">
+                  <strong>被挤出桌外（失忆）</strong>
+                  <div id="deskDropped" style="display:flex; flex-wrap:wrap; gap:4px;"><span style="color:#b91c1c; opacity:0.7;">暂无遗忘</span></div>
+                </div>
+                <div class="desk-table">
+                  <div style="display:flex; justify-content:space-between; font-size:12.5px; color:var(--ink-secondary);">
+                    <strong id="deskLabel">当前桌面：早期/免费网页版 (上限 16K Token)</strong>
+                    <span id="deskUsage">已用 4K / 16K</span>
+                  </div>
+                  <div class="desk-items" id="deskItems"></div>
+                  <div class="desk-meter"><div class="desk-meter-fill" id="deskFill" style="width: 25%;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>2026 主流模型上下文容量参考</th><th>官方标称容量</th><th>在课题研究中的直观感受</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Google Gemini 系列</strong>（<a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/long-context" target="_blank">官方文档</a>）</td>
+                    <td>标配 <strong>1M（100 万）Token</strong></td>
+                    <td>约 60–80 万汉字，可一次放入几十篇参考文献 + 多份 PPT</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Anthropic Claude 系列</strong>（<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank">官方文档</a>）</td>
+                    <td><strong>200K – 1M Token</strong>（4.6+ 正式支持 1M）</td>
+                    <td>可覆盖整套调研报告、访谈记录与行业政策合集</td>
+                  </tr>
+                  <tr>
+                    <td><strong>国产大模型（DeepSeek / Kimi 等）</strong>（<a href="https://intl.cloud.baidu.com/zh/article/8803919" target="_blank">2026 报道</a>）</td>
+                    <td>进入 <strong>1M 百万上下文原生时代</strong></td>
+                    <td>单次可处理约 300 页长文；但注意免费网页版实际限制往往更小</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Stage 4 -->
+          <article class="stage-card" id="s4">
+            <div class="stage-top">
+              <div class="stage-num"><span class="stage-idx">第 4 关</span> RAG（检索增强生成 / 机构内部知识库）</div>
+              <span class="pill teal">卡点：手动传文件太麻烦，AI 也看不到机构历年内部调研报告</span>
+            </div>
+            <div class="story-bar warn">
+              <strong>遇到卡点：</strong>机构过去几年积累了几十份内部调研报告和企业访谈纪要，不可能每次手动上传。对比一下“没有知识库”和“接入 RAG 知识库”的对话画面：
+            </div>
+            <div class="ai-win-split">
+              <div class="ai-win">
+                <div class="ai-win-bar">
+                  <div class="ai-win-left"><div class="sim-dots"><span class="sim-dot r"></span><span class="sim-dot y"></span><span class="sim-dot g"></span></div><span>未接入 RAG（通用模型）</span></div>
+                  <span class="ai-win-tag warn">看不到内部报告</span>
+                </div>
+                <div class="ai-win-body">
+                  <div class="chat-row user"><div class="chat-av u">我</div><div class="chat-bubble">对比我们机构 2024 和 2025 年访谈的深圳维修厂，三电维修痛点有什么变化？</div></div>
+                  <div class="chat-row ai"><div class="chat-av a">AI</div><div class="chat-bubble">抱歉，我无法访问您机构内部的调研报告和访谈纪要。请您先将相关文件整理并粘贴给我……</div></div>
+                </div>
+              </div>
+              <div class="ai-win">
+                <div class="ai-win-bar">
+                  <div class="ai-win-left"><div class="sim-dots"><span class="sim-dot r"></span><span class="sim-dot y"></span><span class="sim-dot g"></span></div><span>接入机构知识库（RAG 开启）</span></div>
+                  <span class="ai-win-tag good">精准引用原文</span>
+                </div>
+                <div class="ai-win-body">
+                  <div class="chat-row user"><div class="chat-av u">我</div><div class="chat-bubble">对比我们机构 2024 和 2025 年访谈的深圳维修厂，三电维修痛点有什么变化？</div></div>
+                  <div class="chat-row ai"><div class="chat-av a">AI</div><div class="chat-bubble"><div class="tool-call-pill">📚 已检索机构知识库 · 命中 3 处原文片段</div><br />2024 年企业普遍反映“高压电工持证人员紧缺”<span class="cite-chip">2024调研报告 P14</span>；到 2025 年，痛点已明显转向“电池包过保后的模组级检测与原厂加密诊断权限”<span class="cite-chip">2025访谈纪要 #07</span>。</div></div>
+                </div>
+              </div>
+            </div>
+            <p>
+              <strong>RAG（检索增强生成 / 知识库）</strong>就是给 AI 建一座<strong>“机构专属参考书架”</strong>：提前把内部调研报告、访谈纪要、历史 PPT 切片存进知识库（如<strong>腾讯 ima 知识库</strong>、<strong>Google NotebookLM</strong>、飞书知识库）。每次提问时，系统先快速翻出最相关的原文片段，拼接到问题旁边再交给大脑总结——既不用每次手动上传，又能附带出处、大幅减少瞎编。
+            </p>
+            <div class="viz-box">
+              <div class="viz-header">
+                <div class="viz-title">动态图解：RAG 如何让 AI “翻着机构内部调研报告作答” <span class="viz-badge">动图</span></div>
+              </div>
+              <svg viewBox="0 0 860 150" width="100%" height="145" role="img" aria-label="机构知识库RAG流程图">
+                <rect x="10" y="34" width="155" height="82" rx="10" fill="#eef4ff" stroke="#1d5bd6" stroke-width="1.6" />
+                <text x="87" y="66" text-anchor="middle" font-size="13.5" font-weight="700" fill="#162033">① 研究员提问</text>
+                <text x="87" y="90" text-anchor="middle" font-size="11.5" fill="#52607a">“去年访谈的维修痛点？”</text>
+                <line x1="167" y1="75" x2="216" y2="75" stroke="#1d5bd6" stroke-width="2.2" class="dash-flow" />
+                <rect x="220" y="14" width="205" height="122" rx="10" fill="#e6f6f4" stroke="#0f766e" stroke-width="1.6" />
+                <text x="322" y="37" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">② 机构内部知识库检索</text>
+                <rect x="234" y="49" width="177" height="22" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" class="pulse-node" />
+                <text x="322" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">✓ 命中：2025售后调研报告.pdf</text>
+                <rect x="234" y="77" width="177" height="20" rx="5" fill="#fff" stroke="#99f6e4" />
+                <text x="322" y="91" text-anchor="middle" font-size="11" fill="#64748b">✓ 命中：维修企业访谈纪要.docx</text>
+                <rect x="234" y="103" width="177" height="20" rx="5" fill="#fff" stroke="#99f6e4" />
+                <text x="322" y="117" text-anchor="middle" font-size="11" fill="#64748b">历年课题汇报 PPT 归档</text>
+                <line x1="428" y1="75" x2="474" y2="75" stroke="#0f766e" stroke-width="2.2" class="dash-flow" />
+                <rect x="478" y="34" width="146" height="82" rx="10" fill="#172033" />
+                <text x="551" y="66" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff">③ 拼接喂给大脑</text>
+                <text x="551" y="90" text-anchor="middle" font-size="11.5" fill="#93c5fd">问题 + 内部原文片段</text>
+                <line x1="628" y1="75" x2="680" y2="75" stroke="#1d5bd6" stroke-width="2.2" class="dash-flow" />
+                <rect x="684" y="34" width="166" height="82" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6" />
+                <text x="767" y="66" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534">④ 有据可查的结论</text>
+                <text x="767" y="90" text-anchor="middle" font-size="11.5" fill="#15803d">直接引用机构内部一手材料</text>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Stage 5 -->
+          <article class="stage-card" id="s5">
+            <div class="stage-top">
+              <div class="stage-num"><span class="stage-idx">第 5 关</span> Tool（联网搜索 / Function Calling）与 MCP（接入 ev-diagnosis-mcp）</div>
+              <span class="pill teal">卡点：既缺最新网络数据，又缺专业新能源维修诊断库</span>
+            </div>
+            <div class="story-bar warn">
+              <strong>遇到卡点：</strong>研究需要“最新网络数据”以及“专业三电故障码与维修成本库”。接入联网搜索与 <strong>ev-diagnosis-mcp</strong> 后，对话窗口里会真实出现工具调用过程：
+            </div>
+            <div class="ai-win">
+              <div class="ai-win-bar">
+                <div class="ai-win-left"><div class="sim-dots"><span class="sim-dot r"></span><span class="sim-dot y"></span><span class="sim-dot g"></span></div><span>AI 工作台 · 已连接：联网检索 + ev-diagnosis-mcp</span></div>
+                <span class="ai-win-tag good">MCP 工具实操调用</span>
+              </div>
+              <div class="ai-win-body">
+                <div class="chat-row user">
+                  <div class="chat-av u">我</div>
+                  <div class="chat-bubble">查一下 2026 年最新新能源售后相关政策动态，并帮我核对高压绝缘故障码 P0AA6 的可能原因排序和维修费用等级，写进报告的典型案例段。</div>
+                </div>
+                <div class="chat-row ai">
+                  <div class="chat-av a">AI</div>
+                  <div class="chat-bubble">
+                    <div>
+                      <span class="tool-call-pill">🌐 调用工具：联网搜索（2026 新能源汽车售后政策）</span>
+                      <span class="tool-call-pill mcp">🔧 调用 MCP：ev-diagnosis-mcp → 故障码 P0AA6 诊断与费用评估</span>
+                    </div>
+                    已获取实时结果：<br />
+                    <strong>1. 最新网情：</strong>2026 年多地持续推进新能源维修信息公开与动力电池检测规范落地。<br />
+                    <strong>2. 典型故障实证（来源 ev-diagnosis-mcp）：</strong>故障码 <code>P0AA6</code>（高压系统绝缘故障）按可能性排序依次为：① 高压线束/接插件受潮老化、② 电池包内部电芯/模组漏液、③ 空调压缩机或 PTC 加热器绝缘下降；对应维修费用等级从中度（线束排查）到高昂（拆包维修）不等，直接印证了独立门店“检测难、报价难”的核心痛点。
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p>
+              这时候就需要给大脑装上 <strong>Tool（外部工具）</strong>，通过 <strong>Function Calling（函数调用）</strong>让模型发出调用指令，再借助 <strong>MCP（Model Context Protocol，AI 界的 USB-C 统一接口）</strong>把各类外部服务标准接入（参考 <a href="https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro" target="_blank">MCP 官方简介</a>）。
+            </p>
+            <div class="detail-grid">
+              <div class="mini-box">
+                <h4>Function Calling vs. MCP 一句话分清</h4>
+                <ul>
+                  <li><strong>Function Calling（函数调用）</strong>：让大模型学会按约定格式<strong>“喊工具干活”</strong>（例如发出“联网搜索 2026 新能源售后政策”的指令）。</li>
+                  <li><strong>MCP（统一接口协议）</strong>：让所有外部工具都长成<strong>同一个 USB-C 插口</strong>，任何支持 MCP 的 AI 工具（如 WorkBuddy、Claude）插上就能直接用，不再重复写适配代码。</li>
+                </ul>
+              </div>
+              <div class="mini-box" style="background:#f0fdf4; border-color:#86efac;">
+                <h4>真实行业案例：<a href="https://mcpservers.org/servers/1ouxilisi/ev-diagnosis-mcp" target="_blank">Ev Diagnosis MCP Server（ev-diagnosis-mcp）</a></h4>
+                <ul>
+                  <li>一款开源的<strong>新能源汽车维修诊断 MCP 服务</strong>，专门给 AI 补上通用大模型里缺乏的中文维修专业数据。</li>
+                  <li>接入后（仅需标准配置 <code>npx -y ev-diagnosis-mcp</code>），AI 就能直接调用它完成：<strong>① 故障码查询</strong>、<strong>② 按可能性排序的结构化病因诊断</strong>、<strong>③ 维修费用等级评估</strong>。</li>
+                </ul>
+              </div>
+            </div>
+            <div class="viz-box">
+              <div class="viz-header">
+                <div class="viz-title">动态图解：通过 MCP 扩展坞，一键接通“联网搜索 + 内部知识库 + ev-diagnosis-mcp” <span class="viz-badge">动图</span></div>
+              </div>
+              <svg viewBox="0 0 860 190" width="100%" height="186" role="img" aria-label="MCP接入ev-diagnosis-mcp动图">
+                <rect x="8" y="8" width="350" height="174" rx="12" fill="#fff5f5" stroke="#fecaca" />
+                <text x="183" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">以前：各自为战，专业数据进不了 AI</text>
+                <rect x="22" y="50" width="90" height="32" rx="7" fill="#fff" stroke="#fca5a5" /><text x="67" y="71" text-anchor="middle" font-size="12" fill="#334155">AI 工具 A</text>
+                <rect x="22" y="94" width="90" height="32" rx="7" fill="#fff" stroke="#fca5a5" /><text x="67" y="115" text-anchor="middle" font-size="12" fill="#334155">AI 工具 B</text>
+                <rect x="22" y="138" width="90" height="32" rx="7" fill="#fff" stroke="#fca5a5" /><text x="67" y="159" text-anchor="middle" font-size="12" fill="#334155">AI 工具 C</text>
+                <rect x="236" y="50" width="108" height="32" rx="7" fill="#fff" stroke="#fca5a5" /><text x="290" y="71" text-anchor="middle" font-size="11.5" fill="#334155">实时网络数据</text>
+                <rect x="236" y="94" width="108" height="32" rx="7" fill="#fff" stroke="#fca5a5" /><text x="290" y="115" text-anchor="middle" font-size="11.5" fill="#334155">机构内部报告</text>
+                <rect x="236" y="138" width="108" height="32" rx="7" fill="#fff" stroke="#fca5a5" /><text x="290" y="159" text-anchor="middle" font-size="11.5" fill="#334155">维修故障诊断库</text>
+                <g stroke="#ef4444" stroke-opacity="0.45" stroke-width="1.4">
+                  <line x1="112" y1="66" x2="236" y2="66" /><line x1="112" y1="66" x2="236" y2="110" /><line x1="112" y1="66" x2="236" y2="154" />
+                  <line x1="112" y1="110" x2="236" y2="66" /><line x1="112" y1="110" x2="236" y2="110" /><line x1="112" y1="110" x2="236" y2="154" />
+                  <line x1="112" y1="154" x2="236" y2="66" /><line x1="112" y1="154" x2="236" y2="110" /><line x1="112" y1="154" x2="236" y2="154" />
+                </g>
+
+                <rect x="382" y="8" width="470" height="174" rx="12" fill="#eef6ff" stroke="#93c5fd" />
+                <text x="617" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">现在：MCP 统一接口（插上即用，专业能力瞬间补齐）</text>
+                <rect x="398" y="48" width="104" height="32" rx="7" fill="#fff" stroke="#93c5fd" /><text x="450" y="69" text-anchor="middle" font-size="12" font-weight="600" fill="#162033">WorkBuddy</text>
+                <rect x="398" y="92" width="104" height="32" rx="7" fill="#fff" stroke="#93c5fd" /><text x="450" y="113" text-anchor="middle" font-size="12" font-weight="600" fill="#162033">Claude</text>
+                <rect x="398" y="136" width="104" height="32" rx="7" fill="#fff" stroke="#93c5fd" /><text x="450" y="157" text-anchor="middle" font-size="12" font-weight="600" fill="#162033">其他客户端</text>
+                <rect x="550" y="50" width="90" height="110" rx="10" fill="#1d5bd6" class="pulse-node" />
+                <text x="595" y="96" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">MCP</text>
+                <text x="595" y="116" text-anchor="middle" font-size="11" fill="#dbeafe">USB-C 标准</text>
+                <text x="595" y="134" text-anchor="middle" font-size="11" fill="#dbeafe">连接器</text>
+                <rect x="688" y="46" width="148" height="32" rx="7" fill="#fff" stroke="#6ee7b7" /><text x="762" y="67" text-anchor="middle" font-size="11.5" fill="#0f766e">联网检索（最新政策/数据）</text>
+                <rect x="688" y="90" width="148" height="32" rx="7" fill="#fff" stroke="#6ee7b7" /><text x="762" y="111" text-anchor="middle" font-size="11.5" fill="#0f766e">机构知识库 / 腾讯文档</text>
+                <rect x="688" y="134" width="148" height="36" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" /><text x="762" y="150" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">ev-diagnosis-mcp</text><text x="762" y="164" text-anchor="middle" font-size="10" fill="#15803d">故障码 · 病因排序 · 费用等级</text>
+                <g stroke="#1d5bd6" stroke-width="2.2" class="dash-flow">
+                  <line x1="502" y1="64" x2="550" y2="92" /><line x1="502" y1="108" x2="550" y2="108" /><line x1="502" y1="152" x2="550" y2="122" />
+                </g>
+                <g stroke="#0f766e" stroke-width="2.2" class="dash-flow">
+                  <line x1="640" y1="92" x2="688" y2="62" /><line x1="640" y1="108" x2="688" y2="106" /><line x1="640" y1="122" x2="688" y2="152" />
+                </g>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Stage 6 -->
+          <article class="stage-card" id="s6">
+            <div class="stage-top">
+              <div class="stage-num"><span class="stage-idx">第 6 关</span> Agent（智能体）与三大产品形态（网页 / CLI / 桌面工作台）</div>
+              <span class="pill purple">卡点：自己一步步催着查资料、调接口、拼报告太耗时</span>
+            </div>
+            <div class="story-bar amber">
+              <strong>遇到卡点：</strong>现在能联网、能查内部报告、能读本地文献与 PPT、还能调 <code>ev-diagnosis-mcp</code>——但如果每一步都要你手动指挥，一天下来还是累得够呛。能不能只下达一句总目标，让 AI 自己把整套流程跑完？
+            </div>
+            <p>
+              这就是 <strong>Agent（智能体）</strong>：接到研究目标后，自己<strong>拆解步骤 → 联网检索最新行业数据 → 检索机构知识库 → 批量读取本地文献和 PPT → 调用 <code>ev-diagnosis-mcp</code> 核对典型故障与维修费用等级 → 汇总输出报告与表格</strong>。
+            </p>
+            <p>
+              其中后台常会用到 <strong>CLI（命令行界面）</strong>来批量读文件、做数据清洗和格式转换（对 AI 而言比模拟点鼠标快十倍）；非技术同事不用学敲命令，直接用封装好界面的<strong>桌面智能体工作台</strong>即可：
+            </p>
+
+            <!-- 5-Axis Radar Visual + 3 Forms -->
+            <div class="viz-box">
+              <div class="viz-header">
+                <div class="viz-title">五维能力图解：网页对话 vs. CLI 命令行 vs. 桌面智能体工作台 <span class="viz-badge">图示对比</span></div>
+              </div>
+              <div class="detail-grid" style="align-items: center; margin-top: 0;">
+                <svg viewBox="0 0 360 250" width="100%" height="235" role="img" aria-label="三类Agent形态五维能力雷达图">
+                  <polygon points="180,30 275,98 238,208 122,208 85,98" fill="none" stroke="#cbd5e1" stroke-width="1" />
+                  <polygon points="180,62 246,109 221,185 139,185 114,109" fill="none" stroke="#e2e8f0" stroke-width="1" />
+                  <polygon points="180,94 218,121 203,162 157,162 142,121" fill="none" stroke="#e2e8f0" stroke-width="1" />
+                  <line x1="180" y1="125" x2="180" y2="30" stroke="#cbd5e1" />
+                  <line x1="180" y1="125" x2="275" y2="98" stroke="#cbd5e1" />
+                  <line x1="180" y1="125" x2="238" y2="208" stroke="#cbd5e1" />
+                  <line x1="180" y1="125" x2="122" y2="208" stroke="#cbd5e1" />
+                  <line x1="180" y1="125" x2="85" y2="98" stroke="#cbd5e1" />
+                  <polygon points="180,38 264,102 230,198 130,198 94,102" fill="rgba(29,91,214,0.16)" stroke="#1d5bd6" stroke-width="2" />
+                  <polygon points="180,48 242,108 218,182 138,186 108,105" fill="rgba(15,118,110,0.16)" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="4 3" />
+                  <polygon points="180,64 226,114 196,154 162,152 136,114" fill="rgba(100,116,139,0.22)" stroke="#64748b" stroke-width="1.6" />
+                  <text x="180" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#162033">思考规划</text>
+                  <text x="310" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#162033">记忆能力</text>
+                  <text x="260" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#162033">自主执行</text>
+                  <text x="102" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#162033">系统权限</text>
+                  <text x="48" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#162033">工具调用</text>
+                </svg>
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                  <div class="mini-box" style="border-left:4px solid #64748b;">
+                    <h4>① 网页对话窗口（灰圈）</h4>
+                    <p style="margin:0; font-size:13px;">如豆包、Kimi、DeepSeek 网页版。最轻量，适合临时问概念、润色一段话，但无法批量处理本地文件。</p>
+                  </div>
+                  <div class="mini-box" style="border-left:4px solid #0f766e;">
+                    <h4>② CLI 命令行工具（绿虚线）</h4>
+                    <p style="margin:0; font-size:13px;">如 <a href="https://code.claude.com/docs/zh-CN/overview" target="_blank">Claude Code</a>、<a href="https://docs.cloud.google.com/gemini/docs/codeassist/gemini-cli?hl=zh-cn" target="_blank">Gemini CLI</a>。终端里直接读写文件与跑脚本，效率极高，偏技术人员使用。</p>
+                  </div>
+                  <div class="mini-box" style="border-left:4px solid #1d5bd6; background:#f4f8ff;">
+                    <h4>③ 桌面智能体工作台（蓝外圈）</h4>
+                    <p style="margin:0; font-size:13px;">如腾讯 <a href="https://www.workbuddy.cn/" target="_blank">WorkBuddy</a>。<strong>有友好中文界面，又能操作本地文件、接入 MCP、多任务并行与定时执行</strong>，最适合全员办公。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Stage 7 -->
+          <article class="stage-card" id="s7">
+            <div class="stage-top">
+              <div class="stage-num"><span class="stage-idx">第 7 关</span> Agent Skill（领域技能包）与渐进式加载</div>
+              <span class="pill teal">卡点：每次写研究报告都要重复交代排版格式和口径规范</span>
+            </div>
+            <div class="story-bar amber">
+              <strong>遇到卡点：</strong>每次出汽车后市场专题简报，都要重新嘱咐一遍“先放核心结论、故障案例必须附 <code>ev-diagnosis-mcp</code> 原因排序与费用等级、数据标明来源、输出 Word+PPT 双版本”。把这套固定套路写成一份 <strong>Skill（技能包）</strong>，以后输入 <code>/技能名</code> 就能稳定照办！
+            </div>
+            <p>
+              <strong>Prompt 像一次性便签纸</strong>，用完即扔；<strong>Skill 像一本结构化的岗位 SOP 手册</strong>（参考 <a href="https://learn.chatgpt.com/docs/build-skills" target="_blank">Skills 构建说明</a>），包含封面简介、操作步骤与模板脚本。它采用<strong>“渐进式披露”</strong>机制按需加载——平时不占记忆，用到才翻开，既省 Token 又稳质量。
+            </p>
+            <div class="viz-box">
+              <div class="viz-header">
+                <div class="viz-title">动态原理：Skill 的“渐进式披露”三层按需加载 <span class="viz-badge">动图</span></div>
+              </div>
+              <svg viewBox="0 0 860 155" width="100%" height="150" role="img" aria-label="Skill 渐进式披露三层加载动图">
+                <rect x="10" y="14" width="235" height="126" rx="10" fill="#f3efff" stroke="#c4b5fd" />
+                <text x="127" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#5b21b6">Prompt vs. Skill</text>
+                <rect x="24" y="50" width="207" height="34" rx="6" fill="#fff" stroke="#e2e8f0" />
+                <text x="127" y="71" text-anchor="middle" font-size="12" fill="#475569">📝 Prompt = 一次性便签纸</text>
+                <rect x="24" y="92" width="207" height="36" rx="6" fill="#ede9fe" stroke="#8b5cf6" />
+                <text x="127" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">📘 Skill = 团队 SOP 技能手册</text>
+                <line x1="248" y1="77" x2="288" y2="77" stroke="#6d28d9" stroke-width="2.2" class="dash-flow" />
+                <rect x="292" y="14" width="174" height="126" rx="10" fill="#eef4ff" stroke="#93c5fd" />
+                <text x="379" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">第 1 层：封面目录</text>
+                <text x="379" y="60" text-anchor="middle" font-size="11.5" fill="#334155">名称 + 一句话适用场景</text>
+                <text x="379" y="82" text-anchor="middle" font-size="11.5" fill="#334155">快速匹配“后市场研究”</text>
+                <rect x="316" y="102" width="126" height="24" rx="12" fill="#dbeafe" />
+                <text x="379" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#1e40af">极小开销 · 始终可见</text>
+                <line x1="468" y1="77" x2="496" y2="77" stroke="#1d5bd6" stroke-width="2" class="dash-flow" />
+                <rect x="500" y="14" width="168" height="126" rx="10" fill="#e6f6f4" stroke="#5eead4" class="pulse-node" />
+                <text x="584" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">第 2 层：正文规范</text>
+                <text x="584" y="60" text-anchor="middle" font-size="11.5" fill="#334155">命中任务后才读取正文</text>
+                <text x="584" y="82" text-anchor="middle" font-size="11.5" fill="#334155">调研维度 · 口径 · 排版要求</text>
+                <rect x="522" y="102" width="124" height="24" rx="12" fill="#ccfbf1" />
+                <text x="584" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">按需激活 · 省上下文</text>
+                <line x1="670" y1="77" x2="698" y2="77" stroke="#0f766e" stroke-width="2" class="dash-flow" />
+                <rect x="702" y="14" width="148" height="126" rx="10" fill="#fef6e4" stroke="#fcd34d" />
+                <text x="776" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">第 3 层：附录资源</text>
+                <text x="776" y="60" text-anchor="middle" font-size="11.5" fill="#334155">执行中按需调取</text>
+                <text x="776" y="82" text-anchor="middle" font-size="11.5" fill="#334155">报告模板 / 制图脚本</text>
+                <rect x="720" y="102" width="112" height="24" rx="12" fill="#fef3c7" />
+                <text x="776" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">稳定交付 · 团队共享</text>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Stage 8 -->
+          <article class="stage-card" id="s8">
+            <div class="stage-top">
+              <div class="stage-num"><span class="stage-idx">第 8 关</span> Harness（驾驭工程 / 马具）与定时自动化任务</div>
+              <span class="pill red">终极升级：可控不闯祸 + 每周自动跑通监测任务</span>
+            </div>
+            <div class="story-bar warn">
+              <strong>遇到卡点：</strong>Agent 能读本地研究文件夹、能调 <code>ev-diagnosis-mcp</code>、还能写报告——但能力越大风险也越大！万一它在整理资料时误删了原始访谈录音，或者没经审核就把初稿发给了外部合作方怎么办？
+            </div>
+            <p>
+              <strong>Harness（马具 / 驾驭工程）</strong>就是套在 Agent 外面的安全缰绳与运行框架（核心公式：<strong>Agent = Model + Harness</strong>，参考 <a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank">Anthropic</a> 与 <a href="https://openai.com/index/harness-engineering/" target="_blank">OpenAI Harness Engineering</a>）。它负责四件事：<strong>① 全面提供上下文防失忆</strong>、<strong>② 划定目录权限与高危拦截</strong>、<strong>③ 自动验收成果</strong>、<strong>④ 报错自动引导修复</strong>。
+            </p>
+
+            <!-- Interactive Guardrail Modal Demo -->
+            <div class="viz-box">
+              <div class="viz-header">
+                <div class="viz-title">互动体验：Harness 的“高危红线拦截”如何守住研究资料安全？ <span class="viz-badge">可点击体验</span></div>
+              </div>
+              <div class="guard-modal">
+                <div>
+                  <div style="font-size:13px; color:#93c5fd; font-weight:700; margin-bottom:6px;">没有 Harness 约束时（失控风险）</div>
+                  <div style="font-size:13px; color:#cbd5e1; line-height:1.6;">
+                    🤖 Agent 思考：“整理完新报告，旧版调研原表可以清理掉，并把新报告发给合作方。”<br />
+                    ⚡ 直接执行：<code>delete(2025原始访谈.xlsx)</code> + <code>send_email()</code><br />
+                    <span style="color:#fca5a5;">❌ 原始数据被误删，未审稿件已发出！</span>
+                  </div>
+                </div>
+                <div class="guard-alert">
+                  <div style="font-size:13.5px; font-weight:700; color:#fbbf24;">⚠️ Harness 安全拦截 · 需要您的确认</div>
+                  <div style="font-size:12.8px; color:#e2e8f0; margin-top:6px;">
+                    Agent 申请执行敏感操作：<strong>覆盖原始调研数据表 / 对外发送邮件</strong><br />
+                    <span style="color:#94a3b8;">系统已自动暂停，等待您人工把关后再放行。</span>
+                  </div>
+                  <div class="guard-btns">
+                    <button class="btn-ok" onclick="guardChoose(true)">✓ 核对无误，允许执行</button>
+                    <button class="btn-no" onclick="guardChoose(false)">✕ 拒绝拦截，保留原件</button>
+                  </div>
+                  <div class="guard-result" id="guardResult">请点击上方按钮，体验 Harness 如何把决定权留在人手里。</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Automation Finale -->
+            <div class="story-bar teal" style="margin-top: 14px; margin-bottom: 6px;">
+              <strong>终极形态 · 定时自动化任务（Automation）：</strong>当上面 8 关全部打通且安全可控后，就可以把单次研究变成<strong>定时自动运行的监测流水线</strong>！例如在 WorkBuddy 的“自动化 / 定时任务”里配置：
+            </div>
+            <div class="viz-box">
+              <div class="viz-header">
+                <div class="viz-title">动态流水线：每周一 08:30 自动产出《汽车后市场与维修周度监测简报》 <span class="viz-badge">定时自动化</span></div>
+              </div>
+              <svg viewBox="0 0 860 118" width="100%" height="114" role="img" aria-label="定时自动化任务流程图">
+                <rect x="8" y="20" width="142" height="76" rx="10" fill="#eef4ff" stroke="#1d5bd6" stroke-width="1.6" />
+                <text x="79" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">⏰ 定时触发</text>
+                <text x="79" y="72" text-anchor="middle" font-size="11.5" fill="#475569">每周一 08:30 自动启动</text>
+                <line x1="152" y1="58" x2="188" y2="58" stroke="#1d5bd6" stroke-width="2.2" class="dash-flow" />
+                <rect x="192" y="20" width="186" height="76" rx="10" fill="#e6f6f4" stroke="#0f766e" stroke-width="1.6" />
+                <text x="285" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">① 联网 + 查内部知识库</text>
+                <text x="285" y="70" text-anchor="middle" font-size="11" fill="#334155">抓取本周新政策/行业动态</text>
+                <text x="285" y="85" text-anchor="middle" font-size="11" fill="#334155">对照机构历史调研基线</text>
+                <line x1="380" y1="58" x2="416" y2="58" stroke="#0f766e" stroke-width="2.2" class="dash-flow" />
+                <rect x="420" y="20" width="188" height="76" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6" class="pulse-node" />
+                <text x="514" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">② 调用 ev-diagnosis-mcp</text>
+                <text x="514" y="70" text-anchor="middle" font-size="11" fill="#334155">核对热点三电故障码</text>
+                <text x="514" y="85" text-anchor="middle" font-size="11" fill="#334155">输出病因排序与费用等级</text>
+                <line x1="610" y1="58" x2="646" y2="58" stroke="#16a34a" stroke-width="2.2" class="dash-flow" />
+                <rect x="650" y="20" width="202" height="76" rx="10" fill="#fef6e4" stroke="#f59e0b" stroke-width="1.6" />
+                <text x="751" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">③ 按 Skill 交付待审周报</text>
+                <text x="751" y="70" text-anchor="middle" font-size="11" fill="#5c3405">存入指定目录 · 通知同事复核</text>
+                <text x="751" y="85" text-anchor="middle" font-size="11" fill="#5c3405">上班泡杯茶就能直接看成品</text>
+              </svg>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Part 2: 7-Layer Evolution Stack -->
+      <section class="section" id="summary-stack">
+        <div class="section-kicker">PART 02 · 一图收束</div>
+        <h2>能力演进全景图：从“笼统问答”到“定时自动交付”</h2>
+        <p class="section-lead">
+          回到最初，你只是问了一句“汽车后市场有什么趋势”。每一层新名词，都是为了解决上一层在研究中遇到的真实卡点：
+        </p>
+        <div class="stack">
+          <div class="stack-row" style="background:#fef6e4; border-color:#fcd34d;">
+            <strong>第 7 层：Automation（定时自动化）</strong>
+            <span><strong>从“干一次”变“长期自动跑”</strong>（每周定时抓数、调诊断库、生成待审监测周报）</span>
+          </div>
+          <div class="stack-row" style="background:#f0fdf4; border-color:#86efac;">
+            <strong>第 6 层：Skill + Harness</strong>
+            <span><strong>做得又好、又省钱、又可控</strong>（研究 SOP 技能按需加载 + 目录权限、高危拦截与验收）</span>
+          </div>
+          <div class="stack-row" style="background:#e6f6f4; border-color:#99f6e4;">
+            <strong>第 5 层：Agent（含 CLI / 桌面形态）</strong>
+            <span><strong>自主串联全流程交付成品</strong>（一句话派活，自己读文献/PPT、汇总数据、生成 Word/PPT）</span>
+          </div>
+          <div class="stack-row" style="background:#eef6ff; border-color:#93c5fd;">
+            <strong>第 4 层：Tool + MCP（ev-diagnosis-mcp）</strong>
+            <span><strong>补齐实时网情与专业维修数据</strong>（联网抓数据 + 标准接入故障码与维修成本诊断库）</span>
+          </div>
+          <div class="stack-row" style="background:#f5f3ff; border-color:#c4b5fd;">
+            <strong>第 3 层：RAG / 知识库</strong>
+            <span><strong>能查机构内部历年调研报告</strong>（先检索内部原文片段再作答，有据可查防编造）</span>
+          </div>
+          <div class="stack-row" style="background:#fff7ed; border-color:#fed7aa;">
+            <strong>第 2 层：Context + Memory</strong>
+            <span><strong>能消化上传的文献/PPT 并记住口径</strong>（大窗口装资料 + 记忆标签防聊长失忆）</span>
+          </div>
+          <div class="stack-row" style="background:#f8fafc; border-color:#cbd5e1;">
+            <strong>第 1 层：LLM + Token + Prompt</strong>
+            <span><strong>听懂问题并按框架回应</strong>（大模型大脑 + 词元预测 + 结构化研究提示词）</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Part 3: Web Chat vs Harness -->
+      <section class="section" id="compare">
+        <div class="section-kicker">PART 03 · 办公方式升级</div>
+        <h2>Harness 类工具 vs. 传统 Web 对话式：做同一项研究差在哪里？</h2>
+        <p class="section-lead">
+          平时用网页版豆包、Kimi、DeepSeek 已经很顺手，为什么还要学 WorkBuddy 这种 Harness 类桌面工具？用刚才的课题直接对照：
+        </p>
+
+        <div class="callout blue" style="margin-top: 0; margin-bottom: 16px;">
+          <strong>真实研究任务：</strong>文件夹里有 10 份汽车后市场参考文献 PDF、企业访谈纪要和去年汇报 PPT，需要结合最新网络数据和 <code>ev-diagnosis-mcp</code> 典型三电故障成本，输出一张 Excel 对比表 + 一份 8 页汇报 PPT 初稿。
+        </div>
+
+        <div class="viz-box" style="margin-bottom: 16px;">
+          <div class="viz-header">
+            <div class="viz-title">双泳道动图对比：“人工来回搬运” vs. “AI 后台自动交付” <span class="viz-badge">动图</span></div>
+          </div>
+          <svg viewBox="0 0 860 190" width="100%" height="184" role="img" aria-label="Web对话式与Harness工作流对比动图">
+            <rect x="10" y="10" width="840" height="78" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+            <text x="24" y="32" font-size="13" font-weight="700" fill="#475569">方式 A：传统 Web 对话（人肉搬运 · 无法连本地文件夹和专业 MCP）</text>
+            <rect x="24" y="42" width="135" height="34" rx="7" fill="#e2e8f0" /><text x="91" y="63" text-anchor="middle" font-size="12" fill="#334155">手动分批上传文献</text>
+            <line x1="162" y1="59" x2="206" y2="59" stroke="#94a3b8" stroke-width="2" class="dash-flow-slow" />
+            <rect x="210" y="42" width="135" height="34" rx="7" fill="#e2e8f0" /><text x="277" y="63" text-anchor="middle" font-size="12" fill="#334155">自己另查维修数据</text>
+            <line x1="348" y1="59" x2="392" y2="59" stroke="#94a3b8" stroke-width="2" class="dash-flow-slow" />
+            <rect x="396" y="42" width="135" height="34" rx="7" fill="#e2e8f0" /><text x="463" y="63" text-anchor="middle" font-size="12" fill="#334155">复制文字粘进 Excel</text>
+            <line x1="534" y1="59" x2="578" y2="59" stroke="#94a3b8" stroke-width="2" class="dash-flow-slow" />
+            <rect x="582" y="42" width="135" height="34" rx="7" fill="#e2e8f0" /><text x="649" y="63" text-anchor="middle" font-size="12" fill="#334155">逐页复制排版 PPT</text>
+            <text x="782" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b91c1c">耗时耗力</text>
+
+            <rect x="10" y="100" width="840" height="80" rx="10" fill="#eef5ff" stroke="#93c5fd" />
+            <text x="24" y="122" font-size="13" font-weight="700" fill="#1d4ed8">方式 B：Harness 桌面工作台（一句话派活 · 调 MCP · 直出成品 · 可定时复用）</text>
+            <rect x="24" y="132" width="165" height="36" rx="7" fill="#1d5bd6" /><text x="106" y="154" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">授权目录 + 一句话需求</text>
+            <line x1="192" y1="150" x2="246" y2="150" stroke="#1d5bd6" stroke-width="2.4" class="dash-flow" />
+            <rect x="250" y="132" width="256" height="36" rx="7" fill="#fff" stroke="#1d5bd6" stroke-width="1.6" class="pulse-node" /><text x="378" y="154" text-anchor="middle" font-size="11.8" font-weight="600" fill="#1d4ed8">读本地文献/PPT · 调 ev-diagnosis-mcp · 生成文件</text>
+            <line x1="510" y1="150" x2="556" y2="150" stroke="#16a34a" stroke-width="2.4" class="dash-flow" />
+            <rect x="560" y="132" width="176" height="36" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" /><text x="648" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">右侧验收 + 设为定时任务</text>
+            <text x="792" y="155" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">省心高效</text>
+          </svg>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab('tab-web', this)">查看方式 A 详细步骤（Web 对话）</button>
+          <button class="tab-btn" onclick="switchTab('tab-harness', this)">查看方式 B 详细步骤（Harness 工作台）</button>
+        </div>
+
+        <div id="tab-web" class="tab-panel active">
+          <div class="step-list">
+            <div class="step-item"><span class="step-num gray">1</span><div>打开网页，把参考文献 PDF 和去年 PPT 分批拖进聊天框上传。</div></div>
+            <div class="step-item"><span class="step-num gray">2</span><div>网页端无法直连 <code>ev-diagnosis-mcp</code>，只能自己再去行业网站查典型故障码和维修费用，手动贴进聊天框。</div></div>
+            <div class="step-item"><span class="step-num gray">3</span><div>聊天框只输出纯文字，需要人工复制到 Excel 调格式，再打开 PowerPoint 一页页做汇报初稿；下周更新时全部重来一遍。</div></div>
+          </div>
+        </div>
+
+        <div id="tab-harness" class="tab-panel">
+          <div class="step-list">
+            <div class="step-item"><span class="step-num">1</span><div>在桌面工作台里<strong>只授权当前课题文件夹</strong>，一句话派活：“读完目录里全部文献和 PPT，联网补最新行业数据，并调用 <code>ev-diagnosis-mcp</code> 查典型三电故障原因排序与费用等级，按办公文档技能输出对比表和 8 页 PPT 初稿。”</div></div>
+            <div class="step-item"><span class="step-num">2</span><div>AI 自动拆解计划、并行读取文件与调用 MCP、直接在本地生成真实 <code>.xlsx</code> 和 <code>.pptx</code> 文件。</div></div>
+            <div class="step-item"><span class="step-num">3</span><div>在右侧“结果区”直接预览成品；如果以后每周都要跟踪最新动态，一键保存为<strong>定时自动化任务</strong>。</div></div>
+          </div>
+        </div>
+
+        <div class="callout teal">
+          <strong>实用选型口诀：</strong>不是要淘汰网页聊天！<strong>“临时查概念、改一段话”</strong>继续用 Web 对话（最快）；<strong>“读多份本地文献/PPT、连机构知识库或 <code>ev-diagnosis-mcp</code>、出整份表格/PPT 初稿、跑定时周报”</strong>就交给 Harness 桌面工具。
+        </div>
+      </section>
+
+      <!-- Part 4: WorkBuddy Free Case Study -->
+      <section class="section" id="workbuddy">
+        <div class="section-kicker">PART 04 · 免费上手实战</div>
+        <h2>免费案例拆解：以腾讯 WorkBuddy 为例</h2>
+        <p class="section-lead">
+          第一次体验 Harness 类工具，推荐用腾讯推出的免费可上手桌面工作台——<a href="https://www.workbuddy.cn/" target="_blank">WorkBuddy</a>（支持 Windows、Mac 及国产系统统信 UOS / 银河麒麟）。
+        </p>
+
+        <div class="detail-grid" style="margin-bottom: 16px;">
+          <div class="mini-box">
+            <h4>为什么选它做第一次体验？</h4>
+            <ul>
+              <li><strong>零门槛免费可用</strong>：提供免费版/体验版。据官方<a href="https://www.workbuddy.ai/docs/zh/workbuddy/Subscription" target="_blank">订阅政策</a>，国际站 Free 版每月含 100 积分、新用户注册赠 250 积分（有效期 14 天）、客户端每日有效活跃额外赠 30 积分；国内站同样提供免费体验版（<a href="https://www.workbuddy.cn/docs/workbuddy/Pricing" target="_blank">国内站定价</a>）。</li>
+              <li><strong>非技术岗位广泛验证</strong>：据<a href="https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Product-Guide" target="_blank">官方产品介绍</a>，WorkBuddy 已成为超 <strong>12,000 名</strong>腾讯员工的常态化办公工作台，覆盖 HR、行政、运营、销售等非研发岗位。</li>
+            </ul>
+          </div>
+          <div class="mini-box">
+            <h4>今天讲的 8 关名词，在界面里一一对应</h4>
+            <ul>
+              <li><strong>LLM</strong>：底部支持自动调度或切换多种大模型。</li>
+              <li><strong>Skill</strong>：输入框打 <code>/</code> 一键调用内置或自定义研究技能包。</li>
+              <li><strong>MCP</strong>：侧边栏“连接器”可接入 <code>ev-diagnosis-mcp</code>、腾讯文档、ima 知识库等。</li>
+              <li><strong>Harness &amp; Automation</strong>：目录级授权、高危弹窗拦截、侧边栏内置“自动化/定时任务”。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="font-size: 16.5px; margin: 16px 0 8px;">30 秒看懂 WorkBuddy 三大界面区域（参考<a href="https://www.workbuddy.ai/docs/zh/workbuddy/Quickstart" target="_blank">官方快速开始</a>）</h3>
+        <div class="wb-grid">
+          <div class="wb-col">
+            <div class="wb-col-title">① 左侧边栏（导航与定时）</div>
+            <div class="wb-chip"><strong>新建任务</strong>：支持多课题并行推进</div>
+            <div class="wb-chip"><strong>助理 / 专家</strong>：预设研究员角色（System Prompt）</div>
+            <div class="wb-chip"><strong>技能 · 连接器</strong>：管理 Skills 与 <code>ev-diagnosis-mcp</code></div>
+            <div class="wb-chip"><strong>自动化</strong>：把成熟研究流程设为每周定时任务</div>
+          </div>
+          <div class="wb-col">
+            <div class="wb-col-title">② 中间对话区（派活与监督）</div>
+            <div class="wb-chip"><strong>模式切换</strong>：默认“日常办公”（无需写代码）</div>
+            <div class="wb-chip"><strong>执行过程</strong>：实时看到读了哪份文献、调了哪个 MCP</div>
+            <div class="wb-chip"><strong>安全确认</strong>：敏感/删除操作自动弹窗拦截</div>
+            <div class="wb-chip" style="background:#eef4ff; border-color:#bfd3ff; color:#16336d;">
+              <strong>快捷键</strong>：<code>@</code> 引用文献/PPT · <code>/</code> 调用技能<br />
+              <strong>底部栏</strong>：授权课题文件夹 · 权限 · 模型选择
+            </div>
+          </div>
+          <div class="wb-col">
+            <div class="wb-col-title">③ 右侧结果区（直接验收）</div>
+            <div class="wb-chip"><strong>产物视图</strong>：集中展示研究简报 / Excel / PPT</div>
+            <div class="wb-chip"><strong>全部文件</strong>：查看授权文件夹目录</div>
+            <div class="wb-chip"><strong>变更记录</strong>：一眼核对新增和改动</div>
+            <div class="wb-chip"><strong>实时预览</strong>：无需切软件直接检查排版</div>
+          </div>
+        </div>
+
+        <!-- Interactive WorkBuddy Live Simulator -->
+        <div class="viz-box" style="margin-top: 16px;">
+          <div class="viz-header">
+            <div class="viz-title">实景动画演示：在 WorkBuddy 里完成一次“汽车后市场研究”任务 <span class="viz-badge">可播放演示</span></div>
+            <button class="viz-btn active" id="simPlayBtn" onclick="runWorkBuddySim()">▶ 播放演示动画</button>
+          </div>
+          <div class="sim-shell">
+            <div class="sim-topbar">
+              <div class="sim-dots"><span class="sim-dot r"></span><span class="sim-dot y"></span><span class="sim-dot g"></span></div>
+              <span>WorkBuddy 桌面工作台（日常办公模式 · 已授权：/汽车后市场研究测试）</span>
+              <span style="color:#93c5fd;">已连接：ev-diagnosis-mcp</span>
+            </div>
+            <div class="sim-body">
+              <div class="sim-chat">
+                <div style="font-size:12px; font-weight:700; color:var(--muted);">中间对话区（下达指令 &amp; 实时步骤）</div>
+                <div class="sim-msg" id="simInput">点击右上角“播放演示动画”，观看完整执行过程…</div>
+                <div class="sim-step" id="simStep1">✓ 步骤 1：读取 @三电维修文献.pdf @去年调研汇报.pptx 并联网核对最新行业动态</div>
+                <div class="sim-step" id="simStep2">✓ 步骤 2：调用 ev-diagnosis-mcp 查询典型三电故障码原因排序与维修费用等级</div>
+                <div class="sim-step" id="simStep3">✓ 步骤 3：按 /办公文档四件套 技能生成研究简报、对比表与汇报 PPT 初稿</div>
+              </div>
+              <div class="sim-preview">
+                <div style="font-size:12px; font-weight:700; color:var(--muted);">右侧结果区（交付产物直接验收）</div>
+                <div class="sim-file" id="simFile1">
+                  <strong>📄 汽车后市场与维修研究简报.docx</strong><br />
+                  <span style="color:var(--muted);">含文献综述、内部访谈要点与故障成本分析</span>
+                </div>
+                <div class="sim-file" id="simFile2">
+                  <strong>📊 三电故障与维修成本对比.xlsx &amp; 汇报.pptx</strong><br />
+                  <span style="color:var(--muted);">附 ev-diagnosis-mcp 结构化诊断依据，可直接预览</span>
+                </div>
+                <div class="sim-file" id="simFile3" style="background:#f0fdf4; border-color:#86efac; color:#166534;">
+                  <strong>⏰ 下一步</strong>：点击左侧“自动化”，可一键设为每周一定时周报。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-size: 16.5px; margin: 20px 0 10px;">3 个贴近本职研究的练手任务（点击可直接复制指令）</h3>
+
+        <div class="demo-card">
+          <div class="demo-top">
+            <strong>练习 1：批量阅读参考文献与历史 PPT，提炼研究综述</strong>
+            <button class="copy-btn" onclick="copyPrompt('p1', this)">复制示例指令</button>
+          </div>
+          <p style="font-size:13.2px; color:var(--muted); margin:0;">准备：新建一个“后市场研究测试”文件夹，放入 2–3 份公开参考文献 PDF 和 1 份历史汇报 PPT，仅授权该文件夹。</p>
+          <div class="demo-prompt" id="p1">请阅读当前文件夹里的全部 PDF 参考文献和历史汇报 PPT，提炼出新能源汽车后市场与维修领域的 3 个核心痛点与关键数据，先列出资料出处清单，再在当前目录生成一份一页纸的中文综述简报（语言客观平实，不编造原文之外的数据）。</div>
+        </div>
+
+        <div class="demo-card">
+          <div class="demo-top">
+            <strong>练习 2：结合联网搜索与 ev-diagnosis-mcp 生成典型故障与维修成本表</strong>
+            <button class="copy-btn" onclick="copyPrompt('p2', this)">复制示例指令</button>
+          </div>
+          <p style="font-size:13.2px; color:var(--muted); margin:0;">准备：在 WorkBuddy 连接器中接入 <code>ev-diagnosis-mcp</code>（配置示例：<code>npx -y ev-diagnosis-mcp</code>）。</p>
+          <div class="demo-prompt" id="p2">请结合最新网络公开资料，梳理新能源汽车高频三电故障场景，并调用 ev-diagnosis-mcp 查询对应故障码的可能原因排序与维修费用等级，在当前目录生成一份结构化的 Excel 对比表和简要分析说明。</div>
+        </div>
+
+        <div class="demo-card">
+          <div class="demo-top">
+            <strong>练习 3：调用技能出汇报 PPT 初稿，并规划定时监测任务</strong>
+            <button class="copy-btn" onclick="copyPrompt('p3', this)">复制示例指令</button>
+          </div>
+          <p style="font-size:13.2px; color:var(--muted); margin:0;">准备：输入 <code>/</code> 选择办公文档相关技能，引用前面生成的简报和表格。</p>
+          <div class="demo-prompt" id="p3">请基于前面生成的综述简报与故障成本表，调用办公文档技能生成一份 6 页以内的内部汇报 PPT 初稿（每页 1 个核心结论 + 3 条精炼要点）。同时帮我拟一份“每周一上午 8:30 自动追踪汽车后市场新政策与典型三电维修案例”的定时自动化任务提示词模板。</div>
+        </div>
+      </section>
+
+      <!-- Part 5: Safety & References -->
+      <section class="section" id="safety">
+        <div class="section-kicker">PART 05 · 安全底线与参考资料</div>
+        <h2>日常研究与办公必须守住的 3 条底线</h2>
+        <div class="detail-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 22px;">
+          <div class="mini-box" style="background: var(--amber-soft); border-color: #fde68a;">
+            <h4>1. 最小目录授权</h4>
+            <p style="color:#5c3405; margin:0;">每次只授权当前课题需要的<strong>单个独立文件夹</strong>，不要把整个硬盘、桌面或包含财务、合同、人事资料的目录直接开放给 AI。</p>
+          </div>
+          <div class="mini-box" style="background: var(--amber-soft); border-color: #fde68a;">
+            <h4>2. 涉密与内部数据先脱敏</h4>
+            <p style="color:#5c3405; margin:0;">未公开政府内部文稿、合作企业保密数据、具体合同金额与个人隐私信息，不要直接提交公网模型；如需用 AI 梳理结构，先做脱敏处理。</p>
+          </div>
+          <div class="mini-box" style="background: var(--amber-soft); border-color: #fde68a;">
+            <h4>3. 产物必须人工复核</h4>
+            <p style="color:#5c3405; margin:0;">AI 负责把“0 到 70 分”的资料搜集、初稿和周报整理做完，但<strong>统计口径、政策原文出处、专业维修参数与对外表述</strong>务必由研究员人工核对把关。</p>
+          </div>
+        </div>
+
+        <h3 style="font-size: 16.5px; margin-bottom: 10px;">参考资料与官方文档</h3>
+        <div class="ref-grid">
+          <div class="ref-card">
+            <strong>WorkBuddy 官方入口与文档</strong><br />
+            <a href="https://www.workbuddy.cn/" target="_blank">国内官网</a> ·
+            <a href="https://www.workbuddy.ai/docs/zh/workbuddy/Overview" target="_blank">简介与对比</a> ·
+            <a href="https://www.workbuddy.ai/docs/zh/workbuddy/Quickstart" target="_blank">快速开始</a> ·
+            <a href="https://www.workbuddy.ai/docs/zh/workbuddy/Subscription" target="_blank">免费与订阅政策</a>
+          </div>
+          <div class="ref-card">
+            <strong>MCP 与行业案例服务器</strong><br />
+            <a href="https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro" target="_blank">MCP 官方简介</a> ·
+            <a href="https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture" target="_blank">MCP 架构概览</a> ·
+            <a href="https://mcpservers.org/servers/1ouxilisi/ev-diagnosis-mcp" target="_blank">Ev Diagnosis MCP Server</a>
+          </div>
+          <div class="ref-card">
+            <strong>Agent Harness 与 Skills 参考</strong><br />
+            <a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank">Anthropic Harness 研究</a> ·
+            <a href="https://openai.com/index/harness-engineering/" target="_blank">OpenAI Harness</a> ·
+            <a href="https://learn.chatgpt.com/docs/build-skills" target="_blank">Skills 构建说明</a>
+          </div>
+          <div class="ref-card">
+            <strong>2026 主流模型上下文与 CLI 参考</strong><br />
+            <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/long-context" target="_blank">Gemini 1M 上下文</a> ·
+            <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank">Claude 上下文文档</a> ·
+            <a href="https://code.claude.com/docs/zh-CN/overview" target="_blank">Claude Code</a> ·
+            <a href="https://docs.cloud.google.com/gemini/docs/codeassist/gemini-cli?hl=zh-cn" target="_blank">Gemini CLI</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function jumpTo(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.classList.remove('flash');
+      void el.offsetWidth;
+      el.classList.add('flash');
+      setTimeout(() => el.classList.remove('flash'), 1800);
+    }
+
+    function switchTab(panelId, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(panelId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function copyPrompt(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard?.writeText(text).then(() => {
+        const old = btn.innerText;
+        btn.innerText = '已复制';
+        setTimeout(() => btn.innerText = old, 1400);
+      });
+    }
+
+    // Active TOC highlight on scroll
+    const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+    const targets = tocLinks.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+    window.addEventListener('scroll', () => {
+      let currentId = targets[0]?.id;
+      for (const el of targets) {
+        if (el.getBoundingClientRect().top <= 120) currentId = el.id;
+      }
+      tocLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + currentId));
+    }, { passive: true });
+
+    // Context Window Desk Simulator
+    let deskLimit = 16;
+    let deskSeq = 1;
+    let deskItems = [{ name: '初始研究口径 (4K)', size: 4, type: 'chat' }];
+    let deskDropped = [];
+
+    function renderDesk() {
+      const used = deskItems.reduce((s, x) => s + x.size, 0);
+      const pct = Math.min(100, Math.round((used / deskLimit) * 100));
+      document.getElementById('deskLabel').textContent = deskLimit === 16
+        ? '当前桌面：早期/免费网页版 (上限 16K Token)'
+        : '当前桌面：2026 百万级大桌子 (上限 1000K Token)';
+      document.getElementById('deskUsage').textContent = `已用 ${used}K / ${deskLimit}K`;
+      const fill = document.getElementById('deskFill');
+      fill.style.width = pct + '%';
+      fill.style.background = pct >= 85 ? '#dc2626' : (pct >= 60 ? '#d97706' : '#1d5bd6');
+      document.getElementById('deskItems').innerHTML = deskItems
+        .map(x => `<span class="desk-chip ${x.type === 'pdf' ? 'pdf' : (x.type === 'ppt' ? 'ppt' : '')}">${x.name}</span>`).join('');
+      document.getElementById('deskDropped').innerHTML = deskDropped.length
+        ? deskDropped.map(x => `<span class="desk-chip dropped">${x.name}</span>`).join('')
+        : '<span style="color:#b91c1c; opacity:0.7;">暂无遗忘</span>';
+    }
+
+    function setDeskMode(mode) {
+      deskLimit = mode === 'big' ? 1000 : 16;
+      document.getElementById('btnDeskSmall').classList.toggle('active', mode === 'small');
+      document.getElementById('btnDeskBig').classList.toggle('active', mode === 'big');
+      resetDesk();
+    }
+
+    function addDeskItem(type) {
+      const size = type === 'pdf' ? 8 : (type === 'ppt' ? 6 : 4);
+      const label = type === 'pdf'
+        ? `参考文献PDF #${deskSeq} (8K)`
+        : (type === 'ppt' ? `去年汇报PPT #${deskSeq} (6K)` : `第${deskSeq}轮追问 (4K)`);
+      deskSeq++;
+      deskItems.push({ name: label, size, type });
+      while (deskItems.reduce((s, x) => s + x.size, 0) > deskLimit && deskItems.length > 1) {
+        deskDropped.push(deskItems.shift());
+      }
+      renderDesk();
+    }
+
+    function resetDesk() {
+      deskSeq = 1;
+      deskItems = [{ name: '初始研究口径 (4K)', size: 4, type: 'chat' }];
+      deskDropped = [];
+      renderDesk();
+    }
+    renderDesk();
+
+    // Harness Guardrail Demo
+    function guardChoose(ok) {
+      const el = document.getElementById('guardResult');
+      if (ok) {
+        el.innerHTML = '<span style="color:#86efac;">✓ 您已核对确认：Agent 才会继续执行该操作并留下变更记录。</span>';
+      } else {
+        el.innerHTML = '<span style="color:#fca5a5;">🛡️ 已成功拦截：原始访谈表已保留，未对外发送任何未审核稿件。</span>';
+      }
+    }
+
+    // WorkBuddy Live Simulator
+    let simTimers = [];
+    function runWorkBuddySim() {
+      simTimers.forEach(t => clearTimeout(t));
+      simTimers = [];
+      const btn = document.getElementById('simPlayBtn');
+      btn.textContent = '演示播放中…';
+      ['simStep1', 'simStep2', 'simStep3'].forEach(id => document.getElementById(id).classList.remove('done'));
+      ['simFile1', 'simFile2', 'simFile3'].forEach(id => document.getElementById(id).classList.remove('ready'));
+
+      const fullCmd = '用户：@三电维修文献.pdf @去年调研汇报.pptx /办公文档四件套 请结合最新网络数据和 ev-diagnosis-mcp 的故障诊断成本，生成研究简报与 6 页汇报 PPT 初稿。';
+      const inputEl = document.getElementById('simInput');
+      inputEl.textContent = '';
+      let idx = 0;
+      function typeNext() {
+        if (idx <= fullCmd.length) {
+          inputEl.textContent = fullCmd.slice(0, idx);
+          idx += 2;
+          simTimers.push(setTimeout(typeNext, 26));
+        }
+      }
+      typeNext();
+
+      simTimers.push(setTimeout(() => document.getElementById('simStep1').classList.add('done'), 1200));
+      simTimers.push(setTimeout(() => document.getElementById('simStep2').classList.add('done'), 2200));
+      simTimers.push(setTimeout(() => {
+        document.getElementById('simStep3').classList.add('done');
+        document.getElementById('simFile1').classList.add('ready');
+      }, 3100));
+      simTimers.push(setTimeout(() => {
+        document.getElementById('simFile2').classList.add('ready');
+        document.getElementById('simFile3').classList.add('ready');
+        btn.textContent = '↻ 重新播放演示';
+      }, 3900));
+    }
+    setTimeout(runWorkBuddySim, 900);
+  </script>
+</body>
+</html>

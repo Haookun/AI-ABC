@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI入门很简单 · 体系化 AI 办公与研究实战课程</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f6f8fc;
+      --ink: #0f172a;
+      --ink-2: #475569;
+      --muted: #64748b;
+      --border: #e5eaf2;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --radius: 20px;
+      --shadow: 0 18px 48px rgba(15, 23, 42, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.8;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Navbar */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 28px;
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none !important;
+    }
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #0d9488);
+    }
+    .nav-links { display: flex; align-items: center; gap: 26px; font-size: 14.5px; }
+    .nav-links a { color: var(--ink-2); font-weight: 500; }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+    .nav-cta {
+      background: var(--ink);
+      color: #fff !important;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .nav-cta:hover { background: var(--accent); }
+
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+    .band { padding: 88px 0; }
+    .band.soft { background: var(--bg-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    /* Hero */
+    .hero {
+      padding: 96px 0 84px;
+      text-align: center;
+      background: radial-gradient(circle at 50% -12%, #e6f0ff 0%, #ffffff 58%);
+    }
+    .hero h1 {
+      font-size: 52px;
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      max-width: 860px;
+      margin: 0 auto 20px;
+    }
+    .hero-sub {
+      font-size: 18.5px;
+      color: var(--ink-2);
+      max-width: 720px;
+      margin: 0 auto 38px;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 54px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      padding: 14px 30px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 15.5px;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.24);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary:hover { text-decoration: none; opacity: 0.94; }
+    .btn-ghost {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 15.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 18px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.03);
+    }
+    .stat-num { font-size: 26px; font-weight: 800; color: var(--ink); line-height: 1.25; }
+    .stat-label { font-size: 13.2px; color: var(--muted); margin-top: 4px; }
+
+    /* Section Head */
+    .sec-head { text-align: center; max-width: 760px; margin: 0 auto 54px; }
+    .sec-tag { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: 0.8px; margin-bottom: 10px; }
+    .sec-head h2 { font-size: 34px; line-height: 1.28; font-weight: 800; margin-bottom: 12px; }
+    .sec-head p { font-size: 16.5px; color: var(--ink-2); }
+
+    /* Featured Lesson 01 Banner */
+    .featured-lesson {
+      background: linear-gradient(135deg, #0f172a 0%, #172546 100%);
+      color: #f8fafc;
+      border-radius: 24px;
+      padding: 44px 48px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
+      align-items: center;
+      box-shadow: 0 22px 54px rgba(15, 23, 42, 0.16);
+      margin-bottom: 44px;
+    }
+    .pill-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border: 1px solid rgba(134, 239, 172, 0.35);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .featured-lesson h3 { font-size: 30px; line-height: 1.3; margin-bottom: 14px; }
+    .featured-lesson p { color: #cbd5e1; font-size: 15.5px; margin-bottom: 24px; }
+    .feat-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-light {
+      background: #ffffff;
+      color: #0f172a;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14.8px;
+    }
+    .btn-light:hover { background: #eff6ff; text-decoration: none; }
+    .btn-dark-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14.2px;
+    }
+    .btn-dark-ghost:hover { background: rgba(255, 255, 255, 0.16); text-decoration: none; }
+
+    .feat-outline {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 22px 24px;
+    }
+    .feat-outline h4 { font-size: 14px; color: #93c5fd; margin-bottom: 12px; letter-spacing: 0.4px; }
+    .feat-outline ul { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 13.8px; color: #e2e8f0; }
+
+    /* Curriculum Grid */
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .course-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+    }
+    .course-card.live {
+      border: 2px solid var(--accent);
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.09);
+    }
+    .course-card:hover {
+      transform: translateY(-3px);
+      border-color: #93c5fd;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.06);
+    }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .lesson-no { font-size: 12.5px; font-weight: 800; color: var(--accent); letter-spacing: 0.5px; }
+    .status-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #64748b;
+    }
+    .status-pill.ready { background: #dcfce7; color: #166534; }
+    .course-card h3 { font-size: 19.5px; line-height: 1.35; margin-bottom: 10px; }
+    .course-card p { font-size: 14.2px; color: var(--ink-2); line-height: 1.68; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .mini-tag {
+      font-size: 11.8px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--bg-soft);
+      color: var(--ink-2);
+      border: 1px solid var(--border);
+    }
+    .card-foot {
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .card-foot .soon { color: var(--muted); font-weight: 600; }
+
+    /* Roadmap */
+    .path-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .path-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 26px;
+    }
+    .path-step {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .path-card h3 { font-size: 19px; margin-bottom: 8px; }
+    .path-card p { font-size: 14.5px; color: var(--ink-2); }
+
+    /* Docs Library */
+    .docs-box {
+      background: linear-gradient(135deg, #f8fbff 0%, #edf4ff 100%);
+      border: 1.5px solid #bfdbfe;
+      border-radius: 22px;
+      padding: 38px 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .docs-box h3 { font-size: 24px; margin-bottom: 8px; }
+    .docs-box p { font-size: 15px; color: var(--ink-2); max-width: 640px; }
+    .docs-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    footer {
+      padding: 38px 0 56px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 960px) {
+      .hero h1 { font-size: 36px; }
+      .stats-grid, .course-grid, .path-grid, .featured-lesson { grid-template-columns: 1fr; }
+      .featured-lesson { padding: 30px 24px; }
+      .nav-links { display: none; }
+      .band { padding: 64px 0; }
+    }
+  </style>
+</head>
+<body id="top">
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top"><span class="brand-dot"></span>AI入门很简单</a>
+      <div class="nav-links">
+        <a href="#curriculum">课程大纲</a>
+        <a href="#roadmap">学习路线</a>
+        <a href="#docs">配套讲义库</a>
+        <a href="./lessons/01-ai-basics/index.html" class="nav-cta">开始第 01 课 →</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <h1>AI入门很简单</h1>
+      <p class="hero-sub">
+        给非计算机专业人士的体系化 AI 办公与行业研究课程。不堆砌黑话，用看得见的交互演示、主流产品性价比横评和真实行业研究案例，带你从第一次提问走到定时自动化工作流。
+      </p>
+      <div class="hero-actions">
+        <a href="./lessons/01-ai-basics/index.html" class="btn-primary">立即学习第 01 课 →</a>
+        <a href="#curriculum" class="btn-ghost">查看完整 7 课大纲</a>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num">7 门主课</div>
+          <div class="stat-label">从基础概念到全自动工作流</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">10 项能力</div>
+          <div class="stat-label">第 01 课逐项拆解、不缩略</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">1 条主线</div>
+          <div class="stat-label">汽车后市场与维修研究贯穿全程</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">零代码门槛</div>
+          <div class="stat-label">交互展示页 + 双格式完整讲义</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="band" id="curriculum">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">完整课程体系</div>
+        <h2>循序渐进的 7 门实战课，每一步都解决真实办公卡点</h2>
+        <p>第 01 课已完整上线并可直接交互体验；第 02–07 课将按同一设计标准与业务案例持续更新。</p>
+      </div>
+
+      <!-- Featured Lesson 01 -->
+      <div class="featured-lesson">
+        <div>
+          <span class="pill-live">● 已上线 · 推荐从第一课开始</span>
+          <h3>第 01 课：核心能力全景与实战</h3>
+          <p>
+            用 10 个独立互动模块，讲透 LLM、Token、Prompt、深度思考、上下文窗口、联网搜索、RAG 知识库、MCP（含 <code>ev-diagnosis-mcp</code>）、Agent、Skill 与 Harness；附 2022–2026 演进时间线、各家主流桌面产品与大模型性价比横评，以及 WorkBuddy 实景模拟。
+          </p>
+          <div class="feat-actions">
+            <a href="./lessons/01-ai-basics/index.html" class="btn-light">进入第 01 课展示页 →</a>
+            <a href="./docs/01-handbook.html" class="btn-dark-ghost" target="_blank">网页完整讲义</a>
+            <a href="./docs/01-handbook.md" class="btn-dark-ghost" target="_blank">Markdown 讲义</a>
+          </div>
+        </div>
+        <div class="feat-outline">
+          <h4>第 01 课包含模块</h4>
+          <ul>
+            <li>✨ 光标交互式 AI 术语词云（28 词直达）</li>
+            <li>📅 10 项核心能力详讲 + 2022–2026 里程碑</li>
+            <li>⚖️ 网页聊天 vs. Harness 桌面工作台对比</li>
+            <li>🏆 主流桌面智能体 &amp; 2026 大模型能力/性价比对比</li>
+            <li>🧪 WorkBuddy 实景动画演示 + 3 条可复制实战指令</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- All 7 Courses Grid -->
+      <div class="course-grid">
+        <div class="course-card live">
+          <div>
+            <div class="card-top">
+              <span class="lesson-no">LESSON 01</span>
+              <span class="status-pill ready">已上线</span>
+            </div>
+            <h3>核心能力全景与实战</h3>
+            <p>打通全部高频 AI 名词背后的逻辑：从纯大模型问答一路升级到接入专业 MCP、桌面智能体选型与定时自动化。</p>
+            <div class="tag-row">
+              <span class="mini-tag">LLM / 深度思考</span>
+              <span class="mini-tag">RAG / MCP</span>
+              <span class="mini-tag">模型与产品对比</span>
+            </div>
+          </div>
+          <div class="card-foot">
+            <a href="./lessons/01-ai-basics/index.html">进入交互展示页 →</a>
+            <a href="./docs/01-handbook.html" target="_blank" style="color:var(--muted); font-weight:600;">讲义</a>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div>
+            <div class="card-top">
+              <span class="lesson-no">LESSON 02</span>
+              <span class="status-pill">筹备中</span>
+            </div>
+            <h3>Prompt 结构化表达与行业研究写作</h3>
+            <p>告别“一问就泛泛而谈”：掌握 System / User 分层设计、少样本示例（Few-shot）、去“AI 味”改写与调研访谈提纲生成。</p>
+            <div class="tag-row">
+              <span class="mini-tag">结构化模板</span>
+              <span class="mini-tag">防幻觉约束</span>
+              <span class="mini-tag">公文与研报</span>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span class="soon">预计目标：稳定输出可直接审阅的研究初稿</span>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div>
+            <div class="card-top">
+              <span class="lesson-no">LESSON 03</span>
+              <span class="status-pill">筹备中</span>
+            </div>
+            <h3>长文档精读与机构 RAG 知识库搭建</h3>
+            <p>实操用 NotebookLM、腾讯 ima 与百万上下文模型：整理历年行业调研报告与访谈纪要，做到每条结论都能追溯原文页码。</p>
+            <div class="tag-row">
+              <span class="mini-tag">NotebookLM</span>
+              <span class="mini-tag">腾讯 ima</span>
+              <span class="mini-tag">多文档交叉核验</span>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span class="soon">预计目标：搭出团队专属的“开卷资料库”</span>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div>
+            <div class="card-top">
+              <span class="lesson-no">LESSON 04</span>
+              <span class="status-pill">筹备中</span>
+            </div>
+            <h3>深度思考、数据清洗与可视化图表</h3>
+            <p>不写代码也能做数据分析：用深度思考梳理政策因果与成本模型，让桌面智能体自动清洗 Excel 问卷表并输出可汇报图表。</p>
+            <div class="tag-row">
+              <span class="mini-tag">深度思考</span>
+              <span class="mini-tag">Excel 自动化</span>
+              <span class="mini-tag">PPT 图表联动</span>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span class="soon">预计目标：10 分钟完成原始数据到图表简报</span>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div>
+            <div class="card-top">
+              <span class="lesson-no">LESSON 05</span>
+              <span class="status-pill">筹备中</span>
+            </div>
+            <h3>MCP 连接器实战：接入专业工具与数据</h3>
+            <p>手把手演示在桌面工作台配置 MCP（以 <code>ev-diagnosis-mcp</code>、地图/数据库/办公软件连接器为例），打通垂直领域专业能力。</p>
+            <div class="tag-row">
+              <span class="mini-tag">MCP 配置</span>
+              <span class="mini-tag">ev-diagnosis-mcp</span>
+              <span class="mini-tag">外部数据直连</span>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span class="soon">预计目标：让 AI 直连行业专业数据库</span>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div>
+            <div class="card-top">
+              <span class="lesson-no">LESSON 06</span>
+              <span class="status-pill">筹备中</span>
+            </div>
+            <h3>Agent Skill 技能包制作与团队规范</h3>
+            <p>把高频重复的周报、政策速递、案例分析流程写成标准 Skill 技能包，利用“渐进式披露”省额度，并沉淀为团队共享资产。</p>
+            <div class="tag-row">
+              <span class="mini-tag">SKILL.md 编写</span>
+              <span class="mini-tag">模板绑定</span>
+              <span class="mini-tag">团队复利</span>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span class="soon">预计目标：沉淀 1 个全团队通用的岗位技能包</span>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div>
+            <div class="card-top">
+              <span class="lesson-no">LESSON 07</span>
+              <span class="status-pill">筹备中</span>
+            </div>
+            <h3>Harness 安全治理与定时自动化落地</h3>
+            <p>划清数据脱敏与目录最小授权红线，配置高危操作确认与每周定时监测任务，把行业周报变成“周一早上自动交卷待复核”。</p>
+            <div class="tag-row">
+              <span class="mini-tag">最小授权</span>
+              <span class="mini-tag">数据脱敏</span>
+              <span class="mini-tag">定时任务调度</span>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span class="soon">预计目标：上线一条安全可控的定时监测流水线</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band soft" id="roadmap">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">三阶段进阶路径</div>
+        <h2>建议这样安排你的学习节奏</h2>
+        <p>不必一口气学完所有高级概念，按“会提问 → 会用资料 → 会跑流程”三步渐进最省力。</p>
+      </div>
+      <div class="path-grid">
+        <div class="path-card">
+          <span class="path-step">阶段一 · 第 01–02 课</span>
+          <h3>建立认知，稳住提问质量</h3>
+          <p>先看懂 10 个核心名词各自解决什么问题，再选好 2 款顺手的免费国产主力模型，用结构化 Prompt 把日常写作与提纲质量拉上来。</p>
+        </div>
+        <div class="path-card">
+          <span class="path-step">阶段二 · 第 03–05 课</span>
+          <h3>接入资料与专业工具</h3>
+          <p>把团队历年调研文档放进知识库，学会用深度思考做逻辑核验与表格清洗，再通过 MCP 接上行业专业数据，摆脱泛泛而谈。</p>
+        </div>
+        <div class="path-card">
+          <span class="path-step">阶段三 · 第 06–07 课</span>
+          <h3>沉淀技能，跑通定时自动化</h3>
+          <p>把验证有效的流程写成 Skill 分享给同事，并在桌面智能体工作台做好安全护栏与定时调度，让重复性监测工作自动运转。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="docs">
+    <div class="wrap">
+      <div class="docs-box">
+        <div>
+          <span class="path-step" style="margin-bottom:10px;">配套参考讲义库</span>
+          <h3>需要系统查阅原理、引用书目或打印分发？</h3>
+          <p>每一课都会同步沉淀“网页阅读版（.html）”与“纯文本编辑版（.md）”双格式参考讲义，方便课后检索、引用与二次整理。</p>
+        </div>
+        <div class="docs-btns">
+          <a href="./docs/01-handbook.html" class="btn-primary" target="_blank">第 01 课网页讲义 (.html)</a>
+          <a href="./docs/01-handbook.md" class="btn-ghost" target="_blank">第 01 课文字讲义 (.md)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      AI入门很简单 · 体系化 AI 办公与行业研究课程官网 · 持续更新中
+    </div>
+  </footer>
+</body>
+</html>
