@@ -1416,15 +1416,15 @@
       <!-- Comparison 1: Desktop AI Agents / Workbenches -->
       <div class="cmp-block">
         <div class="cmp-head">
-          <h3>一、2026 主流桌面智能体 / Agent 产品横评（五维雷达图 + 性价比）</h3>
-          <span>资料核对自各产品官方文档与 <a href="https://coworkhow.com/comparison" target="_blank" style="color:#93c5fd;">CoworkHow</a> / <a href="https://manus.im/uk/blog/best-ai-agents-for-desktop" target="_blank" style="color:#93c5fd;">Manus 2026 评测</a></span>
+          <h3>一、2026 主流桌面智能体 / Agent 产品优劣横评（五维雷达图）</h3>
+          <span>综合自官方文档与 <a href="https://coworkhow.com/comparison" target="_blank" style="color:#93c5fd;">CoworkHow 8 款横评</a> / <a href="https://manus.im/uk/blog/best-ai-agents-for-desktop" target="_blank" style="color:#93c5fd;">Manus 2026 桌面评测</a></span>
         </div>
         <div class="chart-split">
           <div class="radar-wrap">
-            <svg id="agentRadarSvg" viewBox="0 0 380 310" width="100%" style="max-width:380px;" role="img" aria-label="桌面智能体五维能力与性价比雷达图"></svg>
+            <svg id="agentRadarSvg" viewBox="0 0 460 330" width="100%" style="max-width:460px;" role="img" aria-label="桌面智能体五维能力与性价比雷达图"></svg>
           </div>
           <div class="radar-side">
-            <div style="font-size:13px; color:#93c5fd; font-weight:700;">点击切换产品，对比五维能力与性价比（基于公开功能与定价的相对评分）：</div>
+            <div style="font-size:13px; color:#93c5fd; font-weight:700;">点击切换产品，客观查看各自的优势维度与短板：</div>
             <div class="radar-pills" id="agentRadarPills"></div>
             <div class="radar-detail" id="agentRadarDetail"></div>
           </div>
@@ -1434,47 +1434,47 @@
             <thead>
               <tr>
                 <th>产品名称</th>
-                <th>价格与免费额度</th>
-                <th>核心强项与运行形态</th>
-                <th>性价比与适用人群</th>
+                <th>价格与门槛</th>
+                <th>核心优势</th>
+                <th>主要短板与局限</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><a href="https://www.workbuddy.cn/" target="_blank">腾讯 WorkBuddy</a></td>
-                <td><strong>有免费版</strong>（<a href="https://www.workbuddy.ai/docs/zh/workbuddy/Subscription" target="_blank">国际站</a> 100 积分/月 + 新人 250 + 每日活跃 30；Pro $10/月；国内站同享免费体验）</td>
-                <td>纯中文图形界面、本地目录授权、内置办公文档四件套技能、支持 MCP 与定时任务、高危操作弹窗拦截。</td>
-                <td><span class="val-tag">新手首选 · 极高</span><br />零代码、中文办公与行业研究全员通用</td>
-              </tr>
-              <tr>
                 <td><a href="https://claude.com/product/cowork" target="_blank">Claude Cowork</a></td>
-                <td><strong>$20/月起</strong>（含在 <a href="https://claude.com/pricing" target="_blank">Claude Pro</a>，无免费档）</td>
-                <td>Claude 桌面端内置本地虚拟机，对复杂 Word / Excel / PPT 深度排版与多文档综合处理表现领跑。</td>
-                <td><span class="val-tag pro">品质标杆 · 中高</span><br />重度英文/复杂研报与 Office 精修用户</td>
-              </tr>
-              <tr>
-                <td><a href="https://www.kimi.com/" target="_blank">Kimi Work</a></td>
-                <td><strong>免费起步 + 会员/加油包</strong>（重度 Agent 任务按额度消耗）</td>
-                <td>国产桌面 Agent（macOS / Windows），挂载本地目录、WebBridge 浏览器自动化、Cron 定时与多智能体协作（<a href="https://coworkhow.com/comparison" target="_blank">对比来源</a>）。</td>
-                <td><span class="val-tag">国产长文 · 高</span><br />高频处理超长中文研报与网页抓取的职场人</td>
-              </tr>
-              <tr>
-                <td><a href="https://manus.im/uk/blog/best-ai-agents-for-desktop" target="_blank">Manus (My Computer)</a></td>
-                <td><strong>有免费额度</strong>，重度使用按积分订阅</td>
-                <td>云端 24/7 + 本地客户端混合架构，支持手机远程派活到电脑执行端到端内容研究与整理。</td>
-                <td><span class="val-tag mid">跨端全能 · 中</span><br />需要远程派活与自动化内容生产的用户</td>
+                <td><strong>$20/月起</strong>（<a href="https://claude.com/pricing" target="_blank">Claude Pro</a>）</td>
+                <td>本地虚拟机原生处理复杂 Word / Excel / PPT，长文档逻辑与排版品质目前行业第一梯队。</td>
+                <td>无免费档、价格较高，且国内访问与支付存在网络/外币卡门槛；定时任务需电脑保持唤醒。</td>
               </tr>
               <tr>
                 <td><a href="https://openai.com/codex/" target="_blank">ChatGPT Agent / Codex</a></td>
-                <td><strong>$20/月起</strong>（ChatGPT Plus / Pro）</td>
-                <td>Agent 模式在云端虚拟浏览器执行网页操作与分析（本地文件需上传）；Codex 桌面/CLI 专注并行编程（<a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex" target="_blank">官方说明</a>）。</td>
-                <td><span class="val-tag mid">生态成熟 · 中</span><br />已订阅 ChatGPT 的通用网页任务与开发者</td>
+                <td><strong>$20/月起</strong>（Plus / Pro）</td>
+                <td>云端虚拟浏览器与生态最成熟，网页调研与并行编程能力稳健（<a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex" target="_blank">官方说明</a>）。</td>
+                <td>Agent 模式跑在云端沙盒，无法像 Cowork 那样直接读写整个本地目录；高阶限额不够透明。</td>
+              </tr>
+              <tr>
+                <td><a href="https://www.workbuddy.cn/" target="_blank">腾讯 WorkBuddy</a></td>
+                <td><strong>有免费版</strong>（<a href="https://www.workbuddy.ai/docs/zh/workbuddy/Subscription" target="_blank">国际站</a> 100 积分/月+新人赠 250；Pro $10/月；国内站可直连）</td>
+                <td>纯中文图形界面、免网络折腾，支持本地目录授权、MCP 与定时任务，新手上手成本最低。</td>
+                <td>超复杂长报告的逻辑深度、英文交付与精细 Office 排版上限仍逊于 Claude Cowork；生态尚在成长期。</td>
+              </tr>
+              <tr>
+                <td><a href="https://www.kimi.com/" target="_blank">Kimi Work</a></td>
+                <td><strong>免费起步 + 会员/加油包</strong></td>
+                <td>国产桌面 Agent，支持挂载本地目录、WebBridge 浏览器自动化与多智能体协作（<a href="https://coworkhow.com/comparison" target="_blank">来源</a>）。</td>
+                <td>重度 Agent 与深度检索消耗会员额度较快，复杂多步任务的稳定性仍不及海外一线旗舰。</td>
+              </tr>
+              <tr>
+                <td><a href="https://manus.im/uk/blog/best-ai-agents-for-desktop" target="_blank">Manus (My Computer)</a></td>
+                <td><strong>有免费额度</strong>，重度按积分订阅</td>
+                <td>云端 24/7 + 本地客户端混合架构，手机远程派活到电脑执行的跨端体验很灵活。</td>
+                <td>积分制在重度任务下消耗较快，复杂界面操控偶发不稳定，系统级深度控制不如专业开发工具。</td>
               </tr>
               <tr>
                 <td><a href="https://blog.google/intl/zh-tw/products/cloud/gemini-cli-your-open-source-ai-agent/" target="_blank">Gemini CLI</a></td>
-                <td><strong>开源免费</strong>（Apache 2.0，个人谷歌账号含高额免费额度）</td>
-                <td>命令行终端 Agent，原生集成 Google 搜索、本地文件读写与 MCP 扩展，执行速度快、透明可控。</td>
-                <td><span class="val-tag">零成本进阶 · 极高</span><br />习惯命令行、追求免费高自由度的技术/进阶用户</td>
+                <td><strong>开源免费</strong>（Apache 2.0，谷歌账号含免费额度）</td>
+                <td>完全免费开源、原生集成 Google 搜索与 MCP 扩展，批量脚本和文件处理效率极高。</td>
+                <td>纯命令行终端界面，对非计算机专业同事门槛偏高，且同样依赖海外网络环境。</td>
               </tr>
             </tbody>
           </table>
@@ -1484,72 +1484,72 @@
       <!-- Comparison 2: 2026 Flagship AI Models -->
       <div class="cmp-block">
         <div class="cmp-head">
-          <h3>二、2026 主流 AI 大模型能力与性价比对比（象限图 + 场景分流）</h3>
-          <span>参考 <a href="https://bigolab.com/guides/5464-qwen-deepseek-kimi-doubao-2026-strengths-free-quotas-compare" target="_blank" style="color:#93c5fd;">四大国产 2026 对比</a> · <a href="https://contextbolt.com/blog/ai-subscription-comparison/" target="_blank" style="color:#93c5fd;">海外订阅横评</a> · <a href="https://www.openclawexperts.io/blog/ai-model-benchmark-comparison-2026" target="_blank" style="color:#93c5fd;">模型基准</a></span>
+          <h3>二、2026 主流大模型客观测评对比（基于第三方公开基准）</h3>
+          <span>数据参考 <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" style="color:#93c5fd;">Artificial Analysis 智力指数 (2026.11)</a> · <a href="https://llm-stats.com/" target="_blank" style="color:#93c5fd;">LLM Stats</a> · <a href="https://www.vals.ai/benchmarks/swebench" target="_blank" style="color:#93c5fd;">Vals SWE-bench</a></span>
         </div>
         <div class="quad-wrap">
-          <div style="font-size:13px; color:#93c5fd; font-weight:700; margin-bottom:10px;">2026 主流大模型「综合能力上限 × 消费端性价比」定位图（悬停或点击圆点查看详情）</div>
-          <svg id="modelQuadSvg" viewBox="0 0 760 285" width="100%" style="display:block;" role="img" aria-label="2026主流大模型能力与性价比二维象限图"></svg>
-          <div class="quad-tip" id="modelQuadTip">💡 提示：鼠标悬停或点击图中任意模型圆点，即可查看其核心强项与免费/付费定价策略。</div>
+          <div style="font-size:13px; color:#93c5fd; font-weight:700; margin-bottom:10px;">横向：Artificial Analysis 综合智力指数（越高越强） ｜ 纵向：消费端性价比与免费友好度（悬停/点击圆点看实测数据）</div>
+          <svg id="modelQuadSvg" viewBox="0 0 800 355" width="100%" style="display:block;" role="img" aria-label="2026主流大模型智力指数与性价比二维象限图"></svg>
+          <div class="quad-tip" id="modelQuadTip">💡 悬停或点击图中任意模型圆点，查看 Artificial Analysis 实测智力分、单任务成本与优劣评估。</div>
         </div>
         <div class="tbl-scroll">
           <table class="dark-tbl">
             <thead>
               <tr>
-                <th>模型阵营 / 代表</th>
-                <th>消费端价格策略</th>
-                <th>核心能力强项</th>
-                <th>最适合的办公与研究场景</th>
+                <th>模型系列（2026 代表版）</th>
+                <th>公开测评定位（AA 智力指数等）</th>
+                <th>核心优势</th>
+                <th>明显短板与使用成本</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing" target="_blank">DeepSeek（V 系列 / 深度思考）</a></td>
-                <td>消费端主力<strong>免费开放</strong>；API 价格约为海外旗舰的 1/10–1/15</td>
-                <td>复杂逻辑推理、政策因果推演、数学与算账能力突出，思维链过程完全透明便于人工复核。</td>
-                <td>课题框架论证、TCO 成本核算、多份材料找逻辑漏洞。</td>
+                <td><a href="https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index" target="_blank">Claude（Fable 5.2 / Opus 5.5）</a></td>
+                <td>AA 智力指数 <strong>65 / 59</strong>（<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank">综合 #1</a>）；SWE-bench 97.0%</td>
+                <td>复杂长指令遵循、Agent 自主执行与专业长文自然度行业领跑，几乎是高难度交付的上限标杆。</td>
+                <td>评测任务成本最高（Fable 5.2 单任务 $26.54）、速度偏慢；消费端无免费主力（Pro $20/月起）。</td>
               </tr>
               <tr>
-                <td><a href="https://www.kimi.com/" target="_blank">Kimi（月之暗面）</a></td>
-                <td>日常问答与联网<strong>免费</strong>；重度长文/Agent 按需开会员</td>
-                <td>超长中文文档精读、多份 PDF / 合同 / 访谈纪要交叉提炼与结构化对照表生成。</td>
-                <td>一次丢进几十页行业研报提炼观点、生成汇报大纲。</td>
+                <td><a href="https://llm-stats.com/" target="_blank">OpenAI（GPT-6.2 Astra / Sol）</a></td>
+                <td>AA 智力指数 <strong>62 / 57</strong>；GPQA 科学推理 <strong>97.0%</strong></td>
+                <td>前沿数学与科学推理最强；中档 <strong>GPT-6.2 Sol</strong> 单任务仅 $1.01，进入顶尖梯队帕累托最优。</td>
+                <td>国内直连不便，主力体验需订阅 Plus ($20/月) 或 Pro，基础免费版高阶次数受限明显。</td>
               </tr>
               <tr>
-                <td><a href="https://www.qianwen.com/" target="_blank">通义千问（Qwen）</a></td>
-                <td>免费额度宽松，深度思考与文档/图片解析齐全</td>
-                <td>中文公文润色、表格梳理、多模态识图与代码辅助综合最均衡，高峰期响应稳定。</td>
-                <td>中文报告起草、会议纪要整理、作为国产主力互备。</td>
+                <td><a href="https://artificialanalysis.ai/leaderboards/models" target="_blank">Google（Gemini 4 Neon / Carbon）</a></td>
+                <td>AA 智力指数 <strong>62 / 60</strong>（并列第一梯队）</td>
+                <td>原生 1M 上下文 + 音视频多模态强；Neon 评测成本比 Claude 旗舰低约 3.4 倍且更快（<a href="https://www.gptunnel.ru/en/blog/smartest-ai-models" target="_blank">横评</a>）。</td>
+                <td>同样受限于海外网络与账号环境；在部分精细写作风格上偶有模板感。</td>
               </tr>
               <tr>
-                <td><a href="https://www.doubao.com/" target="_blank">豆包（Doubao）</a></td>
-                <td>免费起步（含滚动周期高阶额度）</td>
-                <td>上手门槛最低，移动端自然语音连续对话、轻量图文与短视频脚本顺手。</td>
-                <td>通勤语音口述灵感、日常快问快答、宣传文案初稿。</td>
+                <td><a href="https://artificialanalysis.ai/models/kimi-k3-1-pro" target="_blank">Kimi K3.1 Pro（月之暗面）</a></td>
+                <td>AA 智力指数 <strong>47</strong>；开源权重 GPQA <strong>94.2%</strong></td>
+                <td>中文超长文档精读与多文件提炼口碑好，开源权重评测表现领先，国内直连体验顺畅。</td>
+                <td>综合智力指数落后海外顶尖 15–18 分；深度检索与 Agent 任务对付费额度消耗较快。</td>
               </tr>
               <tr>
-                <td><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank">Claude（Opus / Sonnet 4.6+）</a></td>
-                <td>Pro <strong>$20/月</strong>（200K–1M 上下文）</td>
-                <td>长指令严格遵循、专业写作自然度（“去 AI 味”）与代码/工具调用准确率行业领先。</td>
-                <td>高质量中英文深度研究终审、复杂技能与自动化开发。</td>
+                <td><a href="https://artificialanalysis.ai/models/qwen4-max" target="_blank">通义千问（Qwen4 Max）</a></td>
+                <td>AA 智力指数 <strong>43</strong></td>
+                <td>免费额度宽松、高峰期稳定，中文公文润色、表格整理与阿里云生态衔接均衡。</td>
+                <td>在极限逻辑推理、超复杂长指令遵循上与海外第一梯队（60–65）存在明显代差。</td>
               </tr>
               <tr>
-                <td><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/long-context" target="_blank">Gemini（2.5 / 3 Pro）</a></td>
-                <td>基础免费；Google AI Pro <strong>$19.99/月</strong></td>
-                <td>原生 <strong>1M 百万级上下文</strong> + 音视频/PDF 原生多模态 + 与 NotebookLM 知识库深度联动。</td>
-                <td>整本长报告/会议录音视频直读、跨资料库溯源研究。</td>
+                <td><a href="https://www.vals.ai/benchmarks/swebench" target="_blank">DeepSeek（V4 Pro / V4.1 Flash）</a></td>
+                <td>Vals SWE-bench <strong>96.4%</strong>；单位任务成本处于极低梯队</td>
+                <td>消费端主力免费、API 成本极低，代码与数学推导性价比突出，思维链完全可见。</td>
+                <td>通用综合智力与多模态弱于海外顶配，网页端工作日高峰易繁忙排队，复杂长文偶发偏题。</td>
               </tr>
               <tr>
-                <td><a href="https://contextbolt.com/blog/ai-subscription-comparison/" target="_blank">ChatGPT（GPT-5 / o 系列）</a></td>
-                <td>基础免费；Plus <strong>$20/月</strong></td>
-                <td>综合知识面、深度推理、实时联网与插件生态最全面，几乎没有明显短板。</td>
-                <td>通用全能问答、跨语种检索分析与海外资料调研。</td>
+                <td><a href="https://bigolab.com/guides/5464-qwen-deepseek-kimi-doubao-2026-strengths-free-quotas-compare" target="_blank">豆包（Doubao）</a></td>
+                <td>未进入全球前沿综合智力榜前列</td>
+                <td>移动端自然语音交互流畅、响应快、上手零门槛，日常百科与轻度图文最顺手。</td>
+                <td>不适合严肃行业研究终审、复杂成本算账与长文档深挖，高阶功能有滚动周期限额。</td>
               </tr>
             </tbody>
           </table>
         </div>
         <div class="combo-tip">
-          <strong>高性价比搭配建议：</strong>日常中文办公完全不必盲目全买付费会员——用 <strong>“2 款国产免费主力互备（如 DeepSeek + Kimi / 千问）”</strong>承担 70% 资料清洗与初稿，搭配 <strong>WorkBuddy 免费版</strong>跑本地文件与定时任务；仅在高频英文交付、超复杂工程或重度 Office 精修时，按需叠加 1 个海外 $20/月订阅即可。
+          <strong>客观选型结论：</strong>从 2026 年末第三方基准看，<strong>海外一线旗舰（Claude / GPT-6.2 / Gemini 4，AA 指数 57–65）在综合智力与复杂交付上限上仍明显领先国产主力（43–47）</strong>，但价格和网络门槛更高；国产模型的真实优势在于<strong>免费/极低成本、中文直连与高峰互备</strong>。务实做法是：日常资料初筛用国产免费版降本，涉及高难度因果推理、严谨研报终审或复杂工程交付时，优先调用海外第一梯队模型。
         </div>
       </div>
 
@@ -1877,7 +1877,7 @@
       requestAnimationFrame(animate);
     })();
 
-    // Interactive 5-Axis Radar Chart for Desktop AI Agents
+    // Interactive 5-Axis Radar Chart for Desktop AI Agents (Balanced Pros/Cons & Zero Overlap)
     (function initAgentRadar() {
       const svg = document.getElementById('agentRadarSvg');
       const pills = document.getElementById('agentRadarPills');
@@ -1885,17 +1885,24 @@
       if (!svg || !pills || !detail) return;
 
       const axes = ['性价比/免费度', '中文新手友好', '本地文件实操', '复杂文档品质', '扩展与定时'];
+      const labelMeta = [
+        { dx: 0, dy: -16, anchor: 'middle' },
+        { dx: 14, dy: 4, anchor: 'start' },
+        { dx: 12, dy: 16, anchor: 'start' },
+        { dx: -12, dy: 16, anchor: 'end' },
+        { dx: -14, dy: 4, anchor: 'end' }
+      ];
       const agents = [
-        { id: 'wb', name: '腾讯 WorkBuddy', color: '#38bdf8', scores: [9.5, 9.6, 9.0, 8.6, 9.2], note: '有免费体验版、纯中文三区界面、内置办公四件套技能并支持 MCP 与定时任务，非技术同事零门槛首选。' },
-        { id: 'cc', name: 'Claude Cowork', color: '#fb923c', scores: [6.2, 8.2, 9.2, 9.8, 8.8], note: '含在 Claude Pro（$20/月）中，本地虚拟机对 Word / Excel / PPT 复杂文档的排版与分析品质领先。' },
-        { id: 'kw', name: 'Kimi Work', color: '#a78bfa', scores: [8.4, 9.2, 8.6, 8.5, 8.8], note: '国产桌面 Agent，支持挂载本地目录、WebBridge 浏览器自动化、Cron 定时与多智能体协作。' },
-        { id: 'mn', name: 'Manus', color: '#34d399', scores: [7.5, 8.6, 8.0, 8.4, 8.9], note: '云端 24/7 + 本地客户端混合架构，有免费额度，擅长端到端内容研究与手机远程派活。' },
-        { id: 'cg', name: 'ChatGPT Agent', color: '#f472b6', scores: [6.8, 8.5, 6.4, 8.6, 8.2], note: 'ChatGPT Plus（$20/月）起可用，云端虚拟浏览器检索与通用任务强，本地文件主要靠上传协作。' },
-        { id: 'gc', name: 'Gemini CLI', color: '#facc15', scores: [9.8, 5.2, 9.5, 7.6, 9.6], note: 'Apache 2.0 开源免费命令行 Agent，内置 Google 搜索与 MCP，性价比极高但需要熟悉终端操作。' }
+        { id: 'cc', name: 'Claude Cowork', color: '#fb923c', scores: [5.8, 7.6, 9.2, 9.6, 8.8], note: '优势：复杂 Word/Excel/PPT 深度处理与多步逻辑目前行业第一梯队。短板：需 Pro $20/月起，无免费档，国内访问有门槛。' },
+        { id: 'wb', name: '腾讯 WorkBuddy', color: '#38bdf8', scores: [8.8, 9.0, 8.2, 7.4, 8.4], note: '优势：纯中文三区界面、免网络折腾且有免费版，新手最容易上手。短板：超复杂长报告逻辑深度与精细排版上限仍逊于 Cowork。' },
+        { id: 'kw', name: 'Kimi Work', color: '#a78bfa', scores: [8.0, 8.6, 7.8, 7.5, 8.0], note: '优势：国产桌面端支持挂载目录与网页自动化，中文长文友好。短板：重度 Agent 耗额度快，复杂多步稳定性不及海外一线。' },
+        { id: 'cg', name: 'ChatGPT Agent', color: '#f472b6', scores: [6.2, 8.0, 6.5, 8.8, 8.5], note: '优势：云端虚拟浏览器检索与通用分析稳健，生态成熟。短板：本地文件主要靠上传，不如本地目录直连顺手，高阶限额不透明。' },
+        { id: 'mn', name: 'Manus', color: '#34d399', scores: [6.5, 8.2, 7.6, 8.0, 8.6], note: '优势：云端 24/7 + 本地客户端混合架构，手机远程派活灵活。短板：积分制在重度任务下消耗快，复杂 UI 偶发失误。' },
+        { id: 'gc', name: 'Gemini CLI', color: '#facc15', scores: [9.4, 4.8, 9.0, 7.8, 9.2], note: '优势：开源免费、内置 Google 搜索与 MCP，批处理效率极高。短板：纯命令行界面，非技术同事上手门槛高且需海外网络。' }
       ];
 
-      let currentId = 'wb';
-      const cx = 190, cy = 158, R = 104;
+      let currentId = 'cc';
+      const cx = 230, cy = 168, R = 96;
       const pt = (i, r) => {
         const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
         return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
@@ -1910,14 +1917,14 @@
         });
         axes.forEach((label, i) => {
           const [x, y] = pt(i, R);
-          const [lx, ly] = pt(i, R + 24);
+          const meta = labelMeta[i];
           html += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>`;
-          html += `<text x="${lx}" y="${ly + 4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#cbd5e1">${label}</text>`;
+          html += `<text x="${x + meta.dx}" y="${y + meta.dy}" text-anchor="${meta.anchor}" font-size="12" font-weight="700" fill="#cbd5e1">${label}</text>`;
         });
         agents.forEach(a => {
           if (a.id === currentId) return;
           const pts = a.scores.map((s, i) => pt(i, (s / 10) * R).join(',')).join(' ');
-          html += `<polygon points="${pts}" fill="none" stroke="${a.color}" stroke-opacity="0.24" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+          html += `<polygon points="${pts}" fill="none" stroke="${a.color}" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="3 3"/>`;
         });
         const curPts = cur.scores.map((s, i) => pt(i, (s / 10) * R).join(',')).join(' ');
         html += `<polygon points="${curPts}" fill="${cur.color}" fill-opacity="0.24" stroke="${cur.color}" stroke-width="2.6"/>`;
@@ -1953,49 +1960,53 @@
       render();
     })();
 
-    // Interactive 2D Quadrant Chart for 2026 AI Models (Capability vs Value)
+    // Interactive 2D Quadrant Chart Grounded in Artificial Analysis Intelligence Index (Nov 2026)
     (function initModelQuadrant() {
       const svg = document.getElementById('modelQuadSvg');
       const tip = document.getElementById('modelQuadTip');
       if (!svg || !tip) return;
 
-      const models = [        { name: 'DeepSeek', x: 84, y: 94, color: '#38bdf8', desc: 'DeepSeek：消费端主力免费、API 成本极低，复杂逻辑推演与思维链透明度突出。' },
-        { name: 'Kimi', x: 78, y: 84, color: '#a78bfa', desc: 'Kimi：日常问答与联网免费，超长中文研报精读与多文件提炼主力。' },
-        { name: '通义千问 Qwen', x: 81, y: 88, color: '#34d399', desc: '通义千问 Qwen：免费额度宽松，中文公文、表格、代码与多模态综合最均衡。' },
-        { name: '豆包 Doubao', x: 70, y: 91, color: '#facc15', desc: '豆包 Doubao：上手门槛最低、移动端语音连续交互流畅，适合轻量图文与快问快答。' },
-        { name: 'Claude 4.6+', x: 96, y: 56, color: '#fb923c', desc: 'Claude（Pro $20/月）：复杂长指令遵循、专业写作自然度与代码/工具调用领跑。' },
-        { name: 'Gemini 2.5/3 Pro', x: 92, y: 70, color: '#60a5fa', desc: 'Gemini（基础免费 / Pro $19.99/月）：原生 1M 上下文 + 音视频多模态 + NotebookLM 生态。' },
-        { name: 'ChatGPT (GPT-5/o)', x: 94, y: 60, color: '#f472b6', desc: 'ChatGPT（基础免费 / Plus $20/月）：综合推理、全能生态与海外资料检索最成熟。' }
+      const models = [
+        { name: 'Claude Fable 5.2 (65)', x: 65, y: 38, dx: -12, dy: 4, anchor: 'end', color: '#fb923c', desc: 'Claude Fable 5.2：AA 智力指数 65（综合 #1），复杂 Agent 与写作上限最高；短板是评测单任务成本 $26.54 最贵、速度偏慢且无免费主力。' },
+        { name: 'Gemini 4 Neon (62)', x: 62, y: 66, dx: -12, dy: 4, anchor: 'end', color: '#60a5fa', desc: 'Gemini 4 Neon：AA 智力指数 62（并列第一梯队），原生 1M 上下文与多模态强，评测成本比 Claude 旗舰低约 3.4 倍；短板是国内直连不便。' },
+        { name: 'GPT-6.2 Astra (62)', x: 62, y: 51, dx: -12, dy: 4, anchor: 'end', color: '#f472b6', desc: 'GPT-6.2 Astra：AA 智力指数 62、GPQA 科学推理 97.0% 领跑，评测单任务 $4.00；短板是主力需订阅 $20/月起。' },
+        { name: 'GPT-6.2 Sol (57)', x: 57, y: 80, dx: 12, dy: 4, anchor: 'start', color: '#f9a8d4', desc: 'GPT-6.2 Sol：AA 智力指数 57，单任务评测成本仅 $1.01，在第一梯队中性价比突出。' },
+        { name: 'Kimi K3.1 Pro (47)', x: 47, y: 74, dx: 12, dy: 4, anchor: 'start', color: '#a78bfa', desc: 'Kimi K3.1 Pro：AA 智力指数 47（开源权重领跑，GPQA 94.2%），中文长文精读好用；短板是距海外顶尖仍有 15–18 分差距，重度 Agent 耗额度快。' },
+        { name: 'DeepSeek V4.1', x: 45, y: 93, dx: 12, dy: 4, anchor: 'start', color: '#38bdf8', desc: 'DeepSeek（V4 Pro / V4.1 Flash）：消费端免费、单位任务成本极低，代码 SWE-bench 达 96.4%；短板是通用综合智力与多模态逊于海外顶配、高峰易排队。' },
+        { name: 'Qwen4 Max (43)', x: 43, y: 84, dx: -12, dy: 4, anchor: 'end', color: '#34d399', desc: '通义千问 Qwen4 Max：AA 智力指数 43，中文公文均衡且免费额度稳；短板是极限推理与海外第一梯队（60–65）代差明显。' },
+        { name: '豆包 Doubao', x: 38, y: 90, dx: 0, dy: 21, anchor: 'middle', color: '#facc15', desc: '豆包 Doubao：国内语音交互与日常快问快答最顺手；短板是未进入全球前沿智力榜前列，不适合深度研究与复杂算账。' }
       ];
 
-      const padL = 64, padR = 28, padT = 26, padB = 42, W = 760, H = 285;
+      const padL = 70, padR = 54, padT = 46, padB = 48, W = 800, H = 355;
       const plotW = W - padL - padR, plotH = H - padT - padB;
-      const mapX = v => padL + ((v - 55) / 48) * plotW;
-      const mapY = v => padT + ((100 - v) / 58) * plotH;
-      const midX = mapX(85), midY = mapY(75);
+      const mapX = v => padL + ((v - 34) / 35) * plotW;
+      const mapY = v => padT + ((100 - v) / 70) * plotH;
+      const midX = mapX(53), midY = mapY(70);
 
       let html = `
         <rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.14)"/>
-        <rect x="${padL}" y="${padT}" width="${midX - padL}" height="${midY - padT}" fill="rgba(56,189,248,0.06)"/>
-        <rect x="${midX}" y="${padT}" width="${padL + plotW - midX}" height="${midY - padT}" fill="rgba(52,211,153,0.08)"/>
+        <rect x="${padL}" y="${padT}" width="${midX - padL}" height="${midY - padT}" fill="rgba(56,189,248,0.05)"/>
+        <rect x="${midX}" y="${padT}" width="${padL + plotW - midX}" height="${midY - padT}" fill="rgba(52,211,153,0.07)"/>
         <rect x="${midX}" y="${midY}" width="${padL + plotW - midX}" height="${padT + plotH - midY}" fill="rgba(251,146,60,0.06)"/>
-        <line x1="${midX}" y1="${padT}" x2="${midX}" y2="${padT + plotH}" stroke="rgba(255,255,255,0.16)" stroke-dasharray="5 4"/>
-        <line x1="${padL}" y1="${midY}" x2="${padL + plotW}" y2="${midY}" stroke="rgba(255,255,255,0.16)" stroke-dasharray="5 4"/>
-        <text x="${padL + 10}" y="${padT + 18}" font-size="11" font-weight="700" fill="#7dd3fc">国产免费主力区（高性价比日常办公）</text>
-        <text x="${padL + plotW - 10}" y="${padT + 18}" text-anchor="end" font-size="11" font-weight="700" fill="#6ee7b7">高能高性价比甜点区</text>
-        <text x="${padL + plotW - 10}" y="${padT + plotH - 10}" text-anchor="end" font-size="11" font-weight="700" fill="#fdba74">海外付费旗舰区（约 $20/月 · 复杂终审）</text>
-        <text x="${padL + plotW / 2}" y="${H - 12}" text-anchor="middle" font-size="12" font-weight="700" fill="#94a3b8">综合能力上限（推理 · 长文档 · 复杂交付） →</text>
-        <text x="20" y="${padT + plotH / 2}" text-anchor="middle" font-size="12" font-weight="700" fill="#94a3b8" transform="rotate(-90 20 ${padT + plotH / 2})">消费端性价比 / 免费友好度 →</text>
+        <line x1="${midX}" y1="${padT}" x2="${midX}" y2="${padT + plotH}" stroke="rgba(255,255,255,0.18)" stroke-dasharray="5 4"/>
+        <line x1="${padL}" y1="${midY}" x2="${padL + plotW}" y2="${midY}" stroke="rgba(255,255,255,0.18)" stroke-dasharray="5 4"/>
+        <text x="${padL + 8}" y="26" font-size="11.5" font-weight="700" fill="#7dd3fc">◀ 国产免费/低成本区（AA 指数 40–48 · 适合初稿与日常）</text>
+        <text x="${padL + plotW - 8}" y="26" text-anchor="end" font-size="11.5" font-weight="700" fill="#fdba74">海外第一梯队（AA 指数 57–65 · 高上限/多为付费） ▶</text>
+        <text x="${mapX(40)}" y="${padT + plotH + 18}" text-anchor="middle" font-size="11" fill="#64748b">40</text>
+        <text x="${mapX(50)}" y="${padT + plotH + 18}" text-anchor="middle" font-size="11" fill="#64748b">50</text>
+        <text x="${mapX(60)}" y="${padT + plotH + 18}" text-anchor="middle" font-size="11" fill="#64748b">60</text>
+        <text x="${mapX(65)}" y="${padT + plotH + 18}" text-anchor="middle" font-size="11" fill="#64748b">65</text>
+        <text x="${padL + plotW / 2}" y="${H - 10}" text-anchor="middle" font-size="12" font-weight="700" fill="#94a3b8">Artificial Analysis 综合智力指数参考（越高越强） →</text>
+        <text x="22" y="${padT + plotH / 2}" text-anchor="middle" font-size="12" font-weight="700" fill="#94a3b8" transform="rotate(-90 22 ${padT + plotH / 2})">消费端性价比 / 免费友好度 →</text>
       `;
 
       models.forEach((m, idx) => {
         const cx = mapX(m.x), cy = mapY(m.y);
-        const dy = idx % 2 === 0 ? -13 : 20;
         html += `
           <g class="q-node" data-idx="${idx}" style="cursor:pointer;">
             <circle cx="${cx}" cy="${cy}" r="11" fill="${m.color}" fill-opacity="0.22"/>
-            <circle cx="${cx}" cy="${cy}" r="6" fill="${m.color}" stroke="#0f172a" stroke-width="1.6"/>
-            <text x="${cx}" y="${cy + dy}" text-anchor="middle" font-size="11.8" font-weight="700" fill="#f8fafc">${m.name}</text>
+            <circle cx="${cx}" cy="${cy}" r="5.8" fill="${m.color}" stroke="#0f172a" stroke-width="1.6"/>
+            <text x="${cx + m.dx}" y="${cy + m.dy}" text-anchor="${m.anchor}" font-size="11.8" font-weight="700" fill="#f8fafc">${m.name}</text>
           </g>
         `;
       });
