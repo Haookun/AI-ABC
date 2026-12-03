@@ -282,9 +282,41 @@
 
     footer { padding: 36px 0 56px; text-align: center; font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--border); }
 
+    /* 3-Step Workflow & AGENTS.md Tip Card */
+    .flow-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .flow-step {
+      background: #ffffff;
+      border: 1.5px solid #dbe4f0;
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.16s;
+      text-align: left;
+    }
+    .flow-step:hover { border-color: var(--accent); background: #f8fbff; }
+    .flow-step.active { border-color: var(--accent); background: #eff6ff; box-shadow: 0 6px 16px rgba(37, 99, 235, 0.12); }
+    .flow-tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #e2e8f0; color: #334155; margin-bottom: 6px; }
+    .flow-step.active .flow-tag { background: var(--accent); color: #ffffff; }
+    .flow-step strong { display: block; font-size: 13.8px; color: var(--ink); margin-bottom: 3px; }
+    .flow-step span { font-size: 12px; color: var(--muted); line-height: 1.45; display: block; }
+
+    .agent-tip-card {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1.5px solid #fcd34d;
+      font-size: 13.8px;
+      color: #78350f;
+      line-height: 1.7;
+    }
+    .agent-tip-card strong.tip-title { display: block; font-size: 14.5px; color: #92400e; margin-bottom: 6px; }
+    .agent-tip-card ul { margin: 6px 0 0 18px; }
+    .agent-tip-card li { margin-bottom: 4px; }
+
     @media (max-width: 960px) {
       .hero h1 { font-size: 33px; }
-      .feature-row, .feature-row.reverse, .triage-list, .prompt-grid { grid-template-columns: 1fr; }
+      .feature-row, .feature-row.reverse, .triage-list, .prompt-grid, .flow-3 { grid-template-columns: 1fr; }
       .feature-row.reverse .feature-copy, .feature-row.reverse .feature-visual { order: initial; }
       .nav-links { display: none; }
       .band { padding: 64px 0; }
@@ -321,8 +353,9 @@
         <a class="jump-pill" href="#s2">02 让 AI 帮你做准备</a>
         <a class="jump-pill" href="#s3">03 为什么要建项目</a>
         <a class="jump-pill" href="#s4">04 为什么要开多对话</a>
-        <a class="jump-pill" href="#s5">05 先出计划再执行</a>
-        <a class="jump-pill" href="#s6">06 3 分钟抽检与隔离</a>
+        <a class="jump-pill" href="#s-workflow">05 三步开工流 &amp; AGENTS.md</a>
+        <a class="jump-pill" href="#s5">06 先出计划再执行</a>
+        <a class="jump-pill" href="#s6">07 3 分钟抽检与隔离</a>
       </div>
     </div>
   </header>
