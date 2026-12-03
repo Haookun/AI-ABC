@@ -550,7 +550,61 @@
         </div>
       </div>
 
-      <!-- 05: Delegation Spec & Plan-First Workflow -->
+      <!-- 05: 3-Step Standard Workflow & AGENTS.md Necessity Tip -->
+      <div class="feature-row" id="s-workflow">
+        <div class="feature-copy">
+          <span class="step-badge teal">05 · 标准三步开工流（跨工具接力）</span>
+          <h3>网页版定计划 → Work 建目录与 <code>AGENTS.md</code> → 新开对话干活</h3>
+          <p>
+            实际开工时，<strong>不需要一上来就开桌面 Work 扫描</strong>。新课题最省力、最省额度的接力节奏是三步走：先在网页端把想法聊透、定好计划；再交给 Work 一次性建好文件夹和 <code>AGENTS.md</code>；最后关掉规划窗口，开干净的新对话逐块交付。
+          </p>
+          <div class="agent-tip-card">
+            <strong class="tip-title">💡 小贴士：为什么必须留一份 <code>AGENTS.md</code>（Agent 说明书）？</strong>
+            项目里新开一个干净对话后，AI 就像“新来接班的同事”，完全不记得上个对话定过的规矩。放一份半页纸的 <code>AGENTS.md</code> 在根目录，能解决三个大问题：
+            <ul>
+              <li><strong>防新对话失忆</strong>：每次新开对话让 AI 先读它，目录分工、术语口径和禁词红线立刻统一；</li>
+              <li><strong>防改乱目录</strong>：明确约定“原始资料只读、新成果放 <code>04_待交付成品/</code>”，不乱覆盖文件；</li>
+              <li><strong>越用越顺的活文档</strong>：干活时一旦发现 AI 犯习惯性毛病，纠偏后顺手补进 <code>AGENTS.md</code>，以后永远不再犯。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="feature-visual">
+          <div class="app-card">
+            <div class="app-bar">
+              <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span style="margin-left:8px;">标准开工三步流 · 点击每一步看输入与产出</span></div>
+            </div>
+            <div class="app-body">
+              <div class="flow-3">
+                <button type="button" class="flow-step active" onclick="pickFlow(0, this)">
+                  <span class="flow-tag">STEP 1 · 网页端</span>
+                  <strong>网页对话定计划</strong>
+                  <span>轻量沟通 + 联网查背景，省桌面额度</span>
+                </button>
+                <button type="button" class="flow-step" onclick="pickFlow(1, this)">
+                  <span class="flow-tag">STEP 2 · 桌面 Work</span>
+                  <strong>建目录 + 写 AGENTS.md</strong>
+                  <span>一次性搭好项目骨架与交接说明书</span>
+                </button>
+                <button type="button" class="flow-step" onclick="pickFlow(2, this)">
+                  <span class="flow-tag">STEP 3 · 新开对话</span>
+                  <strong>读说明书接力干活</strong>
+                  <span>一件事开一个干净对话，照规矩交成品</span>
+                </button>
+              </div>
+              <div id="flowOut" class="triage-res"></div>
+              <div class="folder-box" style="font-size:12.2px;">
+                <div style="color:#93c5fd; font-weight:700; margin-bottom:4px;">📄 AGENTS.md（半页纸极简示例 · 放在项目根目录）</div>
+                # 项目目标：深圳新能源汽车后市场与三电维修研究<br />
+                # 目录约定：01_外部文献 与 02_内部调研 只读；所有产出放 04_待交付成品/<br />
+                # 写作口径：语言客观平实，禁用夸张形容词；所有数字必须标明出处或页码<br />
+                # 交接习惯：每完成一个子任务，更新 PROGRESS.md 的最新进度
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 06: Delegation Spec & Plan-First Workflow -->
       <div class="feature-row" id="s5">
         <div class="feature-copy">
           <span class="step-badge">05 · 写清“任务书”与先审计划再执行</span>
@@ -661,6 +715,17 @@
           </div>
           <button class="copy-pill" onclick="copyTpl('tpl4', this)">复制指令</button>
         </div>
+        <div class="p-card" style="grid-column: 1 / -1;">
+          <div>
+            <h4>模板 5：通用极简 AGENTS.md（复制到项目根目录即可）</h4>
+            <p id="tpl5"># AGENTS.md — 项目协作说明
+1. 项目目标：聚焦【填写课题名称】，产出物面向【内部汇报 / 对外发布】。
+2. 目录分工：01_外部文献 与 02_内部调研 为只读输入（严禁修改）；所有新生成的 Word / Excel / PPT 统一放入 04_待交付成品/。
+3. 口径红线：语言客观平实，不写夸张形容词；所有数据必须附原始文件出处或页码，严禁编造。
+4. 交接习惯：每次新开对话先读本文件与 PROGRESS.md；子任务完成后顺手更新 3 行最新进度。</p>
+          </div>
+          <button class="copy-pill" onclick="copyTpl('tpl5', this)">复制 AGENTS.md 模板</button>
+        </div>
       </div>
     </div>
   </section>
@@ -739,6 +804,18 @@
         ? '✅ 4 / 4 项已全部核验，这份成果可以放心用于汇报或分发！'
         : `已核验 ${n} / 4 项 · 养成习惯只需 3 分钟`;
     }
+
+    const flowData = [
+      '<strong>Step 1 · 网页版聊清计划（无需先开 Work）：</strong><br />在 DeepSeek / Kimi / ChatGPT 网页版里描述课题目标（若已有零散文件，可顺手贴一张文件名截图），让它反问补全受众、范围和篇幅，最后输出一份《目录方案 + AGENTS.md 草案》。',
+      '<strong>Step 2 · 交给桌面 Work 搭骨架：</strong><br />把网页端敲定的方案复制给 WorkBuddy / Claude Cowork，让它一次性建好 <code>01_外部文献</code> 到 <code>04_待交付成品</code> 文件夹、把现有文件归位，并在根目录写好初版 <code>AGENTS.md</code>。',
+      '<strong>Step 3 · 关掉搭骨架窗口，新开独立对话干活：</strong><br />按子任务分别新开对话（对话 1 理访谈、对话 2 洗数据、对话 3 写终稿）。第一句话只需写：“请先阅读根目录 AGENTS.md，然后执行……”——既干净又不会忘规矩。'
+    ];
+    function pickFlow(idx, btn) {
+      document.querySelectorAll('.flow-step').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('flowOut').innerHTML = flowData[idx];
+    }
+    document.getElementById('flowOut').innerHTML = flowData[0];
 
     function copyTpl(id, btn) {
       navigator.clipboard?.writeText(document.getElementById(id).innerText).then(() => {
