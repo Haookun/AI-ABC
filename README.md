@@ -9,7 +9,7 @@
 | 课次 | 主题 | 状态 | 入口 |
 | :--- | :--- | :--- | :--- |
 | **第 01 课** | 核心能力全景与实战（LLM → 深度思考 → 联网 → RAG → MCP → Agent → Skill → Harness） | 已上线 | [进入第 01 课](https://haookun.github.io/AI-ABC/lessons/01-ai-basics/) · [网页讲义](https://haookun.github.io/AI-ABC/docs/01-handbook.html) · [Markdown 讲义](https://haookun.github.io/AI-ABC/docs/01-handbook.md) |
-| **第 02 课** | Prompt 结构化表达与行业研究写作实战 | 筹备中 | [见官网首页大纲](https://haookun.github.io/AI-ABC/#curriculum) |
+| **第 02 课** | 如何使用 Agent：从“聊天提问”到“项目化协同”的方法学 | 已上线 | [进入第 02 课](./lessons/02-agent-workflow/index.html) · [网页讲义](./docs/02-handbook.html) · [Markdown 讲义](./docs/02-handbook.md) |
 | **第 03 课** | 长文档精读与机构知识库（RAG）搭建 | 筹备中 | [见官网首页大纲](https://haookun.github.io/AI-ABC/#curriculum) |
 | **第 04 课** | 深度思考、数据清洗与可视化图表自动化 | 筹备中 | [见官网首页大纲](https://haookun.github.io/AI-ABC/#curriculum) |
 | **第 05 课** | MCP 连接器实战：接入专业诊断与外部数据 | 筹备中 | [见官网首页大纲](https://haookun.github.io/AI-ABC/#curriculum) |

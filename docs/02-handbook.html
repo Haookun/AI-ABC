@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《AI入门很简单》第 02 课完整参考讲义</title>
+  <style>
+    :root {
+      --bg: #f8fafd;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --ink-2: #475569;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.85;
+      font-size: 15.8px;
+      padding: 36px 20px 64px;
+    }
+    .doc {
+      max-width: 880px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 48px 52px;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.05);
+    }
+    .topbar {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
+      padding-bottom: 20px; margin-bottom: 28px; border-bottom: 1px solid var(--border);
+      font-size: 13.8px;
+    }
+    .topbar a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .topbar a:hover { text-decoration: underline; }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); font-size: 12.5px; font-weight: 700; margin-bottom: 12px;
+    }
+    h1 { font-size: 32px; line-height: 1.3; margin-bottom: 14px; }
+    .lead { color: var(--ink-2); font-size: 16px; margin-bottom: 28px; }
+    h2 { font-size: 22px; margin: 36px 0 14px; padding-left: 12px; border-left: 4px solid var(--accent); }
+    h3 { font-size: 17.5px; margin: 22px 0 10px; color: var(--ink); }
+    p { margin-bottom: 13px; color: var(--ink-2); }
+    ul, ol { margin: 10px 0 16px 22px; color: var(--ink-2); }
+    li { margin-bottom: 8px; }
+    blockquote {
+      margin: 14px 0 18px; padding: 14px 18px; border-radius: 12px;
+      background: #f8fafc; border-left: 3.5px solid var(--teal); color: var(--ink); font-size: 14.5px;
+    }
+    code {
+      background: #f1f5f9; padding: 2px 6px; border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; color: #0f172a;
+    }
+    .tree {
+      background: #0f172a; color: #e2e8f0; border-radius: 12px; padding: 16px 20px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.8; margin: 14px 0 18px;
+    }
+    @media (max-width: 720px) { .doc { padding: 28px 22px; } h1 { font-size: 26px; } }
+    @media print { body { background: #fff; padding: 0; } .doc { border: none; box-shadow: none; padding: 0; } .topbar { display: none; } }
+  </style>
+</head>
+<body>
+  <article class="doc">
+    <div class="topbar">
+      <div><a href="../lessons/02-agent-workflow/index.html">← 返回第 02 课交互展示页</a> · <a href="../index.html">课程官网主页</a></div>
+      <div><a href="./02-handbook.md" target="_blank">查看 Markdown 原文</a></div>
+    </div>
+
+    <span class="badge">AI入门很简单 · 第 02 课完整参考讲义</span>
+    <h1>如何使用 Agent：从“聊天框提问”到“项目化协同”的方法学</h1>
+    <p class="lead">面向非计算机专业同事的 Agent 实操指南：学会任务选型、让 AI 辅助整理与制定计划、建立项目底座、拆解多对话防串味，以及 3 分钟成品抽检。</p>
+
+    <h2>一、核心思维切换：聊天式 AI vs. Agent 智能体</h2>
+    <p>很多同事装好 WorkBuddy、Claude Cowork 或 Kimi Work 后，还是习惯把它们当成“高级搜索框”来用，往往觉得不如自己动手快。两者的使用逻辑完全不同：</p>
+    <ul>
+      <li><strong>普通网页对话（问答模式）</strong>：适合 1–2 步内完成、只需文字建议的轻量任务（改一句通知、查一个术语、临时头脑风暴）。</li>
+      <li><strong>Agent 智能体（委派模式）</strong>：像一位执行力极强、但刚入职第一天的新同事。适合跨多份本地文件、需要 3 步以上串联、调用工具并输出真实 Word / Excel / PPT 成品的工作。</li>
+    </ul>
+    <p>参考 <a href="https://www.anthropic.com/research/building-effective-agents" target="_blank">Anthropic《Building Effective Agents》</a> 的建议：能用单步提问解决的问题，不要强行上复杂 Agent 流程；把 Agent 留给多步、跨文件、可验收的任务。</p>
+
+    <h2>二、不知道怎么做？先让 AI 帮你“做准备”</h2>
+    <h3>1. 让 AI 辅助整理混乱文件夹</h3>
+    <p>面对几十个命名混乱的 PDF、PPT 和表格时，可以先让桌面 Agent 只读扫描一遍，给出目录分类和重命名对照表，你确认后再动手归档：</p>
+    <blockquote>“请先只读扫描当前文件夹里的全部文件名称和前几页内容，不要移动或删除任何文件。帮我按用途设计一套子目录分类方案和统一重命名规则，等我回复‘同意’后再执行整理。”</blockquote>
+    <div class="tree">📁 汽车后市场研究项目/<br />├── 01_政策与外部文献/ （只读输入：外部 PDF、行业公告）<br />├── 02_内部调研与访谈/ （只读输入：企业访谈纪要、问卷原始表）<br />├── 03_历年汇报参考/ （风格样板：过往 PPT 或优秀报告）<br />├── 04_待交付成品/ （输出区：新生成的 Word / Excel / PPT）<br />└── 任务说明.txt （项目口径、术语与禁用红线）</div>
+
+    <h3>2. 让 AI 辅助制定计划并“反向提问”</h3>
+    <p>遇到新课题不知从何下手时，让 AI 先列一个 4–5 步的执行计划，并主动反问你还需要补充哪 3 项关键信息（受众、地区范围、篇幅等），把模糊想法聊清楚再开工。</p>
+
+    <h2>三、为什么要“建立项目”（Project / 专属工作区）？</h2>
+    <ul>
+      <li><strong>规则一次配置，全项目继承</strong>：把研究背景、常见术语、写作文风和核心参考资料放进项目层，之后在项目里新开的每一次对话都会自动生效，不用每次重复叮嘱。</li>
+      <li><strong>边界清晰，防串味更安全</strong>：不同课题建独立项目，目录权限只开放到当前项目文件夹，避免误读误改其他无关文件。</li>
+    </ul>
+
+    <h2>四、同一个项目里，为什么要“设立多个对话”？</h2>
+    <p>对应第 01 课的“会议桌（Context Window）”概念：如果在一个对话框里从头聊到尾，早期废稿、报错日志和临时插问会不断塞满桌面，导致 AI 越聊越糊涂（上下文腐化）。</p>
+    <p><strong>建议做法是“一件事开一个新对话”</strong>：对话 1 专职提炼访谈痛点、对话 2 专职清洗数据与调用 <code>ev-diagnosis-mcp</code>、对话 3 专职汇总前两步干净结论写出最终报告。这样桌面始终干净，某个环节跑偏了也可以随时重开而不影响其他成果。</p>
+
+    <h2>五、写清“委派任务书”与先审计划再执行</h2>
+    <ol>
+      <li><strong>任务书四要素</strong>：明确目标 + 指定输入目录 + 禁用红线 + 验收标准（例如字数上限、必须标明出处、Excel 带公式）。</li>
+      <li><strong>Plan-First（先列计划再动手）</strong>：耗时较长的任务，先要求 Agent 用十几秒列出执行步骤与要改的文件，人工确认方向无误后再放行执行。</li>
+    </ol>
+
+    <h2>六、收成果与安全底线：3 分钟抽检法 + 目录隔离</h2>
+    <p>结合 <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank">OpenAI《A Practical Guide to Building AI Agents》</a> 的人机复核原则，收到 Agent 交付的文件后务必花 3 分钟抽检：</p>
+    <ul>
+      <li>抽查 3 个关键数字，点回原文或源表格核对出处；</li>
+      <li>检查 Excel 汇总公式的起止行范围，防止漏行或错列；</li>
+      <li>核对年份与地区口径，防止旧政策混入当前结论；</li>
+      <li>原始文件永远保留只读备份，只把工作副本目录授权给 Agent；对外发送前确认敏感信息已脱敏。</li>
+    </ul>
+  </article>
+</body>
+</html>

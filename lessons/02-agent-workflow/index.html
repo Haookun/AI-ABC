@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI入门很简单 · 第 02 课：如何使用 Agent（项目化协同方法学）</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f6f8fc;
+      --ink: #0f172a;
+      --ink-2: #475569;
+      --muted: #64748b;
+      --border: #e5eaf2;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --radius: 20px;
+      --shadow: 0 18px 48px rgba(15, 23, 42, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.85;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Sticky Navbar */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 28px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { font-weight: 800; font-size: 17px; color: var(--ink); display: flex; align-items: center; gap: 10px; text-decoration: none !important; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #0d9488); }
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 14.5px; }
+    .nav-links a { color: var(--ink-2); font-weight: 500; }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+    .nav-cta {
+      background: var(--ink);
+      color: #fff !important;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .nav-cta:hover { background: var(--accent); }
+
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+    .band { padding: 92px 0; }
+    .band.soft { background: var(--bg-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .band.dark { background: linear-gradient(180deg, #0f172a 0%, #15223d 100%); color: #f8fafc; }
+
+    /* Hero */
+    .hero {
+      padding: 88px 0 78px;
+      text-align: center;
+      background: radial-gradient(circle at 50% -10%, #e8f0ff 0%, #ffffff 58%);
+    }
+    .lesson-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .hero h1 { font-size: 45px; line-height: 1.22; font-weight: 800; letter-spacing: -0.02em; max-width: 880px; margin: 0 auto 18px; }
+    .hero p { font-size: 17.6px; color: var(--ink-2); max-width: 760px; margin: 0 auto 34px; }
+    .hero-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 44px; }
+    .btn-primary {
+      background: var(--accent); color: #fff; padding: 13px 28px; border-radius: 999px;
+      font-weight: 700; font-size: 15.5px; box-shadow: 0 10px 24px rgba(37, 99, 235, 0.24);
+    }
+    .btn-primary:hover { text-decoration: none; opacity: 0.94; }
+    .btn-ghost {
+      background: #fff; color: var(--ink); border: 1px solid var(--border);
+      padding: 13px 26px; border-radius: 999px; font-weight: 600; font-size: 15.5px;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+    .jump-strip {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      max-width: 980px; margin: 0 auto;
+    }
+    .jump-pill {
+      background: #fff; border: 1px solid var(--border); color: var(--ink-2);
+      padding: 7px 15px; border-radius: 999px; font-size: 13px; font-weight: 600; transition: all 0.15s;
+    }
+    .jump-pill:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); text-decoration: none; }
+
+    /* Section Head */
+    .sec-head { text-align: center; max-width: 760px; margin: 0 auto 62px; }
+    .sec-tag { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: 0.8px; margin-bottom: 10px; }
+    .sec-head h2 { font-size: 34px; line-height: 1.28; font-weight: 800; margin-bottom: 14px; }
+    .sec-head p { font-size: 16.5px; color: var(--ink-2); }
+
+    /* Feature Showcase Rows */
+    .feature-row {
+      display: grid;
+      grid-template-columns: 0.94fr 1.16fr;
+      gap: 56px;
+      align-items: center;
+      padding: 58px 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 72px;
+    }
+    .feature-row:first-of-type { padding-top: 10px; }
+    .feature-row:last-of-type { border-bottom: none; padding-bottom: 10px; }
+    .feature-row.reverse { grid-template-columns: 1.16fr 0.94fr; }
+    .feature-row.reverse .feature-copy { order: 2; }
+    .feature-row.reverse .feature-visual { order: 1; }
+
+    .step-badge {
+      display: inline-block; font-size: 12.5px; font-weight: 700; padding: 5px 13px;
+      border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-bottom: 14px;
+    }
+    .step-badge.teal { background: var(--teal-soft); color: var(--teal); }
+    .step-badge.amber { background: var(--amber-soft); color: var(--amber); }
+    .step-badge.purple { background: var(--purple-soft); color: var(--purple); }
+    .step-badge.red { background: var(--red-soft); color: var(--red); }
+
+    .feature-copy h3 { font-size: 27px; line-height: 1.32; font-weight: 800; margin-bottom: 16px; }
+    .feature-copy p { color: var(--ink-2); margin-bottom: 15px; font-size: 15.6px; }
+
+    .key-points { list-style: none; display: flex; flex-direction: column; gap: 11px; margin-top: 16px; }
+    .key-points li { display: flex; gap: 10px; align-items: flex-start; font-size: 14.6px; color: var(--ink); line-height: 1.68; }
+    .kp-icon {
+      flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
+      background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; margin-top: 3px;
+    }
+
+    .tip-note {
+      margin-top: 16px; padding: 12px 16px; border-radius: 12px;
+      background: var(--bg-soft); border-left: 3.5px solid var(--accent);
+      font-size: 13.8px; color: var(--ink-2);
+    }
+
+    /* Simulated App Window */
+    .app-card {
+      background: #ffffff;
+      border: 1px solid #dbe4f0;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .app-bar {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px 18px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .dots { display: flex; gap: 7px; align-items: center; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot.r { background: #ef4444; } .dot.y { background: #f59e0b; } .dot.g { background: #22c55e; }
+    .seg-switch { display: inline-flex; background: rgba(255, 255, 255, 0.12); padding: 3px; border-radius: 999px; gap: 3px; }
+    .seg-btn {
+      border: none; background: transparent; color: #cbd5e1; padding: 5px 12px;
+      border-radius: 999px; font-size: 12.2px; font-weight: 600; cursor: pointer; transition: all 0.15s;
+    }
+    .seg-btn.active { background: #ffffff; color: #0f172a; }
+    .app-body { padding: 24px; background: #f8fafd; display: flex; flex-direction: column; gap: 15px; }
+
+    .bubble-row { display: flex; gap: 12px; align-items: flex-start; }
+    .bubble-row.user { flex-direction: row-reverse; }
+    .av {
+      flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 700;
+    }
+    .av.u { background: var(--accent); color: #fff; }
+    .av.a { background: #0f172a; color: #93c5fd; }
+    .bubble { max-width: 88%; padding: 13px 17px; border-radius: 14px; font-size: 14px; line-height: 1.7; }
+    .bubble-row.user .bubble { background: var(--accent); color: #fff; border-top-right-radius: 4px; }
+    .bubble-row.ai .bubble { background: #fff; color: var(--ink); border: 1px solid var(--border); border-top-left-radius: 4px; }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Interactive Task Triage */
+    .triage-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .triage-btn {
+      text-align: left; background: #fff; border: 1.5px solid #dbe4f0; border-radius: 12px;
+      padding: 12px 14px; cursor: pointer; font-size: 13.5px; color: var(--ink); transition: all 0.15s;
+    }
+    .triage-btn:hover { border-color: var(--accent); background: #f8fbff; }
+    .triage-btn.active { border-color: var(--accent); background: #eff6ff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12); }
+    .triage-btn strong { display: block; font-size: 13.8px; margin-bottom: 3px; }
+    .triage-res {
+      background: #fff; border: 1px solid #bfdbfe; border-radius: 12px;
+      padding: 14px 16px; font-size: 13.8px; color: var(--ink-2); line-height: 1.68;
+    }
+
+    /* Folder Tree & Multi-chat UI */
+    .folder-box {
+      background: #0f172a; color: #e2e8f0; border-radius: 12px; padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.6px; line-height: 1.75;
+    }
+    .thread-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .thread-tab {
+      border: 1px solid #cbd5e1; background: #fff; color: var(--ink-2);
+      padding: 6px 12px; border-radius: 10px; font-size: 12.6px; font-weight: 700; cursor: pointer;
+    }
+    .thread-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    /* Plan-First Approval Box */
+    .plan-box {
+      background: #fff; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 14px 16px; font-size: 13.5px;
+    }
+    .plan-actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .btn-ok { background: #16a34a; color: #fff; border: none; padding: 7px 15px; border-radius: 8px; font-weight: 700; font-size: 12.8px; cursor: pointer; }
+    .btn-edit { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 7px 15px; border-radius: 8px; font-weight: 700; font-size: 12.8px; cursor: pointer; }
+
+    /* Checklist Interactive */
+    .chk-row {
+      display: flex; align-items: flex-start; gap: 10px; background: #fff;
+      border: 1px solid var(--border); border-radius: 11px; padding: 11px 14px; font-size: 13.6px; cursor: pointer;
+    }
+    .chk-row input { margin-top: 4px; width: 16px; height: 16px; accent-color: var(--accent); }
+
+    /* Prompt Kit Cards */
+    .prompt-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .p-card {
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .p-card h4 { font-size: 17px; color: #fff; margin-bottom: 6px; }
+    .p-card p { font-size: 13.8px; color: #cbd5e1; line-height: 1.7; white-space: pre-line; }
+    .copy-pill {
+      align-self: flex-start; border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.1);
+      color: #fff; padding: 7px 15px; border-radius: 999px; font-size: 12.8px; font-weight: 600; cursor: pointer;
+    }
+    .copy-pill:hover { background: #2563eb; border-color: #2563eb; }
+
+    /* Doc Banner */
+    .doc-banner {
+      background: linear-gradient(135deg, #f8fbff 0%, #edf4ff 100%);
+      border: 1.5px solid #bfdbfe; border-radius: 22px; padding: 40px 44px;
+      display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap;
+    }
+    .doc-banner h3 { font-size: 24px; margin-bottom: 8px; }
+    .doc-banner p { color: var(--ink-2); max-width: 650px; font-size: 15.2px; }
+    .doc-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+    footer { padding: 36px 0 56px; text-align: center; font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--border); }
+
+    @media (max-width: 960px) {
+      .hero h1 { font-size: 33px; }
+      .feature-row, .feature-row.reverse, .triage-list, .prompt-grid { grid-template-columns: 1fr; }
+      .feature-row.reverse .feature-copy, .feature-row.reverse .feature-visual { order: initial; }
+      .nav-links { display: none; }
+      .band { padding: 64px 0; }
+    }
+  </style>
+</head>
+<body id="top">
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../../index.html"><span class="brand-dot"></span>AI入门很简单</a>
+      <div class="nav-links">
+        <a href="#methods">核心方法学</a>
+        <a href="#s3">项目与多对话</a>
+        <a href="#templates">实战模板库</a>
+        <a href="../../index.html">课程官网首页</a>
+        <a href="#handbook" class="nav-cta">附：完整参考讲义</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="lesson-pill">第 02 课 · Agent 实战方法学</div>
+      <h1>如何使用 Agent：<br />从“聊天框提问”到“项目化协同”</h1>
+      <p>
+        装好 WorkBuddy、Claude Cowork 或 Kimi Work 之后，为什么很多人用起来还是觉得“不如自己动手快”？关键在于不能再用“搜一下”的心态跟 Agent 聊天。这节课用 6 个实操方法，带你学会<strong>让 AI 辅助起手、建立项目底座、拆分多个对话、先审计划再执行</strong>。
+      </p>
+      <div class="hero-actions">
+        <a href="#s1" class="btn-primary">开始学习 6 步方法学 ↓</a>
+        <a href="#templates" class="btn-ghost">直接拿走 4 套实战起手模板</a>
+      </div>
+      <div class="jump-strip">
+        <a class="jump-pill" href="#s1">01 思维切换与选型</a>
+        <a class="jump-pill" href="#s2">02 让 AI 帮你做准备</a>
+        <a class="jump-pill" href="#s3">03 为什么要建项目</a>
+        <a class="jump-pill" href="#s4">04 为什么要开多对话</a>
+        <a class="jump-pill" href="#s5">05 先出计划再执行</a>
+        <a class="jump-pill" href="#s6">06 3 分钟抽检与隔离</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="band" id="methods">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">六步 Agent 工作法</div>
+        <h2>把 Agent 当成“执行力极强的新同事”，而不是高级搜索框</h2>
+        <p>继续以“汽车后市场与维修领域研究”为案例，下面每个窗口都可以点击体验不同操作效果。</p>
+      </div>
+
+      <!-- 01: Mindset Shift & Triage -->
+      <div class="feature-row" id="s1">
+        <div class="feature-copy">
+          <span class="step-badge">01 · 思维切换与任务选型</span>
+          <h3>先判断：这件事该用“普通聊天”，还是派给 Agent？</h3>
+          <p>
+            很多同事学了 Agent 后，连“查一个名词解释”都要打开桌面工作台等它规划半天，反而觉得慢。其实两者分工非常清楚：
+          </p>
+          <ul class="key-points">
+            <li><span class="kp-icon">💬</span><span><strong>普通对话（快问答）</strong>：一两步就能出结果、只需要文字建议（如润色一段邮件、查故障码含义、头脑风暴）。</span></li>
+            <li><span class="kp-icon">🤖</span><span><strong>交给 Agent（重交付）</strong>：涉及多份本地文件、需要拆成 3 步以上、要联网/调工具、且最终要交付真实 Word / Excel / PPT 成品。</span></li>
+          </ul>
+          <div class="tip-note">
+            据 <a href="https://www.anthropic.com/research/building-effective-agents" target="_blank">Anthropic《Building Effective Agents》</a> 的核心建议：能用单步提示解决的简单任务，不要强行上复杂 Agent 流程；把 Agent 留给多步、跨文件、可验收的工作。
+          </div>
+        </div>
+        <div class="feature-visual">
+          <div class="app-card">
+            <div class="app-bar">
+              <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span style="margin-left:8px;">互动判断 · 点击下方日常任务看怎么选</span></div>
+            </div>
+            <div class="app-body">
+              <div class="triage-list">
+                <button type="button" class="triage-btn active" onclick="pickTriage(0, this)">
+                  <strong>任务 A：改写会议通知</strong>
+                  把一段口水话改成正式邮件通知
+                </button>
+                <button type="button" class="triage-btn" onclick="pickTriage(1, this)">
+                  <strong>任务 B：整理 18 份调研资料</strong>
+                  把 PDF、PPT 和录音纪要分类并提炼痛点表
+                </button>
+                <button type="button" class="triage-btn" onclick="pickTriage(2, this)">
+                  <strong>任务 C：查一个专业缩写</strong>
+                  问一下什么是动力电池 SOH 健康度
+                </button>
+                <button type="button" class="triage-btn" onclick="pickTriage(3, this)">
+                  <strong>任务 D：出周报 + 故障成本对比</strong>
+                  联网抓本周政策 + 调 MCP 查费用 + 写 Word
+                </button>
+              </div>
+              <div class="triage-res" id="triageOut"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02: AI-Assisted Prep (Folder Organization & Planning) -->
+      <div class="feature-row reverse" id="s2">
+        <div class="feature-copy">
+          <span class="step-badge teal">02 · 不知道怎么做？先让 AI 帮你做准备</span>
+          <h3>文件乱、没思路时，先让 AI 帮你“理目录”和“定计划”</h3>
+          <p>
+            新手最怕“我连文件夹怎么分、计划怎么写都不知道，怎么给 Agent 派活？”——其实<strong>“准备工作”本身就可以交给 AI 辅助完成</strong>：
+          </p>
+          <ul class="key-points">
+            <li><span class="kp-icon">1</span><span><strong>辅助整理文件夹</strong>：面对几十个命名混乱的文件，先让 Agent 只读扫描一遍，给出“建议子目录 + 重命名方案”，你确认后再执行归档。</span></li>
+            <li><span class="kp-icon">2</span><span><strong>辅助制定计划（反向提问）</strong>：只知道大概目标时，让 AI 先拟 5 步研究路线，并主动列出“还需要你补充的 3 个关键问题”，把模糊想法聊清楚再开工。</span></li>
+          </ul>
+        </div>
+        <div class="feature-visual">
+          <div class="app-card">
+            <div class="app-bar">
+              <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span style="margin-left:8px;">AI 辅助起手演示 · 点击切换场景</span></div>
+              <div class="seg-switch">
+                <button class="seg-btn active" onclick="togglePair('prep-file', 'prep-plan', this)">① AI 帮理文件夹</button>
+                <button class="seg-btn" onclick="togglePair('prep-plan', 'prep-file', this)">② AI 帮定计划</button>
+              </div>
+            </div>
+            <div class="app-body">
+              <div id="prep-file" class="panel active">
+                <div class="bubble-row user"><div class="av u">我</div><div class="bubble">这个“后市场研究”文件夹里混了 20 多个 PDF、PPT 和 Excel，我自己理不清，请先扫描一遍给出整理方案，先别移动文件。</div></div>
+                <div class="bubble-row ai" style="margin-top:12px;">
+                  <div class="av a">AI</div>
+                  <div class="bubble">
+                    已扫描全部 23 个文件，建议按用途拆成 4 个子目录并统一前缀日期：
+                    <div class="folder-box" style="margin-top:8px;">📁 01_政策与外部文献/ （含 8 份 PDF）<br />📁 02_内部调研与访谈/ （含 6 份纪要与问卷表）<br />📁 03_历年汇报参考/ （含 4 份旧 PPT）<br />📁 04_待交付成品/ （空目录，专放新生成的报告）</div>
+                    <div style="margin-top:8px; font-size:12.8px; color:#0f766e;"><strong>确认执行整理吗？</strong>（回复“同意”后自动归类，原文件不删内容）</div>
+                  </div>
+                </div>
+              </div>
+              <div id="prep-plan" class="panel">
+                <div class="bubble-row user"><div class="av u">我</div><div class="bubble">我想做一篇“深圳新能源车三电维修现状”的研究简报，但还没想好怎么拆步骤，请帮我列计划并反问我缺什么信息。</div></div>
+                <div class="bubble-row ai" style="margin-top:12px;">
+                  <div class="av a">AI</div>
+                  <div class="bubble">
+                    建议分 4 步推进：① 梳理公开政策与保有量基线 → ② 汇总内部访谈痛点 → ③ 调 <code>ev-diagnosis-mcp</code> 补典型故障成本 → ④ 成稿与排版。<br /><br />
+                    <strong>开工前请先确认 3 个问题：</strong><br />
+                    1. 这份简报是给<strong>内部课题组看</strong>还是<strong>对外汇报</strong>？<br />
+                    2. 研究范围是否<strong>仅限深圳</strong>，还是涵盖大湾区？<br />
+                    3. 预期篇幅是 <strong>1 页纸速览</strong>还是 <strong>5,000 字详报</strong>？
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03: Why Build a Project -->
+      <div class="feature-row" id="s3">
+        <div class="feature-copy">
+          <span class="step-badge purple">03 · 为什么要“建立项目”（Project / 工作区）</span>
+          <h3>建一次“项目底座”，省去每次开对话重复贴背景和规矩</h3>
+          <p>
+            WorkBuddy 的工作区、Claude / ChatGPT 的 Projects、Kimi 的挂载目录，本质都是同一个机制：<strong>把“长期不变的东西”固定在项目层</strong>。
+          </p>
+          <ul class="key-points">
+            <li><span class="kp-icon">1</span><span><strong>规则一次写好，全项目继承</strong>：把研究口径（如“语言客观平实、不写夸张形容词”）、机构缩写、参考报告放进项目，以后每次新开对话都自动生效。</span></li>
+            <li><span class="kp-icon">2</span><span><strong>课题隔离，不串味更安全</strong>：后市场研究建一个项目，行政采购建另一个项目；文件权限只授权给当前项目目录，不会误读误改其他工作文档。</span></li>
+          </ul>
+        </div>
+        <div class="feature-visual">
+          <div class="app-card">
+            <div class="app-bar">
+              <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span style="margin-left:8px;">“建立项目” vs. “散装聊天”对比</span></div>
+            </div>
+            <div class="app-body">
+              <svg viewBox="0 0 560 228" width="100%" role="img" aria-label="项目结构与多对话继承关系图">
+                <rect x="8" y="8" width="544" height="92" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+                <text x="26" y="34" font-size="14" font-weight="800" fill="#1e3a8a">📁 项目：汽车后市场与维修研究（一次配置，长期共用）</text>
+                <rect x="26" y="48" width="158" height="36" rx="8" fill="#fff" stroke="#93c5fd" /><text x="105" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">📌 项目口径 / 禁词红线</text>
+                <rect x="198" y="48" width="164" height="36" rx="8" fill="#fff" stroke="#93c5fd" /><text x="280" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">📚 固定参考文献 &amp; PPT</text>
+                <rect x="376" y="48" width="158" height="36" rx="8" fill="#fff" stroke="#93c5fd" /><text x="455" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">🔧 绑定工具 / 模板</text>
+
+                <line x1="115" y1="100" x2="115" y2="132" stroke="#2563eb" stroke-width="2" />
+                <line x1="280" y1="100" x2="280" y2="132" stroke="#0d9488" stroke-width="2" />
+                <line x1="445" y1="100" x2="445" y2="132" stroke="#7c3aed" stroke-width="2" />
+
+                <rect x="20" y="134" width="166" height="82" rx="12" fill="#fff" stroke="#bfdbfe" />
+                <text x="103" y="160" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">对话 1：访谈提炼</text>
+                <text x="103" y="182" text-anchor="middle" font-size="11.5" fill="#475569">只放 6 份访谈录音稿</text>
+                <text x="103" y="200" text-anchor="middle" font-size="11.5" fill="#1d4ed8">产出：痛点汇总表</text>
+
+                <rect x="197" y="134" width="166" height="82" rx="12" fill="#fff" stroke="#99f6e4" />
+                <text x="280" y="160" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">对话 2：数据与 MCP</text>
+                <text x="280" y="182" text-anchor="middle" font-size="11.5" fill="#475569">清洗问卷 + 查故障码</text>
+                <text x="280" y="200" text-anchor="middle" font-size="11.5" fill="#0f766e">产出：成本对比 Excel</text>
+
+                <rect x="374" y="134" width="166" height="82" rx="12" fill="#fff" stroke="#ddd6fe" />
+                <text x="457" y="160" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">对话 3：报告成稿</text>
+                <text x="457" y="182" text-anchor="middle" font-size="11.5" fill="#475569">只吃前两步的干净结论</text>
+                <text x="457" y="200" text-anchor="middle" font-size="11.5" fill="#6d28d9">产出：汇报 Word / PPT</text>
+              </svg>
+              <div style="font-size:13px; color:var(--ink-2); background:#fff; border:1px solid var(--border); border-radius:10px; padding:10px 14px;">
+                <strong>核心收益：</strong>项目放“规矩和底稿”，对话放“具体这一步要干的活”。两层分开后，效率翻倍且极少出错。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04: Why Multiple Conversations -->
+      <div class="feature-row reverse" id="s4">
+        <div class="feature-copy">
+          <span class="step-badge amber">04 · 同一个项目里，为什么要“设立多个对话”</span>
+          <h3>一件事开一个新对话：防“会议桌爆满”，也防改跑偏</h3>
+          <p>
+            还记得第 01 课的<strong>“会议桌（Context Window）”</strong>吗？很多同事习惯在一个对话框里连着干五六件事：先聊访谈、再改表格、中途报错十几次、最后还要在同一个窗口写终稿。
+          </p>
+          <ul class="key-points">
+            <li><span class="kp-icon">1</span><span><strong>桌面越脏，AI 越笨（Context Rot）</strong>：旧的废稿、报错日志和无关闲聊会挤占注意力，导致后面忘掉最初的写作要求。</span></li>
+            <li><span class="kp-icon">2</span><span><strong>一件事一个对话，干净又可并行</strong>：整理访谈开对话 1、洗数据开对话 2、写终稿开对话 3。哪个环节跑偏了，直接关掉重开，不影响其他成果，还能同时并行推进。</span></li>
+          </ul>
+        </div>
+        <div class="feature-visual">
+          <div class="app-card">
+            <div class="app-bar">
+              <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span style="margin-left:8px;">工作台左侧对话列表 · 点击对比两种习惯</span></div>
+            </div>
+            <div class="app-body">
+              <div class="thread-tabs">
+                <button type="button" class="thread-tab active" onclick="pickThread('bad', this)">❌ 错误习惯：1 个对话聊 50 轮</button>
+                <button type="button" class="thread-tab" onclick="pickThread('t1', this)">✅ 对话 1：提炼访谈</button>
+                <button type="button" class="thread-tab" onclick="pickThread('t2', this)">✅ 对话 2：清洗数据</button>
+                <button type="button" class="thread-tab" onclick="pickThread('t3', this)">✅ 对话 3：撰写终稿</button>
+              </div>
+              <div id="threadOut" class="triage-res"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 05: Delegation Spec & Plan-First Workflow -->
+      <div class="feature-row" id="s5">
+        <div class="feature-copy">
+          <span class="step-badge">05 · 写清“任务书”与先审计划再执行</span>
+          <h3>派活四要素 + 先出提纲确认，杜绝“返工半小时”</h3>
+          <p>
+            给 Agent 下指令，最怕“帮我整理一下这个文件夹写个报告”。高效委派只需要把话拆成四块：<strong>① 明确目标 + ② 指定输入文件 + ③ 禁用红线 + ④ 验收标准（长什么样才算完成）</strong>。
+          </p>
+          <p>
+            对于耗时超过 3 分钟的任务，养成<strong>“先列计划，等我确认再动手（Plan-First）”</strong>的习惯：让 Agent 用 15 秒先列出步骤和要改的文件，人把关方向无误后再放行。
+          </p>
+        </div>
+        <div class="feature-visual">
+          <div class="app-card">
+            <div class="app-bar">
+              <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span style="margin-left:8px;">互动体验 · Plan-First 先审计划再动手</span></div>
+            </div>
+            <div class="app-body">
+              <div class="bubble-row user">
+                <div class="av u">我</div>
+                <div class="bubble">基于 <code>02_内部调研/</code> 里的 6 份访谈，写一份 1,200 字内三电维修痛点简报放到 <code>04_待交付成品/</code>；严禁编造数字，每条结论标明访谈编号。<strong>先出执行计划，等我确认后再写正文。</strong></div>
+              </div>
+              <div class="plan-box">
+                <strong>📋 Agent 拟定的执行计划（等待你的确认）：</strong>
+                <div style="margin-top:8px; color:var(--ink-2); line-height:1.7;">
+                  1. 读取 <code>02_内部调研/</code> 下的 6 份访谈文档；<br />
+                  2. 提取“设备投入 / 授权壁垒 / 配件周期 / 定损标准”4 类高频痛点与原话编号；<br />
+                  3. 按“结论先行 + 痛点对照表”结构生成 <code>三电维修痛点简报.docx</code> 至 <code>04_待交付成品/</code>。
+                </div>
+                <div class="plan-actions">
+                  <button type="button" class="btn-ok" onclick="setPlanState(true)">✓ 计划无误，开始执行</button>
+                  <button type="button" class="btn-edit" onclick="setPlanState(false)">✎ 补充要求：加上 ev-diagnosis-mcp 案例</button>
+                </div>
+                <div id="planStatus" style="margin-top:10px; font-size:13px; color:var(--muted);">点击上方按钮，体验“先审方向、再批量交付”的协同节奏。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 06: 3-Minute Review & Folder Isolation -->
+      <div class="feature-row reverse" id="s6">
+        <div class="feature-copy">
+          <span class="step-badge red">06 · 收成果与安全底线</span>
+          <h3>3 分钟抽检法 + 目录隔离：让成果靠谱，也不怕改坏原件</h3>
+          <p>
+            Agent 做出来的 Word 和 Excel 通常排版很工整，但正因“看起来很像真的”，人更容易放松警惕。收成果时花 3 分钟做一次重点抽检，同时守住两条文件安全线：
+          </p>
+          <ul class="key-points">
+            <li><span class="kp-icon">🛡️</span><span><strong>原始文件放“只读备份”</strong>：把原始调研表、盖章合同单独留备份，只把工作副本目录授权给 Agent。</span></li>
+            <li><span class="kp-icon">🔍</span><span><strong>抽检不看全部，只查最容易错的 4 处</strong>：数据出处、Excel 公式范围、年份口径和敏感脱敏。</span></li>
+          </ul>
+        </div>
+        <div class="feature-visual">
+          <div class="app-card">
+            <div class="app-bar">
+              <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span style="margin-left:8px;">Agent 成果验收 · 3 分钟抽检清单（可勾选）</span></div>
+            </div>
+            <div class="app-body">
+              <label class="chk-row"><input type="checkbox" onchange="updateChk()" /><span><strong>1. 抽查 3 个关键数字：</strong>点回原文或源表格核对，确认不是 AI“顺手凑出来的”。</span></label>
+              <label class="chk-row"><input type="checkbox" onchange="updateChk()" /><span><strong>2. 核对 Excel 公式范围：</strong>点开汇总单元格看 <code>SUM</code> / <code>AVERAGE</code> 是否漏行或错列。</span></label>
+              <label class="chk-row"><input type="checkbox" onchange="updateChk()" /><span><strong>3. 检查年份与地区口径：</strong>确认没有把 2024 年旧政策或外地数据混进今年结论。</span></label>
+              <label class="chk-row"><input type="checkbox" onchange="updateChk()" /><span><strong>4. 敏感信息与原件确认：</strong>对外发送前确认客户实名、手机号与未公开数据已脱敏，原件未受损。</span></label>
+              <div id="chkOut" style="font-size:13.2px; font-weight:700; color:var(--accent); padding:4px 2px;">已核验 0 / 4 项 · 养成习惯只需 3 分钟</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 2: 4 Ready-to-Use Templates -->
+  <section class="band dark" id="templates">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag" style="color:#93c5fd;">即拿即用模板库</div>
+        <h2 style="color:#fff;">4 套可直接复制给 Agent 的实战起手指令</h2>
+        <p style="color:#cbd5e1;">把方括号里的内容换成你手头的真实课题和文件夹，就能立刻跑起来。</p>
+      </div>
+
+      <div class="prompt-grid">
+        <div class="p-card">
+          <div>
+            <h4>模板 1：文件太乱，让 AI 先理目录</h4>
+            <p id="tpl1">请先只读扫描当前文件夹里的全部文件名称和前几页内容，不要移动或删除任何文件。帮我按用途设计一套清晰的子目录分类方案和统一重命名规则，列出移动对照表，等我回复“同意”后再执行整理。</p>
+          </div>
+          <button class="copy-pill" onclick="copyTpl('tpl1', this)">复制指令</button>
+        </div>
+        <div class="p-card">
+          <div>
+            <h4>模板 2：没思路时，让 AI 定计划并反问</h4>
+            <p id="tpl2">我想完成一项关于【汽车后市场三电维修现状】的研究交付，目前手头只有这个文件夹里的零散资料。在正式动手前，请先列出一个 4–5 步的执行计划，并反问我还需要补充哪 3 项关键信息（受众、范围、篇幅等）。</p>
+          </div>
+          <button class="copy-pill" onclick="copyTpl('tpl2', this)">复制指令</button>
+        </div>
+        <div class="p-card">
+          <div>
+            <h4>模板 3：项目根目录“任务说明.txt”底座</h4>
+            <p id="tpl3">【项目背景】本项目聚焦深圳新能源汽车后市场与三电维修研究。
+【写作口径】语言客观平实，禁用夸张形容词；所有数据必须标明文件出处或页码，禁止编造。
+【目录约定】01_外部文献 与 02_内部调研 为只读输入，所有新生成的 Word / Excel / PPT 统一放入 04_待交付成品。</p>
+          </div>
+          <button class="copy-pill" onclick="copyTpl('tpl3', this)">复制模板</button>
+        </div>
+        <div class="p-card">
+          <div>
+            <h4>模板 4：Plan-First 标准委派任务书</h4>
+            <p id="tpl4">请基于【02_内部调研/】中的全部访谈纪要，提炼 3–4 个核心经营痛点，在【04_待交付成品/】生成一份 1,200 字以内的中文简报（Word）。要求：每条痛点附至少 1 个原话出处编号；严禁修改原始文件。请先输出你的执行步骤清单，等我确认后再开始生成文件。</p>
+          </div>
+          <button class="copy-pill" onclick="copyTpl('tpl4', this)">复制指令</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 3: Handbook -->
+  <section class="band" id="handbook">
+    <div class="wrap">
+      <div class="doc-banner">
+        <div>
+          <span class="step-badge">附：第 02 课完整文字参考讲义</span>
+          <h3>需要课后查阅完整方法论、操作清单或打印分发？</h3>
+          <p>
+            我们结合 Anthropic、OpenAI 官方 Agent 工程实践与日常办公场景，把第 02 课整理成了网页版与 Markdown 双格式完整讲义，方便团队对照练习。
+          </p>
+        </div>
+        <div class="doc-actions">
+          <a href="../../docs/02-handbook.html" class="btn-primary" target="_blank">打开第 02 课网页讲义 (.html) →</a>
+          <a href="../../docs/02-handbook.md" class="btn-ghost" target="_blank">查看文字讲义 (.md)</a>
+          <a href="../../index.html" class="btn-ghost">← 返回课程官网主页</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      AI入门很简单 · 第 02 课 · 参考来源：<a href="https://www.anthropic.com/research/building-effective-agents" target="_blank">Anthropic Building Effective Agents</a> ·
+      <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank">OpenAI Agents Guide</a> ·
+      <a href="https://www.workbuddy.ai/docs/zh/workbuddy/Quickstart" target="_blank">WorkBuddy 快速开始</a>
+    </div>
+  </footer>
+
+  <script>
+    function togglePair(showId, hideId, btn) {
+      document.getElementById(showId).classList.add('active');
+      document.getElementById(hideId).classList.remove('active');
+      btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    const triageData = [
+      '<strong>推荐：普通网页对话（10 秒搞定）</strong><br />单次文字改写不需要读写本地文件夹、也不需要拆多步，直接发给常用网页对话框最快。',
+      '<strong>推荐：交给桌面 Agent（项目 + 多步交付）</strong><br />涉及 18 份不同格式本地文件，需要扫描分类、提取痛点再汇成表格，正是 Agent 最省力的强项。',
+      '<strong>推荐：普通网页对话（即时问答）</strong><br />单一概念查询，不需要工具链或文件交付，随手问一句即可。',
+      '<strong>推荐：交给桌面 Agent（多工具串联）</strong><br />需要联网抓最新政策、调用 <code>ev-diagnosis-mcp</code> 查故障费用、最后输出 Word，适合直接委派给 Agent 跑完。'
+    ];
+    function pickTriage(idx, btn) {
+      document.querySelectorAll('.triage-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('triageOut').innerHTML = triageData[idx];
+    }
+    document.getElementById('triageOut').innerHTML = triageData[0];
+
+    const threadData = {
+      bad: '<strong>❌ 1 个对话里混着 50 轮历史：</strong><br />第 1–12 轮：整理访谈提纲；第 13–28 轮：Excel 报错重试了 8 次；第 29–40 轮：临时插问了别的课题……<br /><span style="color:#dc2626;">后果：会议桌塞满无效废稿与报错，到第 45 轮让它写终稿时，AI 已经忘了开头定好的字数和禁止编造要求。</span>',
+      t1: '<strong>✅ 对话 1 · 专职“提炼访谈”：</strong><br />继承项目里的口径规范，只读取 <code>02_内部调研/</code> 里的 6 份访谈，干净产出 1 份《痛点汇总表.md》。完成后这个对话就可以归档不动了。',
+      t2: '<strong>✅ 对话 2 · 专职“数据清洗与 MCP 核验”：</strong><br />全新的干净桌面！只负责清洗问卷 Excel 并调用 <code>ev-diagnosis-mcp</code> 查故障费用等级，交付《三电故障成本对比.xlsx》。',
+      t3: '<strong>✅ 对话 3 · 专职“报告成稿与排版”：</strong><br />直接引用对话 1 和对话 2 已经人工核验过的干净成品，专心生成《研究简报.docx》和汇报 PPT，不会被中间试错过程干扰。'
+    };
+    function pickThread(key, btn) {
+      document.querySelectorAll('.thread-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('threadOut').innerHTML = threadData[key];
+    }
+    document.getElementById('threadOut').innerHTML = threadData.bad;
+
+    function setPlanState(ok) {
+      document.getElementById('planStatus').innerHTML = ok
+        ? '<span style="color:#16a34a; font-weight:700;">✓ 已放行执行：Agent 按确认后的 3 步计划开始读取访谈并生成简报。</span>'
+        : '<span style="color:#2563eb; font-weight:700;">✎ 已动态更新第 3 步：将在简报中补充调用 ev-diagnosis-mcp 的 P0AA6 故障成本案例，再次确认后执行。</span>';
+    }
+
+    function updateChk() {
+      const n = document.querySelectorAll('#s6 input[type="checkbox"]:checked').length;
+      document.getElementById('chkOut').textContent = n === 4
+        ? '✅ 4 / 4 项已全部核验，这份成果可以放心用于汇报或分发！'
+        : `已核验 ${n} / 4 项 · 养成习惯只需 3 分钟`;
+    }
+
+    function copyTpl(id, btn) {
+      navigator.clipboard?.writeText(document.getElementById(id).innerText).then(() => {
+        const old = btn.innerText;
+        btn.innerText = '已复制';
+        setTimeout(() => btn.innerText = old, 1400);
+      });
+    }
+  </script>
+</body>
+</html>
