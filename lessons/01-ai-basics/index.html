@@ -1166,14 +1166,17 @@
             </div>
           </div>
           <span class="step-badge teal">07 · 接入专业外部工具（Function Calling · MCP）</span>
-          <h3>插上 <code>ev-diagnosis-mcp</code>，补齐专业维修诊断数据</h3>
+          <h3>从“定制 API 孤岛”到“MCP 统一接口”</h3>
           <p>
-            研究做到深水区，需要核对具体三电故障码的病因排序与维修费用等级，通用大模型很容易说错。这就需要 <strong>Function Calling（模型按约定格式喊工具干活）</strong>与 <strong>MCP（Model Context Protocol，AI 界的 USB-C 统一接口）</strong>（<a href="https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro" target="_blank">官方简介</a>）。
+            想让 AI 不只靠嘴说、还能调用专业软件或查行业数据库，最早靠的是 <strong>Function Calling（函数调用）</strong>加上各家自写的<strong>定制 API</strong>。但过去每家 AI 平台、每个外部系统的接口格式都不一样——3 个 AI 工具接 5 套系统，就得维护 15 套“胶水代码”，换个软件全部重写。
           </p>
           <p>
-            以前每个 AI 接每个软件都要重写代码；有了 MCP，只要插上开源的 <a href="https://mcpservers.org/servers/1ouxilisi/ev-diagnosis-mcp" target="_blank"><strong>Ev Diagnosis MCP Server（ev-diagnosis-mcp）</strong></a>（一行标准配置 <code>npx -y ev-diagnosis-mcp</code>），WorkBuddy、Claude 等客户端就能直接查中文新能源车故障码、输出按可能性排序的病因与维修费用等级。
+            2024 年底推出的 <strong>MCP（Model Context Protocol，AI 界的 USB-C 统一接口）</strong>（<a href="https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro" target="_blank">官方简介</a>）彻底统一了规范：任何工具只要按 MCP 封装一次，WorkBuddy、Claude 等客户端就能即插即用。
           </p>
-          <div class="breakthrough-line"><strong>相比上阶段新增：</strong>AI 不再只读文档，还能通过统一接口<strong>实时调用专业行业数据库与业务系统</strong>。</div>
+          <p>
+            <strong>研究实战案例：</strong>我们课题接入的 <a href="https://mcpservers.org/servers/1ouxilisi/ev-diagnosis-mcp" target="_blank"><strong>Ev Diagnosis MCP Server（<code>ev-diagnosis-mcp</code>）</strong></a> 是一个专门面向<strong>中文新能源汽车故障诊断</strong>的开源服务——它能根据车型与故障码（如 P0AA6），输出按可能性排序的病因和维修费用等级。只要一行标准配置 <code>npx -y ev-diagnosis-mcp</code> 插上它，AI 写成本案例时就能直接查专业库，不再凭印象瞎猜。
+          </p>
+          <div class="breakthrough-line"><strong>相比上阶段新增：</strong>告别逐个定制 API 的高门槛，通过统一协议<strong>即插即用专业行业数据库与业务系统</strong>。</div>
           <a class="news-snap" href="https://www.anthropic.com/news/model-context-protocol" target="_blank">
             <div class="news-badge-art" style="background:linear-gradient(135deg,#0f172a,#2563eb);"><span>🔌</span>2024.11</div>
             <div class="news-meta">
