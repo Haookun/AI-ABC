@@ -920,33 +920,38 @@
             <div class="app-bar">
               <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span style="margin-left:8px;">深度思考对比 · 点击切换开关</span></div>
               <div class="seg-switch">
-                <button class="seg-btn active" onclick="togglePair('dt-on', 'dt-off', this)">开启深度思考</button>
-                <button class="seg-btn" onclick="togglePair('dt-off', 'dt-on', this)">普通快速回复</button>
+                <button class="seg-btn active" onclick="togglePair('dt-off', 'dt-on', this)">普通快速回复</button>
+                <button class="seg-btn" onclick="togglePair('dt-on', 'dt-off', this)">开启深度思考</button>
               </div>
             </div>
             <div class="app-body">
               <div class="bubble-row user"><div class="av u">我</div><div class="bubble">如果要推动独立汽修门店承接过保新能源车三电维修，最难打破的死循环是什么？政策切入点在哪？</div></div>
-              <div id="dt-on" class="panel active">
+              <div id="dt-off" class="panel active">
                 <div class="bubble-row ai">
                   <div class="av a">AI</div>
-                  <div class="bubble">
-                    <details class="think-box" open>
-                      <summary>💭 已深度思考（用时 16 秒 · 点击可折叠推理草稿）</summary>
-                      <div class="think-steps">
-                        <div>1. 先看供给端：独立门店买三电检测设备 + 培养高压技师前期投入大，若进厂台次不足，回本周期过长。</div>
-                        <div>2. 再看制度端：主机厂掌握 BMS 加密协议和原厂配件渠道，且保险公司定损倾向 4S 店整包更换。</div>
-                        <div>3. 交叉推导：症结在于“无授权→缺台次→不敢投设备→更难拿授权”的负向循环，政策应优先打通“维修信息公开 + 模组级检测标准 + 险企定损互认”。</div>
-                      </div>
-                    </details>
-                    <strong>核心死循环：</strong>“缺原厂诊断权限与险企定损认可 → 三电进厂量低 → 门店不敢投入设备与持证技师”。<br />
-                    <strong>优先政策切入点：</strong>推动车企落实维修技术信息公开、建立第三方动力电池健康度（SOH）检测互认标准，并引导保险公司将合规独立门店纳入模组级维修定损白名单。
-                  </div>
+                  <div class="bubble">主要难点在于技术门槛高、设备贵、缺少专业人才，建议政府加强培训、给予补贴并规范行业标准。<br /><span style="font-size:12.5px; color:#94a3b8;">（点评：回复只要 2 秒，但只是正确的废话——既没算出门店为什么不敢投钱，也没拆出主机厂与保险公司的利益卡点。）</span></div>
                 </div>
               </div>
-              <div id="dt-off" class="panel">
+              <div id="dt-on" class="panel">
                 <div class="bubble-row ai">
                   <div class="av a">AI</div>
-                  <div class="bubble">主要难点在于技术门槛高、设备贵、缺少专业人才，建议政府加强培训、给予补贴并规范行业标准。<br /><span style="font-size:12.5px; color:#94a3b8;">（点评：回复只要 2 秒，但没有拆出多方利益链条，建议停留在口号层。）</span></div>
+                  <div class="bubble" style="font-size:13.3px;">
+                    <details class="think-box" open>
+                      <summary>💭 已深度思考（用时 24 秒 · 点击可折叠推理与算账草稿）</summary>
+                      <div class="think-steps">
+                        <div><strong>1. 先质疑表面归因：</strong>大家常说“缺设备、缺人才”，但如果买设备就能赚钱，民间资本早进场了。真正原因一定是单店算账算不过来，或者上游把路堵死了。</div>
+                        <div><strong>2. 算一笔单店盈亏账：</strong>建一个合规三电工位（举升绝缘改造 + 高压诊断仪 + 2 名持证技师），前期沉没成本约 18–25 万元；按常规毛利测算，若月均三电进厂不足 8–10 台次，回本周期会拉长到 3 年以上。</div>
+                        <div><strong>3. 排查隐蔽的制度卡点（自我修正）：</strong>为什么过保车也不敢进独立门店？不只是主机厂 BMS 加密协议和原厂配件锁死——更关键的是<strong>险企定损规则与质保免责</strong>：只要发生涉水或底盘磕碰，保险公司习惯按 4S 店“整包更换”定损，独立店拿不到模组级维修的定损认可，车主也怕拆包后影响复保。</div>
+                        <div><strong>4. 对比政策抓手：</strong>单纯给几千元技师培训补贴解决不了“没车源、不认账”的问题；必须把抓手聚焦在“诊断协议公开 + 第三方电池检测互认 + 险企定损白名单”三方联动上。</div>
+                      </div>
+                    </details>
+                    <strong>① 核心死循环：</strong>“主机厂诊断加密 + 险企按 4S 整包定损 → 独立店三电台次上不来 → 18–25 万重资产投入难回本 → 门店不敢接、车主不敢送”。<br />
+                    <strong>② 为什么纯补贴无效：</strong>卡点不在技师考证费，而在<strong>车源导入与定损权</strong>。<br />
+                    <strong>③ 三方联动破局点：</strong><br />
+                    • <strong>技术解绑：</strong>督促落实维修技术信息公开，限制非安全相关的 OBD/BMS 诊断加密；<br />
+                    • <strong>检测互认：</strong>建立第三方动力电池健康度（SOH）与模组级维修验收标准；<br />
+                    • <strong>保险协同：</strong>推动险企将合规独立门店纳入模组级维修定损白名单，用真实保单流量撬动门店投资。
+                  </div>
                 </div>
               </div>
             </div>
