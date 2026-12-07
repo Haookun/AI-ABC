@@ -1127,13 +1127,19 @@
             <div class="app-bar">
               <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span style="margin-left:8px;">RAG 机构知识库 · 对话效果对比</span></div>
               <div class="seg-switch">
-                <button class="seg-btn active" onclick="togglePair('r-on', 'r-off', this)">接入机构知识库</button>
-                <button class="seg-btn" onclick="togglePair('r-off', 'r-on', this)">未接入知识库</button>
+                <button class="seg-btn active" onclick="togglePair('r-off', 'r-on', this)">未接入知识库</button>
+                <button class="seg-btn" onclick="togglePair('r-on', 'r-off', this)">接入机构知识库</button>
               </div>
             </div>
             <div class="app-body">
               <div class="bubble-row user"><div class="av u">我</div><div class="bubble">对比我们机构 2024 和 2025 年访谈的深圳维修厂，三电维修痛点有什么变化？</div></div>
-              <div id="r-on" class="panel active">
+              <div id="r-off" class="panel active">
+                <div class="bubble-row ai">
+                  <div class="av a">AI</div>
+                  <div class="bubble">抱歉，我无法访问您机构内部的调研报告和企业访谈纪要，您可以手动复制相关段落发给我……</div>
+                </div>
+              </div>
+              <div id="r-on" class="panel">
                 <div class="bubble-row ai">
                   <div class="av a">AI</div>
                   <div class="bubble">
@@ -1142,12 +1148,6 @@
                     • <strong>2024 年</strong>：企业最集中反映“高压电工持证技师紧缺、常规工位闲置”<span class="cite">2024调研报告 P14</span>；<br />
                     • <strong>2025 年</strong>：随着首批车辆出保，痛点转向“电池包模组级检测设备贵、原厂加密诊断权限难拿”<span class="cite">2025企业访谈 #07</span>。
                   </div>
-                </div>
-              </div>
-              <div id="r-off" class="panel">
-                <div class="bubble-row ai">
-                  <div class="av a">AI</div>
-                  <div class="bubble">抱歉，我无法访问您机构内部的调研报告和企业访谈纪要，您可以手动复制相关段落发给我……</div>
                 </div>
               </div>
             </div>
