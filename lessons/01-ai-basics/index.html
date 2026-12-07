@@ -301,11 +301,14 @@
       padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer;
     }
     .mini-btn.active, .mini-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .mini-btn.compact-btn { border-color: #0d9488; color: #0f766e; background: #f0fdfa; }
+    .mini-btn.compact-btn:hover { background: #0d9488; border-color: #0d9488; color: #fff; }
     .desk-box { background: #fff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 16px; }
     .desk-chips { display: flex; flex-wrap: wrap; gap: 8px; min-height: 40px; margin: 12px 0; }
     .d-chip { font-size: 12.5px; font-weight: 600; padding: 5px 10px; border-radius: 8px; background: #eff6ff; color: #1d4ed8; }
     .d-chip.pdf { background: #fef3c7; color: #92400e; }
     .d-chip.ppt { background: #f3e8ff; color: #6d28d9; }
+    .d-chip.compact { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
     .d-chip.out { background: #fee2e2; color: #b91c1c; text-decoration: line-through; }
     .meter { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
     .meter-fill { height: 100%; background: var(--accent); transition: width 0.3s, background 0.3s; }
@@ -951,15 +954,15 @@
               <span class="logo-pill"><span class="logo-mark" style="background:#d97757;">C</span>Claude 1M</span>
             </div>
           </div>
-          <span class="step-badge teal">04 · 读文献与防失忆（Context · Window · Memory）</span>
+          <span class="step-badge teal">04 · 读文献与防失忆（Context · Window · 对话压缩 · Memory）</span>
           <h3>手动上传参考文献和 PPT，聊久了也不丢口径</h3>
           <p>
             做课题时，你经常要<strong>手动上传几篇参考文献 PDF 和去年的汇报 PPT</strong>，并在多轮对话里反复补充“聚焦深圳和大湾区”“排除纯燃油车”。系统会把前序对话和附件一起摆上<strong>“会议桌（Context Window）”</strong>。
           </p>
           <p>
-            2026 年主流旗舰模型（<a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/long-context" target="_blank">Gemini 标配 1M</a>、<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank">Claude 4.6+ 支持 200K–1M</a>、<a href="https://intl.cloud.baidu.com/zh/article/8803919" target="_blank">国产旗舰进入百万原生时代</a>）已能装下几百页资料；而 <strong>Memory（长期记忆）</strong>则会把关键研究偏好压缩成标签，跨对话一直记住。
+            2026 年主流旗舰模型（<a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/long-context" target="_blank">Gemini 标配 1M</a>、<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank">Claude 4.6+ 支持 200K–1M</a>、<a href="https://intl.cloud.baidu.com/zh/article/8803919" target="_blank">国产旗舰进入百万原生时代</a>）已能装下几百页资料；当单次对话还是聊得太长、桌子快装满时，现代 AI 工具还具备<strong>对话压缩（Context Compaction）</strong>能力——自动（或手动点“压缩上下文”）把前面几十轮冗长对话提炼成几行“阶段备忘录”，既腾出大量桌面空间，又保住关键结论与研究口径；而 <strong>Memory（长期记忆）</strong>则会把常用偏好跨对话一直记住。
           </p>
-          <div class="breakthrough-line"><strong>相比上阶段新增：</strong>窗口从早期 4K–16K 跃升至 <strong>200K–1M 百万级</strong>，一次塞入整本 PDF 与历史 PPT 不丢细节，并支持跨对话长期记忆。</div>
+          <div class="breakthrough-line"><strong>相比上阶段新增：</strong>窗口从早期 4K–16K 跃升至 <strong>200K–1M 百万级</strong>，配合<strong>对话压缩</strong>与长期记忆，长任务不再“聊着聊着就失忆”。</div>
           <a class="news-snap" href="https://blog.google/innovation-and-ai/products/google-gemini-next-generation-model-february-2024/" target="_blank">
             <div class="news-badge-art" style="background:linear-gradient(135deg,#0284c7,#2563eb);"><span>📚</span>2024.02</div>
             <div class="news-meta">
@@ -969,20 +972,22 @@
             </div>
           </a>
           <div class="tip-note">
-            <strong>避坑提醒：</strong>很多产品的<strong>免费网页版</strong>实际桌面容量远小于技术参数标称值；换完全无关的新任务时，记得点“新建对话”防串味。
+            <strong>避坑提醒：</strong>很多产品的<strong>免费网页版</strong>实际桌面容量远小于技术参数标称值；如果对话太长触发压缩后仍觉得乱，或换全新课题时，直接点“新建对话”最稳妥。
           </div>
         </div>
         <div class="feature-visual">
           <div class="app-card">
             <div class="app-bar">
-              <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span style="margin-left:8px;">互动体验：往“会议桌”里不断传文献和 PPT</span></div>
+              <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span style="margin-left:8px;">互动体验：往“会议桌”里加对话、传资料与压缩</span></div>
             </div>
             <div class="app-body">
               <div class="desk-controls">
                 <button class="mini-btn active" id="dSmall" onclick="setDesk('small')">小桌子 (16K)</button>
                 <button class="mini-btn" id="dBig" onclick="setDesk('big')">2026 大桌子 (1M)</button>
-                <button class="mini-btn" onclick="addDesk('pdf')">＋ 传文献 PDF</button>
-                <button class="mini-btn" onclick="addDesk('ppt')">＋ 传汇报 PPT</button>
+                <button class="mini-btn" onclick="addDesk('chat')">＋ 增加对话 (3K)</button>
+                <button class="mini-btn" onclick="addDesk('pdf')">＋ 传文献 PDF (8K)</button>
+                <button class="mini-btn" onclick="addDesk('ppt')">＋ 传汇报 PPT (6K)</button>
+                <button class="mini-btn compact-btn" onclick="compactDesk()">🗜️ 压缩对话</button>
                 <button class="mini-btn" onclick="resetDesk()">重置</button>
               </div>
               <div class="desk-box">
@@ -993,6 +998,7 @@
                 <div class="desk-chips" id="dItems"></div>
                 <div class="meter"><div class="meter-fill" id="dFill" style="width:25%;"></div></div>
                 <div style="margin-top:12px; font-size:12.5px; color:#b91c1c;" id="dDrop">被挤出桌外（AI 遗忘）：暂无</div>
+                <div style="margin-top:6px; font-size:12.5px; color:#047857; font-weight:600;" id="dCompactInfo"></div>
               </div>
               <div style="font-size:12.8px; color:var(--ink-2); background:#fff; border:1px solid var(--border); border-radius:10px; padding:11px 14px;">
                 <strong>Memory 长期记忆标签：</strong>
@@ -1682,7 +1688,7 @@
     }
 
     // Context Window Desk
-    let limit = 16, seq = 1;
+    let limit = 16, seq = 1, chatSeq = 1;
     let items = [{ name: '初始研究口径 (4K)', size: 4, type: 'chat' }];
     let dropped = [];
 
@@ -1706,17 +1712,39 @@
       resetDesk();
     }
     function addDesk(type) {
-      const size = type === 'pdf' ? 8 : 6;
-      const name = type === 'pdf' ? `参考文献PDF #${seq} (8K)` : `去年汇报PPT #${seq} (6K)`;
-      seq++;
+      let size = 3, name = '';
+      if (type === 'chat') {
+        size = 3;
+        name = `追问对话 #${chatSeq++} (3K)`;
+      } else if (type === 'pdf') {
+        size = 8;
+        name = `参考文献PDF #${seq++} (8K)`;
+      } else {
+        size = 6;
+        name = `去年汇报PPT #${seq++} (6K)`;
+      }
       items.push({ name, size, type });
       while (items.reduce((s, x) => s + x.size, 0) > limit && items.length > 1) dropped.push(items.shift());
+      document.getElementById('dCompactInfo').textContent = '';
+      renderDesk();
+    }
+    function compactDesk() {
+      const used = items.reduce((s, x) => s + x.size, 0);
+      if (items.length <= 1 && used <= 4) {
+        document.getElementById('dCompactInfo').textContent = '💡 请先点击“增加对话”或“传文献/PPT”，再体验一键对话压缩。';
+        return;
+      }
+      items = [{ name: '🗜️ 压缩摘要备忘：保留研究口径与核心结论 (2K)', size: 2, type: 'compact' }];
+      dropped = [];
+      document.getElementById('dCompactInfo').textContent = `✓ 已触发对话压缩：${used}K → 2K（腾出 ${Math.max(0, used - 2)}K 空间，核心口径未丢失）`;
       renderDesk();
     }
     function resetDesk() {
       seq = 1;
+      chatSeq = 1;
       items = [{ name: '初始研究口径 (4K)', size: 4, type: 'chat' }];
       dropped = [];
+      document.getElementById('dCompactInfo').textContent = '';
       renderDesk();
     }
     renderDesk();
