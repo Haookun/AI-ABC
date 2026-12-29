@@ -3,133 +3,192 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>《AI入门很简单》第 02 课完整参考讲义</title>
+  <title>第 02 课完整参考讲义 | AI入门很简单</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <style>
-    :root {
-      --bg: #f8fafd;
-      --card: #ffffff;
-      --ink: #0f172a;
-      --ink-2: #475569;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --accent: #2563eb;
-      --accent-soft: #eff6ff;
-      --teal: #0d9488;
-      --teal-soft: #f0fdfa;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.85;
-      font-size: 15.8px;
-      padding: 36px 20px 64px;
-    }
-    .doc {
-      max-width: 880px;
-      margin: 0 auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 48px 52px;
-      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.05);
-    }
-    .topbar {
-      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
-      padding-bottom: 20px; margin-bottom: 28px; border-bottom: 1px solid var(--border);
-      font-size: 13.8px;
-    }
-    .topbar a { color: var(--accent); text-decoration: none; font-weight: 600; }
-    .topbar a:hover { text-decoration: underline; }
-    .badge {
-      display: inline-block; padding: 4px 12px; border-radius: 999px;
-      background: var(--accent-soft); color: var(--accent); font-size: 12.5px; font-weight: 700; margin-bottom: 12px;
-    }
-    h1 { font-size: 32px; line-height: 1.3; margin-bottom: 14px; }
-    .lead { color: var(--ink-2); font-size: 16px; margin-bottom: 28px; }
-    h2 { font-size: 22px; margin: 36px 0 14px; padding-left: 12px; border-left: 4px solid var(--accent); }
-    h3 { font-size: 17.5px; margin: 22px 0 10px; color: var(--ink); }
-    p { margin-bottom: 13px; color: var(--ink-2); }
-    ul, ol { margin: 10px 0 16px 22px; color: var(--ink-2); }
-    li { margin-bottom: 8px; }
-    blockquote {
-      margin: 14px 0 18px; padding: 14px 18px; border-radius: 12px;
-      background: #f8fafc; border-left: 3.5px solid var(--teal); color: var(--ink); font-size: 14.5px;
-    }
-    code {
-      background: #f1f5f9; padding: 2px 6px; border-radius: 6px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; color: #0f172a;
-    }
-    .tree {
-      background: #0f172a; color: #e2e8f0; border-radius: 12px; padding: 16px 20px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.8; margin: 14px 0 18px;
-    }
-    @media (max-width: 720px) { .doc { padding: 28px 22px; } h1 { font-size: 26px; } }
-    @media print { body { background: #fff; padding: 0; } .doc { border: none; box-shadow: none; padding: 0; } .topbar { display: none; } }
+    :root { --bg:#ffffff; --soft:#f6f8fc; --ink:#0f172a; --ink2:#475569; --muted:#64748b; --border:#e5eaf2; --accent:#2563eb; --teal:#0f766e; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; background:var(--soft); color:var(--ink); line-height:1.82; font-size:15.5px; }
+    .topbar { position:sticky; top:0; z-index:40; background:rgba(255,255,255,0.95); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
+    .topbar-inner { max-width:900px; margin:0 auto; padding:0 24px; height:56px; display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:14px; }
+    .topbar a { color:var(--accent); text-decoration:none; font-weight:600; }
+    .topbar a:hover { text-decoration:underline; }
+    .brand { color:var(--ink) !important; font-weight:800 !important; display:flex; align-items:center; gap:8px; }
+    .paper { max-width:900px; margin:28px auto 56px; background:#fff; border:1px solid var(--border); border-radius:16px; padding:44px 48px; box-shadow:0 8px 24px rgba(15,23,42,0.04); }
+    h1 { font-size:28px; line-height:1.3; margin-bottom:16px; color:var(--ink); }
+    h2 { font-size:21px; margin:34px 0 14px; padding-bottom:8px; border-bottom:2px solid #dbeafe; color:var(--ink); }
+    h3 { font-size:17.5px; margin:26px 0 10px; color:var(--accent); }
+    p { margin:10px 0; color:var(--ink2); }
+    strong { color:var(--ink); }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    ul, ol { margin:10px 0 14px 22px; color:var(--ink2); }
+    li { margin:6px 0; }
+    pre { background:#0f172a; color:#e2e8f0; padding:16px 18px; border-radius:12px; overflow-x:auto; margin:14px 0; font-size:13px; line-height:1.65; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.9em; background:#eff6ff; color:#1d4ed8; padding:1px 5px; border-radius:5px; }
+    pre code { background:transparent; color:inherit; padding:0; }
+    blockquote { margin:14px 0; padding:12px 16px; background:#f8fbff; border-left:4px solid var(--accent); border-radius:0 10px 10px 0; color:var(--ink2); }
+    hr { border:none; border-top:1px solid var(--border); margin:28px 0; }
+    .tbl-wrap { overflow-x:auto; margin:14px 0; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+    th { background:var(--soft); color:var(--ink); font-weight:700; }
+    @media (max-width:720px) { .paper { margin:14px 12px 36px; padding:24px 18px; } h1 { font-size:23px; } }
+    @media print { .topbar { display:none; } body { background:#fff; } .paper { border:none; box-shadow:none; margin:0; padding:0; max-width:none; } }
   </style>
+  <link rel="stylesheet" href="../assets/google-m3.css" />
 </head>
 <body>
-  <article class="doc">
-    <div class="topbar">
-      <div><a href="../lessons/02-agent-workflow/index.html">← 返回第 02 课交互展示页</a> · <a href="../index.html">课程官网主页</a></div>
-      <div><a href="./02-handbook.md" target="_blank">查看 Markdown 原文</a></div>
+  <div class="g-bar" aria-hidden="true"></div>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="toc-left-grp"><button class="toc-toggle" id="tocToggle" type="button" aria-label="切换讲义目录">☰ 目录</button><a class="brand" href="../index.html"><img src="../favicon.svg" width="22" height="22" alt="" />AI入门很简单 · 讲义</a></div>
+      <div style="display:flex;gap:16px;">
+        <a href="../lessons/02-agent-workflow/index.html">返回交互展示页</a>
+        <a href="../index.html">课程首页</a>
+      </div>
     </div>
+  </nav>
+  <aside class="toc-rail" id="tocRail" aria-label="讲义目录">
+    <div class="toc-head"><span>讲义目录</span><button class="toc-close" id="tocClose" type="button">收起</button></div>
+  </aside>
+  <div class="toc-backdrop" id="tocBackdrop"></div>
+  <main class="paper">
+    <h1>《AI入门很简单》第 02 课完整参考讲义</h1>
+<p><strong>课程主题</strong>：如何使用 Agent：从“聊天框提问”到“项目化协同”的方法学<br /><strong>适用对象</strong>：零计算机基础的行业研究、运营、行政与综合办公人员<br /><strong>配套入口</strong>：<a href="../lessons/02-agent-workflow/index.html">进入第 02 课交互展示页</a> · <a href="../index.html">返回课程官网首页</a><br /><strong>背景事例推进</strong>：承接第 01 课的立项摸底，本课以 <strong>《XX市无人配送车规模化应用路径研究及试点示范项目》正式启动建档与协同分工</strong> 作为贯穿事例（教学模拟），重点讲透非技术同事用好桌面 Agent 的完整工作法。</p>
+<hr />
+<h2>一、核心思维切换：聊天式 AI vs. Agent 智能体</h2>
+<p>第 01 课我们顺着时间线看清了从网页聊天到桌面智能体（如 WorkBuddy、Claude Cowork、Kimi Work）的演进。很多同事装完桌面 Agent 后觉得“不如自己动手快”，根本原因在于<strong>还用“搜索引擎/聊天框”的习惯去用 Agent</strong>。</p>
+<ul><li><strong>普通网页对话（Q&amp;A 模式）</strong>：像随身顾问。考的是“怎么问出一句好问题”，适合 1–2 步内完成、只需文字建议的任务（查概念、改一段通知、头脑风暴）。</li><li><strong>Agent 智能体（Delegation 委派模式）</strong>：像一位<strong>执行力极强、但第一天入职的新同事</strong>。它不了解你机构的历史口径，也不知道文件夹里哪个才是最新版。你要做的是：<strong>划定工作区、给清背景材料、说清验收标准、先审计划再放行、最后抽检成果</strong>。</li></ul>
+<p>据 <a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic《Building Effective Agents》</a> 的工程实践总结：简单单步任务不要强行套用复杂的 Agent 流程；把 Agent 留给<strong>跨多份文件、需要 3 步以上串联、调用外部工具并交付可验证成品</strong>的工作。</p>
+<hr />
+<h2>二、网页版也有 Agent 功能，为什么还要装本地 Harness？值不值得充钱？</h2>
+<p>先说大实话：<strong>网页版够解决 70% 的轻活</strong>；真正拉开差距的，是本地桌面工作台（Harness）直接操作你电脑文件夹、批量跑本机工具的能力。</p>
+<h3>1. 网页端 Agent vs. 本地桌面工作台 Harness（4 维对比）</h3>
+<div class='tbl-wrap'><table><thead><tr><th>对比维度</th><th>网页端 Agent（云端临时沙箱，如 ChatGPT / Kimi / 扣子空间）</th><th>本地桌面工作台 Harness（如 WorkBuddy / Claude Cowork）</th></tr></thead><tbody><tr><td><strong>怎么读写文件</strong></td><td>每次手动上传附件；AI 改完后要下载下来看，发现不对还得重新上传，来回倒腾。</td><td><strong>直接守着你电脑里的项目文件夹干活</strong>：一次性读十几份 PDF/Word/Excel，改完直接落盘成 <code>_v2</code> 新文件，双击就能打开。</td></tr><tr><td><strong>跨天 / 多对话记忆</strong></td><td>网页关掉或新开一个窗口就从头开始，昨天刚讲过的规矩和中间稿又要重新贴一遍。</td><td><strong>规则和中间稿都留在硬盘里</strong>：项目根目录有 <code>AGENTS.md</code> 和阶段成品，换 10 个干净对话照样无缝接力。</td></tr><tr><td><strong>操作电脑与跑工具</strong></td><td>云端沙箱常遇到文件太大传不上去、运行超时、缺中文字体，也摸不到你电脑里的软件和文件目录。</td><td><strong>直接调用本机算力与命令行工具</strong>：清洗几十兆大表、批量重命名和压缩文件、套用单位现成 <code>.pptx</code> 母版一气呵成。</td></tr><tr><td><strong>数据与安全边界</strong></td><td>内部底稿需要整体上传到公有云，很多涉敏材料不敢往里放。</td><td><strong>单目录授权 + 原件只读 + 高危弹窗拦截</strong>：文件留在本机，只开放当前课题这一个文件夹，删文件或外发前必须点同意。</td></tr></tbody></table></div>
+<h3>2. 看 6 个真实场景：本地 Harness 操作文件和电脑到底强在哪？</h3>
+<p><strong>课题研究重活（以《XX市无人配送车》为例）</strong>：</p>
+<ol><li><strong>一次读完 20 份本地材料，直接落盘对照表</strong>：目录里有 14 份企业访谈 Word、3 份外地管理办法 PDF 和 3 份车队运行表。网页版传附件数量受限、改完还要手动下载；本地 Harness 直接进目录全扫完，按“时速/载重/保险/安全员”抽成带来源文件名的 Excel 存进成品区。</li><li><strong>清洗几十兆车队日志，出图并套进单位 PPT</strong>：试点车队导出 3 个月派单明细 CSV，几十兆还夹着乱码和空值；本地 Harness 直接调本机 Python 洗完表、画好清晰中文图表，顺手填进单位现成的 <code>.pptx</code> 母版里。</li><li><strong>按评审意见局部改长报告，原件纹丝不动</strong>：专家提了 8 条修改意见，要求改风险措辞但锁定已核对的测算数字；本地 Harness 直接在硬盘里比对原稿，只改指定段落并自动另存 <code>_v2.docx</code>，原稿零改动、随时可回退。</li></ol>
+<p><strong>日常办公与电脑杂活（任何岗位都会碰到）</strong>：</p>
+<ol start="4"><li><strong>报销季：把 40 张发票 PDF / 截图一键整理成报销表</strong>：扫描整个出差发票文件夹，批量重命名为 <code>日期_商户_金额.pdf</code>，顺手生成带 <code>SUM</code> 公式的报销明细表。</li><li><strong>行政汇总：把 30 家企业交来的报名/调研表合并去重</strong>：30 家企业交回的 30 份表头顺序不齐、日期格式五花八门的 Excel，本地 Harness 遍历整个文件夹自动对齐列名、标出缺填与重复项，合出总表的同时吐出一张“未交/错填催办清单”。</li><li><strong>电脑杂活：批量压缩图片、裁切视频、清理“下载”文件夹</strong>：把 50 张现场照压到 2MB 以内、把 300MB 会议录像转成小体积 MP4、把堆了几百个文件的“下载”目录按年月和类型归档，直接调本机工具 10 秒跑完，不用再找带广告的在线转换网站。</li></ol>
+<h3>3. 涉及充钱怎么花最划算？（按使用频率对号入座）</h3>
+<ul><li><strong>平时就查查资料、改改通知和邮件</strong>：不用充钱，免费网页版（DeepSeek、Kimi、豆包、ChatGPT 免费版）完全够用。</li><li><strong>每周都要读十几份材料写报告、汇总 Excel 和做 PPT</strong>：推荐<strong>免费网页 + 桌面工作台“高低搭配”</strong>——聊提纲、联网查政策用免费网页版（0 成本）；到了跨文件写长稿、合表格、套母版时再开桌面工作台（可先用免费额度试一周），性价比最高。</li><li><strong>单位材料比较敏感，不敢随便传网页</strong>：优先选支持单目录隔离的本地桌面版，先把原始文件放在只读目录里，拿脱敏小任务试水，删改和外发前靠弹窗拦截兜底。</li></ul>
+<hr />
+<h2>三、不知道怎么做？先让 AI 帮你“做准备”</h2>
+<p>很多非技术同事会卡在第一步：“我自己都不知道文件夹怎么分、研究计划怎么拆，怎么给 Agent 派活？”实际上，<strong>准备工作本身就可以先让 AI 辅助你完成</strong>。</p>
+<h3>1. 让 AI 辅助整理混乱文件夹（先只读，再移动）</h3>
+<p>面对刚接手《XX市无人配送车规模化应用路径研究及试点示范项目》时堆满 20 多个政策 PDF、企业访谈纪要、试点运行表和参考 PPT 的混乱目录，不要自己埋头建目录，先给桌面 Agent 下达只读扫描指令：</p>
+<blockquote>“请先只读扫描当前文件夹里的全部文件名称和前几页内容，不要移动或删除任何文件。帮我按用途设计一套清晰的子目录分类方案和统一重命名规则，列出移动对照表，等我回复‘同意’后再执行整理。”</blockquote>
+<p>一套通用的研究型项目目录建议长这样：</p>
+<ul><li><code>01_政策与外部文献/</code>（只读输入：国家及地方无人配送路权政策、行业报告）</li><li><code>02_内部调研与访谈/</code>（只读输入：快递网点与运营企业访谈纪要、原始问卷表）</li><li><code>03_历年汇报参考/</code>（风格样板：机构过往优秀报告与汇报 PPT，仅借鉴框架不套旧数据）</li><li><code>04_待交付成品/</code>（输出区：所有新生成的 Word / Excel / PPT 草稿统一放这里）</li></ul>
+<h3>2. 让 AI 辅助制定计划并“反向提问”</h3>
+<p>遇到新课题没思路时，让 AI 当“项目助理”先拟提纲，并要求它反过来问你缺什么信息：</p>
+<blockquote>“我要启动《XX市无人配送车规模化应用路径研究及试点示范项目》，目前手头只有这个文件夹里的零散资料。在正式动手前，请先列出一个 4–5 步的执行计划，并反问我还需要补充哪 3 项关键信息（受众、研究边界、交付篇幅等）。”</blockquote>
+<hr />
+<h2>四、为什么要“建立项目”（Project / 专属工作区）？</h2>
+<p>无论是 WorkBuddy 的项目工作区、Claude / ChatGPT 的 Projects，还是本地单目录授权，<strong>“建立项目”解决的是“长期规则和底稿不用每次重复发”</strong>：</p>
+<ol><li><strong>一次配置，全项目继承</strong>：把课题背景、常用术语口径（如低速无人配送车、远程安全员配比、单票履约成本）、写作风格（如“客观平实、禁用夸张形容词”）放进项目层规则文件，后续新开的每一个对话都会自动继承。</li><li><strong>物理隔离，不串味更安全</strong>：把《XX市无人配送车试点研究》和日常行政采购比价分成两个完全独立的项目文件夹，每次只授权当前课题目录，既不会把两件事的术语混在一起，也能防止误读、误改其他重要文件。</li></ol>
+<hr />
+<h2>五、同一个项目里，为什么要“设立多个对话”？</h2>
+<p>第 01 课我们讲过 <strong>Context Window（会议桌面积）</strong>。一个高频误区是：建好项目后，在一个对话窗口里从头聊到尾，连聊四五十轮。</p>
+<h3>1. 单一超长对话的弊端：上下文腐化（Context Rot）</h3>
+<p>当同一个对话里混杂了早期的试错废稿、工具报错日志、临时插问的无关话题，AI 的“会议桌”会被大量噪声占满，注意力被严重稀释，写终稿时极易忘掉最开头定下的口径和红线。</p>
+<h3>2. “一件事一个对话”的四大好处（以无人配送车课题为例）</h3>
+<p>在同一个项目下，按子任务拆成多个干净的独立对话：</p>
+<ul><li><strong>对话 1（梳理政策与访谈）</strong>：只读取 <code>01_政策与外部文献/</code> 和 <code>02_内部调研与访谈/</code>，干净输出《试点落地核心障碍清单.md》后结束。</li><li><strong>对话 2（清洗运行数据）</strong>：全新干净的桌面，专心清洗车队运行原始表、区分“缺失值”与“停运”，输出《试点运行指标汇总.xlsx》。</li><li><strong>对话 3（起草立项评估与汇报）</strong>：只读取前两步经过人工确认的干净中间稿，专心写报告和 PPT，完全不受前面试错过程干扰。</li><li><strong>随时重开、支持并行</strong>：某个对话聊偏了直接关掉新开，不污染其他成品；还能同时开 2–3 个窗口并行推进不同子任务。</li></ul>
+<hr />
+<h2>六、标准三步开工流 &amp; 为什么必须留一份 <code>AGENTS.md</code>？</h2>
+<h3>1. 最顺手的跨工具三步开工流</h3>
+<ol><li><strong>Step 1 · 网页版定计划（轻量低成本）</strong>：先在网页端（DeepSeek / Kimi / ChatGPT / Gemini）聊清课题目标、受众和篇幅，顺手联网查无人配送最新行业背景，输出一份《目录方案 + <code>AGENTS.md</code> 草案》。</li><li><strong>Step 2 · 桌面 Work 搭骨架</strong>：把方案交给 WorkBuddy / Claude Cowork，一次性建好子目录、将现有散文件归位，并在项目根目录生成 <code>AGENTS.md</code>。</li><li><strong>Step 3 · 新开独立对话干活</strong>：关掉搭骨架窗口，按子任务新开干净对话，第一句话只需说：“请先阅读根目录 <code>AGENTS.md</code>，再完成……”</li></ol>
+<h3>2. 为什么必须留一份 <code>AGENTS.md</code>（项目说明书）？</h3>
+<p>新开一个干净对话时，AI 就像“新来接班的同事”，不记得上个对话定过的规矩。在项目根目录放一份半页纸的 <code>AGENTS.md</code>，能解决三个关键问题：</p>
+<ol><li><strong>防新对话失忆</strong>：每次新开对话先读它，目录分工、术语口径、禁用红线立刻统一；</li><li><strong>防改坏原件</strong>：写死“原始资料区严格只读、新成果统一放 <code>04_待交付成品/</code>、遇同名文件另存新版本不覆盖”；</li><li><strong>越用越顺的活文档</strong>：干活时发现 AI 犯了某个习惯性毛病（例如把“待核实”擅自改成肯定句），纠偏后顺手补一句“把这条写进 <code>AGENTS.md</code>”，以后永远不再犯。</li></ol>
+<p><em>(实用小技巧：跨多天推进大型课题时，可在根目录再配一个 5 行字的 <code>PROGRESS.md</code>，记录“已完成什么、卡在什么问题、下一步做什么”，新对话一进来就能无缝接棒。)</em></p>
+<hr />
+<h2>七、写清“委派任务书”与人机协同三模式</h2>
+<h3>1. 高效委派四要素（Goal + Inputs + Redlines + DoD）</h3>
+<p>给 Agent 派活时，尽量交代清楚以下四项：</p>
+<ol><li><strong>明确目标（Goal）</strong>：要产出一份什么文件、给谁看。</li><li><strong>指定输入（Inputs）</strong>：明确指出去哪个子目录读取哪些文件。</li><li><strong>禁用红线（Redlines）</strong>：例如“禁止修改原始文件、禁止编造未出现的数据、遇缺件立刻暂停汇报”。</li><li><strong>验收标准（Definition of Done）</strong>：例如“初稿不超过 1,500 字，每条数据必须标明来源文件名，Excel 汇总行必须使用真实公式”。</li></ol>
+<h3>2. 执行中的三种可控协同模式</h3>
+<ul><li><strong>先审计划再动手（Plan-First）</strong>：要求 Agent 先花 15 秒列出执行步骤和拟写入的文件清单，人确认方向无误后再放行，避免跑偏半小时返工。</li><li><strong>分段设检查点（Checkpoints）</strong>：先产出中间表格（如企业访谈痛点矩阵），人核对完分类口径后，再开新对话写正式报告。</li><li><strong>定向局部修订（Targeted Edit）</strong>：发现某段不满意时，明确要求“仅修改第 2 部分的风险表述，其余已核对的数字段落保持锁定不变”，避免整篇重写导致数字漂移。</li></ul>
+<hr />
+<h2>八、收成果与安全底线：3 分钟抽检法 + 目录隔离</h2>
+<p>据 <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank" rel="noopener noreferrer">OpenAI《A Practical Guide to Building AI Agents》</a> 强调，高风险或对外交付工作必须保留“人类复核（Human-in-the-loop）”环节。每次收到 Agent 交付的文件后，花 3 分钟执行以下四项抽检：</p>
+<ol><li><strong>抽查 3 个关键数字</strong>：点回原始政策 PDF、运行表或访谈纪要核对，确认不是整合时顺手凑出来的。</li><li><strong>检查 Excel 公式范围</strong>：点开求和或均值单元格，确认 <code>SUM</code> / <code>AVERAGE</code> 没有漏掉最后几行或错位引用。</li><li><strong>核对年份与地区口径</strong>：确认没有把外地试点数据或往年旧政策混入 XX 市当期研究范围。</li><li><strong>守住目录隔离与脱敏底线</strong>：原始调研表、盖章文件永远保留只读备份，只把工作副本目录授权给 Agent；对外发送前务必检查联系人电话、企业保密信息已脱敏。</li></ol>
+<hr />
+<h2>参考资料</h2>
+<ul><li>Anthropic: <a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener noreferrer">Building Effective Agents</a></li><li>OpenAI: <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank" rel="noopener noreferrer">A Practical Guide to Building AI Agents</a></li><li>Chip Huyen: <em>AI Engineering</em> (O&#x27;Reilly, 2024)</li><li>腾讯 WorkBuddy 官方文档: <a href="https://www.workbuddy.ai/docs/zh/workbuddy/Quickstart" target="_blank" rel="noopener noreferrer">快速开始</a></li><li>Anthropic Claude: <a href="https://claude.com/product/cowork" target="_blank" rel="noopener noreferrer">Claude Cowork 产品介绍</a></li></ul>
+  </main>
+  <footer style="text-align:center;color:var(--muted);font-size:13px;padding:0 20px 36px;">实践是最好的老师，听一万节课不如自己下个软件过来尝尝咸淡。</footer>
 
-    <span class="badge">AI入门很简单 · 第 02 课完整参考讲义</span>
-    <h1>如何使用 Agent：从“聊天框提问”到“项目化协同”的方法学</h1>
-    <p class="lead">面向非计算机专业同事的 Agent 实操指南：学会任务选型、让 AI 辅助整理与制定计划、建立项目底座、拆解多对话防串味，以及 3 分钟成品抽检。</p>
+  <script>
+    (function () {
+      var paper = document.querySelector(".paper");
+      var rail = document.getElementById("tocRail");
+      var toggleBtn = document.getElementById("tocToggle");
+      var closeBtn = document.getElementById("tocClose");
+      var backdrop = document.getElementById("tocBackdrop");
+      if (!paper || !rail) return;
 
-    <h2>一、核心思维切换：聊天式 AI vs. Agent 智能体</h2>
-    <p>很多同事装好 WorkBuddy、Claude Cowork 或 Kimi Work 后，还是习惯把它们当成“高级搜索框”来用，往往觉得不如自己动手快。两者的使用逻辑完全不同：</p>
-    <ul>
-      <li><strong>普通网页对话（问答模式）</strong>：适合 1–2 步内完成、只需文字建议的轻量任务（改一句通知、查一个术语、临时头脑风暴）。</li>
-      <li><strong>Agent 智能体（委派模式）</strong>：像一位执行力极强、但刚入职第一天的新同事。适合跨多份本地文件、需要 3 步以上串联、调用工具并输出真实 Word / Excel / PPT 成品的工作。</li>
-    </ul>
-    <p>参考 <a href="https://www.anthropic.com/research/building-effective-agents" target="_blank">Anthropic《Building Effective Agents》</a> 的建议：能用单步提问解决的问题，不要强行上复杂 Agent 流程；把 Agent 留给多步、跨文件、可验收的任务。</p>
+      var headings = Array.prototype.slice.call(paper.querySelectorAll("h2, h3"));
+      var links = [];
+      headings.forEach(function (h, idx) {
+        if (!h.id) h.id = "sec-" + (idx + 1);
+        var a = document.createElement("a");
+        a.href = "#" + h.id;
+        a.className = h.tagName === "H3" ? "toc-link toc-sub" : "toc-link";
+        a.textContent = h.textContent.replace(/｜.*$/, "").trim();
+        rail.appendChild(a);
+        links.push({ link: a, el: h });
+      });
 
-    <h2>二、不知道怎么做？先让 AI 帮你“做准备”</h2>
-    <h3>1. 让 AI 辅助整理混乱文件夹</h3>
-    <p>面对几十个命名混乱的 PDF、PPT 和表格时，可以先让桌面 Agent 只读扫描一遍，给出目录分类和重命名对照表，你确认后再动手归档：</p>
-    <blockquote>“请先只读扫描当前文件夹里的全部文件名称和前几页内容，不要移动或删除任何文件。帮我按用途设计一套子目录分类方案和统一重命名规则，等我回复‘同意’后再执行整理。”</blockquote>
-    <div class="tree">📁 汽车后市场研究项目/<br />├── 01_政策与外部文献/ （只读输入：外部 PDF、行业公告）<br />├── 02_内部调研与访谈/ （只读输入：企业访谈纪要、问卷原始表）<br />├── 03_历年汇报参考/ （风格样板：过往 PPT 或优秀报告）<br />├── 04_待交付成品/ （输出区：新生成的 Word / Excel / PPT）<br />└── 任务说明.txt （项目口径、术语与禁用红线）</div>
+      function isMobile() { return window.innerWidth <= 1180; }
+      function toggleToc() {
+        if (isMobile()) {
+          document.body.classList.toggle("toc-open");
+        } else {
+          document.body.classList.toggle("toc-collapsed");
+        }
+      }
+      function closeToc() {
+        if (isMobile()) {
+          document.body.classList.remove("toc-open");
+        } else {
+          document.body.classList.add("toc-collapsed");
+        }
+      }
+      if (toggleBtn) toggleBtn.addEventListener("click", toggleToc);
+      if (closeBtn) closeBtn.addEventListener("click", closeToc);
+      if (backdrop) backdrop.addEventListener("click", function () { document.body.classList.remove("toc-open"); });
+      links.forEach(function (item) {
+        item.link.addEventListener("click", function () {
+          if (isMobile()) document.body.classList.remove("toc-open");
+        });
+      });
 
-    <h3>2. 让 AI 辅助制定计划并“反向提问”</h3>
-    <p>遇到新课题不知从何下手时，让 AI 先列一个 4–5 步的执行计划，并主动反问你还需要补充哪 3 项关键信息（受众、地区范围、篇幅等），把模糊想法聊清楚再开工。</p>
+      function setActive(activeLink) {
+        links.forEach(function (item) {
+          item.link.classList.toggle("active", item.link === activeLink);
+        });
+      }
+      if (links.length) {
+        setActive(links[0].link);
+        var onScroll = function () {
+          var y = window.scrollY + 110;
+          var cur = links[0].link;
+          for (var i = 0; i < links.length; i++) {
+            if (links[i].el.offsetTop <= y) cur = links[i].link;
+          }
+          if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 24) {
+            cur = links[links.length - 1].link;
+          }
+          setActive(cur);
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+      }
+    })();
+  </script>
 
-    <h2>三、为什么要“建立项目”（Project / 专属工作区）？</h2>
-    <ul>
-      <li><strong>规则一次配置，全项目继承</strong>：把研究背景、常见术语、写作文风和核心参考资料放进项目层，之后在项目里新开的每一次对话都会自动生效，不用每次重复叮嘱。</li>
-      <li><strong>边界清晰，防串味更安全</strong>：不同课题建独立项目，目录权限只开放到当前项目文件夹，避免误读误改其他无关文件。</li>
-    </ul>
-
-    <h2>四、同一个项目里，为什么要“设立多个对话”？</h2>
-    <p>对应第 01 课的“会议桌（Context Window）”概念：如果在一个对话框里从头聊到尾，早期废稿、报错日志和临时插问会不断塞满桌面，导致 AI 越聊越糊涂（上下文腐化）。</p>
-    <p><strong>建议做法是“一件事开一个新对话”</strong>：对话 1 专职提炼访谈痛点、对话 2 专职清洗数据与调用 <code>ev-diagnosis-mcp</code>、对话 3 专职汇总前两步干净结论写出最终报告。这样桌面始终干净，某个环节跑偏了也可以随时重开而不影响其他成果。</p>
-
-    <h2>四点五、标准三步开工流 &amp; <code>AGENTS.md</code> 必要性小贴士</h2>
-    <ol>
-      <li><strong>网页版定计划</strong>：新课题不必先开 Work 扫描，直接在网页端聊清目标与目录方案，省额度又方便联网；</li>
-      <li><strong>桌面 Work 搭骨架</strong>：把方案交给 Work 建好子目录，并在根目录写入半页纸的 <code>AGENTS.md</code>；</li>
-      <li><strong>新开对话干活</strong>：关掉搭骨架窗口，按子任务新开干净对话，先读 <code>AGENTS.md</code> 再执行。</li>
-    </ol>
-    <blockquote><strong>💡 小贴士：为什么必须留一份 <code>AGENTS.md</code>？</strong><br />新开对话时 AI 不记得上个对话的规矩。留一份半页纸的 <code>AGENTS.md</code>，既能<strong>防止新对话失忆</strong>、<strong>防止误改只读原件</strong>，还能作为<strong>“活文档”</strong>——每次发现 AI 犯习惯性毛病，纠偏后顺手补进文档，以后就不再犯。配合 5 行字的 <code>PROGRESS.md</code> 进度条，跨多天也能无缝接力。</blockquote>
-
-    <h2>五、写清“委派任务书”与先审计划再执行</h2>
-    <ol>
-      <li><strong>任务书四要素</strong>：明确目标 + 指定输入目录 + 禁用红线 + 验收标准（例如字数上限、必须标明出处、Excel 带公式）。</li>
-      <li><strong>Plan-First（先列计划再动手）</strong>：耗时较长的任务，先要求 Agent 用十几秒列出执行步骤与要改的文件，人工确认方向无误后再放行执行。</li>
-    </ol>
-
-    <h2>六、收成果与安全底线：3 分钟抽检法 + 目录隔离</h2>
-    <p>结合 <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank">OpenAI《A Practical Guide to Building AI Agents》</a> 的人机复核原则，收到 Agent 交付的文件后务必花 3 分钟抽检：</p>
-    <ul>
-      <li>抽查 3 个关键数字，点回原文或源表格核对出处；</li>
-      <li>检查 Excel 汇总公式的起止行范围，防止漏行或错列；</li>
-      <li>核对年份与地区口径，防止旧政策混入当前结论；</li>
-      <li>原始文件永远保留只读备份，只把工作副本目录授权给 Agent；对外发送前确认敏感信息已脱敏。</li>
-    </ul>
-  </article>
 </body>
 </html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 05 课完整参考讲义 | AI入门很简单</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <style>
+    :root { --bg:#ffffff; --soft:#f6f8fc; --ink:#0f172a; --ink2:#475569; --muted:#64748b; --border:#e5eaf2; --accent:#2563eb; --teal:#0f766e; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; background:var(--soft); color:var(--ink); line-height:1.82; font-size:15.5px; }
+    .topbar { position:sticky; top:0; z-index:40; background:rgba(255,255,255,0.95); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
+    .topbar-inner { max-width:900px; margin:0 auto; padding:0 24px; height:56px; display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:14px; }
+    .topbar a { color:var(--accent); text-decoration:none; font-weight:600; }
+    .topbar a:hover { text-decoration:underline; }
+    .brand { color:var(--ink) !important; font-weight:800 !important; display:flex; align-items:center; gap:8px; }
+    .paper { max-width:900px; margin:28px auto 56px; background:#fff; border:1px solid var(--border); border-radius:16px; padding:44px 48px; box-shadow:0 8px 24px rgba(15,23,42,0.04); }
+    h1 { font-size:28px; line-height:1.3; margin-bottom:16px; color:var(--ink); }
+    h2 { font-size:21px; margin:34px 0 14px; padding-bottom:8px; border-bottom:2px solid #dbeafe; color:var(--ink); }
+    h3 { font-size:17.5px; margin:26px 0 10px; color:var(--accent); }
+    p { margin:10px 0; color:var(--ink2); }
+    strong { color:var(--ink); }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    ul, ol { margin:10px 0 14px 22px; color:var(--ink2); }
+    li { margin:6px 0; }
+    pre { background:#0f172a; color:#e2e8f0; padding:16px 18px; border-radius:12px; overflow-x:auto; margin:14px 0; font-size:13px; line-height:1.65; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.9em; background:#eff6ff; color:#1d4ed8; padding:1px 5px; border-radius:5px; }
+    pre code { background:transparent; color:inherit; padding:0; }
+    blockquote { margin:14px 0; padding:12px 16px; background:#f8fbff; border-left:4px solid var(--accent); border-radius:0 10px 10px 0; color:var(--ink2); }
+    hr { border:none; border-top:1px solid var(--border); margin:28px 0; }
+    .tbl-wrap { overflow-x:auto; margin:14px 0; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+    th { background:var(--soft); color:var(--ink); font-weight:700; }
+    @media (max-width:720px) { .paper { margin:14px 12px 36px; padding:24px 18px; } h1 { font-size:23px; } }
+    @media print { .topbar { display:none; } body { background:#fff; } .paper { border:none; box-shadow:none; margin:0; padding:0; max-width:none; } }
+  </style>
+  <link rel="stylesheet" href="../assets/google-m3.css" />
+</head>
+<body>
+  <div class="g-bar" aria-hidden="true"></div>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="toc-left-grp"><button class="toc-toggle" id="tocToggle" type="button" aria-label="切换讲义目录">☰ 目录</button><a class="brand" href="../index.html"><img src="../favicon.svg" width="22" height="22" alt="" />AI入门很简单 · 讲义</a></div>
+      <div style="display:flex;gap:16px;">
+        <a href="../lessons/05-mcp-connectors/index.html">返回交互展示页</a>
+        <a href="../index.html">课程首页</a>
+      </div>
+    </div>
+  </nav>
+  <aside class="toc-rail" id="tocRail" aria-label="讲义目录">
+    <div class="toc-head"><span>讲义目录</span><button class="toc-close" id="tocClose" type="button">收起</button></div>
+  </aside>
+  <div class="toc-backdrop" id="tocBackdrop"></div>
+  <main class="paper">
+    <h1>《AI入门很简单》第 05 课完整参考讲义</h1>
+<p><strong>课程主题</strong>：MCP 连接器实战：零开发接入高德地图等现成外部工具<br /><strong>适用对象</strong>：需要查询实时地理距离、天气、邮件或业务数据，又不想写代码开发的非技术同事<br /><strong>配套入口</strong>：<a href="../lessons/05-mcp-connectors/index.html">进入第 05 课交互展示页</a> · <a href="../index.html">返回课程官网首页</a><br /><strong>背景事例推进</strong>：以 <strong>《XX市无人配送车试点》周五 9:30 主任临时要城南片区 5 个备选小区到顺丰城南网点的非机动车道距离与天气评估</strong> 为场景，演示如何零开发接入真实可用的<strong>高德地图官方 MCP（<code>amap-maps</code>）</strong>，并与本地访谈文档联合分析。</p>
+<hr />
+<h2>一、为什么需要 MCP？把“人工搬运数据”变成“直接发问取数”</h2>
+<p>前四课我们处理的都是已经躺在本地硬盘里的文件。但日常研究里，经常需要查实时外部数据——比如顺丰城南网点到 5 个备选小区的骑行路线距离、未来三天有没有雨影响路测。</p>
+<ul><li><strong>传统做法（人工搬运）</strong>：打开高德地图网页或手机 App，逐个输起点终点、切骑行模式、抄距离和耗时到 Excel，再切去天气软件查未来三天降雨，5 个点位折腾 20 分钟还容易抄错行。</li><li><strong>接上 MCP 后（直接发问）</strong>：给桌面工作台插上现成的<strong>高德地图官方 MCP（<code>amap-maps</code>）</strong>，在对话框里直接用中文下指令，AI 自动调用官方测距与天气接口，30 秒把 5 个小区的精确路线距离、耗时和天气排成表格。</li></ul>
+<blockquote><p>一句话记住 MCP（Model Context Protocol）：它就是 AI 世界的 <strong>USB-C 统一接口</strong>。像高德地图这样的官方服务已经把标准接口做好了，非技术同事不需要自己写一行代码，复制几行官方配置、填上免费的 API Key 就能直接插上用。</p></blockquote>
+<hr />
+<h2>二、非技术同事只要记住两件事：MCP 三件套 + “只读优先”</h2>
+<h3>1. 看懂官方封装好的查询动作（以高德地图官方 MCP 为例）</h3>
+<p>接入 <code>amap-maps</code> 后，AI 自动获得一整套高德官方只读工具，日常选址和交通研究最常用的是这 4 个：</p>
+<div class='tbl-wrap'><table><thead><tr><th>工具名</th><th>干什么用</th><th>无人配送车课题里的真实用法</th></tr></thead><tbody><tr><td><code>maps_geo</code></td><td>地址转经纬度</td><td>把“顺丰城南网点”“翠湖花园西门”精准转成坐标</td></tr><tr><td><code>maps_bicycling</code></td><td>骑行 / 非机动车道路径规划</td><td>测算低速无人配送车实际可走的非机动车道里程与耗时</td></tr><tr><td><code>maps_around_search</code></td><td>周边 POI 检索</td><td>查网点 3 公里内有多少快递驿站、住宅大盘和学校门口</td></tr><tr><td><code>maps_weather</code></td><td>实况与未来天气查询</td><td>查未来 3 天是否有中大雨，评估路测安全与排期</td></tr></tbody></table></div>
+<h3>2. 复制几行官方配置就能上线（安全写法 vs. 踩坑写法）</h3>
+<p>在高德开放平台申请免费的“Web 服务”Key 后，把官方配置粘贴进桌面工作台（WorkBuddy / Cursor / TRAE 等）的 MCP 设置即可：</p>
+<pre><code>{
+  "mcpServers": {
+    "amap-maps": {
+      "command": "npx",
+      "args": ["-y", "@amap/amap-maps-mcp-server"],
+      "env": {
+        "AMAP_MAPS_API_KEY": "${AMAP_MAPS_API_KEY}"
+      }
+    }
+  }
+}</code></pre>
+<ul><li><strong>安全写法</strong>：Key 通过环境变量引用（<code>${AMAP_MAPS_API_KEY}</code>），不在共享文档或截图里暴露明文；只启用需要的只读查询工具。</li><li><strong>常见踩坑</strong>：把真实 API Key 直接硬编码进发给同事的配置文档或公开仓库里；或者把带写入/发送权限的连接器不加确认弹窗直接放行。</li><li><strong>没装 Node.js 报错怎么办？</strong> 办公电脑没装过 Node.js 时运行 <code>npx</code> 会报 <code>command not found</code>。高德开放平台同时提供<strong>免安装的云端远程 MCP（Streamable HTTP）</strong>接入方式：在支持远程 MCP 的桌面工作台里选择“远程 / HTTP”类型，直接填入高德官方文档里的官方接入地址并附上免费 Web 服务 Key 即可。</li></ul>
+<h3>3. 牢记“只读优先、Key 不外泄”</h3>
+<ul><li><strong>查数优先只读</strong>：任何外部连接器，能只读查询就不开写入/删除/发送权限。</li><li><strong>涉及写操作必须人工点确认</strong>：比如往多维表格写记录、发群消息，必须在桌面工作台开启操作拦截弹窗，由人看清内容再点同意。</li></ul>
+<hr />
+<h2>三、真正厉害的地方：把“实时外部数据”和“本地访谈文档”放一起算</h2>
+<p>单独用高德 MCP 查距离只是省了抄数；真正拉开效率差距的，是<strong>让桌面工作台同时连着“实时外部 MCP”和“本地调研文件夹”做交叉判断</strong>：</p>
+<ol><li><strong>第 1 轮（实时取数）</strong>：AI 调用高德 MCP <code>maps_bicycling</code> 测出 5 个备选小区到顺丰城南网点的距离，发现<strong>翠湖花园西门（1.4 km）</strong>和<strong>城南雅苑南门（1.9 km）</strong>最近，同时 <code>maps_weather</code> 提示明天下午有阵雨。</li><li><strong>第 2 轮（跨源对照本地访谈）</strong>：AI 紧接着去读本地 <code>02_内部调研与访谈/城南片区物业访谈摘要.txt</code>，发现翠湖花园物业原则同意进场但卡在“三家车企门禁模块不统一”，而城南雅苑因地下车库限高暂缓。</li><li><strong>直接出碰头会建议</strong>：AI 把“距离最近 + 物业态度 + 明天阵雨”三条线索拧成 200 字碰头会口播要点——优先推进翠湖花园（先由示范区办协调统一门禁模块），城南雅苑暂缓，明天路测改到上午无雨窗口。</li></ol>
+<hr />
+<h2>四、除了高德地图，非技术岗位平时还能接哪几类 MCP？</h2>
+<div class='tbl-wrap'><table><thead><tr><th>连接器类别</th><th>常见示例</th><th>非技术岗位高频用法</th><th>安全建议</th></tr></thead><tbody><tr><td><strong>地图与出行类</strong></td><td>高德地图 MCP（<code>amap-maps</code>）、百度地图 MCP</td><td>批量算网点/小区距离、周边 POI 摸排、外业天气预警</td><td>免费 Web 服务 Key 环境变量托管</td></tr><tr><td><strong>协同办公类</strong></td><td>企业微信 / 飞书 / 邮箱（只读检索）</td><td>跨多条历史聊天或邮件快速搜集某项目的最新口径与附件</td><td>严格限制只读检索，禁止自动代发</td></tr><tr><td><strong>多维表格与业务库</strong></td><td>飞书多维表格、钉钉/腾讯文档只读接口</td><td>直接按条件拉取项目进度、问题清单与台账明细</td><td>只给只读 Token，严禁开删改权限</td></tr><tr><td><strong>网页抓取与知识库</strong></td><td>公开网页读取、机构内部知识库 MCP</td><td>定期抓取政府官网公开政策正文、检索单位历史报告库</td><td>公开网页与内部库分区管理</td></tr></tbody></table></div>
+<hr />
+<h2>五、挂载新 MCP 前的 4 项安全核对</h2>
+<p>启用任何外部连接器前，先勾清这 4 项：</p>
+<ol><li><strong>看来源</strong>：优先选用官方发布或团队审核过的 MCP（如高德官方 <code>@amap/amap-maps-mcp-server</code>），不随便装来路不明的第三方包。</li><li><strong>看权限</strong>：先查清它暴露了哪些工具，确认是否纯只读；凡带 <code>create / update / delete / send</code> 字样的写入工具，要么禁用，要么强制人工弹窗确认。</li><li><strong>藏密钥</strong>：API Key 和访问 Token 统一放在本机环境变量或软件加密凭据栏，严禁明文贴进 <code>AGENTS.md</code>、聊天截图或微信群。</li><li><strong>定边界</strong>：只给当前需要的最小数据范围，查回来的数字进入正式报告前，仍按第 04 课习惯抽查 2–3 条核对。</li></ol>
+<hr />
+<h2>六、3 条常用查数指令模板</h2>
+<h3>① 先摸清连接器里有什么</h3>
+<blockquote><p>请先检查当前已挂载的【连接器名称】有哪些只读工具和字段说明（不要执行任何写入操作），用大白话告诉我：<br />1. 我能用它查哪几类数据？<br />2. 查询时通常需要我提供哪些筛选条件（如地址、城市名、起止日期）？</p></blockquote>
+<h3>② 用高德 MCP 批量测距建表</h3>
+<blockquote><p>请调用高德地图 MCP（amap-maps）的骑行路径规划工具，批量测算【起点网点地址】到以下【5 个备选小区】的实际距离与预计耗时：<br />1. 按距离从近到远排成表格；<br />2. 顺便查一下未来 3 天当地天气，标出是否有雨雪影响外业调研或路测。</p></blockquote>
+<h3>③ 外部实时数据 + 本地访谈联合分析</h3>
+<blockquote><p>请把刚才通过高德 MCP 查到的距离、耗时和天气结果，和本地文件夹【02_内部调研与访谈/】里的访谈纪要交叉对照：<br />1. 找出距离近且物业配合度高、可优先落地的具体点位，以及存在硬障碍（如限高、门禁不统一）的点位；<br />2. 整理成一段 200 字以内的碰头会口播要点，每条结论标明地图查询结果与访谈出处文件名。</p></blockquote>
+<hr />
+<h2>七、常见问题速答（Q&amp;A）</h2>
+<ul><li><strong>Q1：个人申请的高德 Web 服务 API Key 收费吗？会不会一不小心刷爆账单？</strong><br />高德开放平台对个人和日常小规模测试提供免费调用配额（日常测几十个点位和天气完全够用），且默认超出当日免费配额只会返回限流报错，不会自动扣费。</li><li><strong>Q2：我电脑上没装过 Node.js（没有 <code>npx</code>），还能用高德 MCP 吗？</strong><br />可以。高德官方除了 <code>npx</code> 本地启动方式外，还提供云端免安装的 Streamable HTTP 接入方式（在支持远程 MCP 的客户端里直接填官方接入地址和 Key 即可），不需要在本机装开发运行环境。</li></ul>
+  </main>
+  <footer style="text-align:center;color:var(--muted);font-size:13px;padding:0 20px 36px;">实践是最好的老师，听一万节课不如自己下个软件过来尝尝咸淡。</footer>
+
+  <script>
+    (function () {
+      var paper = document.querySelector(".paper");
+      var rail = document.getElementById("tocRail");
+      var toggleBtn = document.getElementById("tocToggle");
+      var closeBtn = document.getElementById("tocClose");
+      var backdrop = document.getElementById("tocBackdrop");
+      if (!paper || !rail) return;
+
+      var headings = Array.prototype.slice.call(paper.querySelectorAll("h2, h3"));
+      var links = [];
+      headings.forEach(function (h, idx) {
+        if (!h.id) h.id = "sec-" + (idx + 1);
+        var a = document.createElement("a");
+        a.href = "#" + h.id;
+        a.className = h.tagName === "H3" ? "toc-link toc-sub" : "toc-link";
+        a.textContent = h.textContent.replace(/｜.*$/, "").trim();
+        rail.appendChild(a);
+        links.push({ link: a, el: h });
+      });
+
+      function isMobile() { return window.innerWidth <= 1180; }
+      function toggleToc() {
+        if (isMobile()) {
+          document.body.classList.toggle("toc-open");
+        } else {
+          document.body.classList.toggle("toc-collapsed");
+        }
+      }
+      function closeToc() {
+        if (isMobile()) {
+          document.body.classList.remove("toc-open");
+        } else {
+          document.body.classList.add("toc-collapsed");
+        }
+      }
+      if (toggleBtn) toggleBtn.addEventListener("click", toggleToc);
+      if (closeBtn) closeBtn.addEventListener("click", closeToc);
+      if (backdrop) backdrop.addEventListener("click", function () { document.body.classList.remove("toc-open"); });
+      links.forEach(function (item) {
+        item.link.addEventListener("click", function () {
+          if (isMobile()) document.body.classList.remove("toc-open");
+        });
+      });
+
+      function setActive(activeLink) {
+        links.forEach(function (item) {
+          item.link.classList.toggle("active", item.link === activeLink);
+        });
+      }
+      if (links.length) {
+        setActive(links[0].link);
+        var onScroll = function () {
+          var y = window.scrollY + 110;
+          var cur = links[0].link;
+          for (var i = 0; i < links.length; i++) {
+            if (links[i].el.offsetTop <= y) cur = links[i].link;
+          }
+          if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 24) {
+            cur = links[links.length - 1].link;
+          }
+          setActive(cur);
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+      }
+    })();
+  </script>
+
+</body>
+</html>

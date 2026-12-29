@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 03 课完整参考讲义 | AI入门很简单</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <style>
+    :root { --bg:#ffffff; --soft:#f6f8fc; --ink:#0f172a; --ink2:#475569; --muted:#64748b; --border:#e5eaf2; --accent:#2563eb; --teal:#0f766e; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; background:var(--soft); color:var(--ink); line-height:1.82; font-size:15.5px; }
+    .topbar { position:sticky; top:0; z-index:40; background:rgba(255,255,255,0.95); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
+    .topbar-inner { max-width:900px; margin:0 auto; padding:0 24px; height:56px; display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:14px; }
+    .topbar a { color:var(--accent); text-decoration:none; font-weight:600; }
+    .topbar a:hover { text-decoration:underline; }
+    .brand { color:var(--ink) !important; font-weight:800 !important; display:flex; align-items:center; gap:8px; }
+    .paper { max-width:900px; margin:28px auto 56px; background:#fff; border:1px solid var(--border); border-radius:16px; padding:44px 48px; box-shadow:0 8px 24px rgba(15,23,42,0.04); }
+    h1 { font-size:28px; line-height:1.3; margin-bottom:16px; color:var(--ink); }
+    h2 { font-size:21px; margin:34px 0 14px; padding-bottom:8px; border-bottom:2px solid #dbeafe; color:var(--ink); }
+    h3 { font-size:17.5px; margin:26px 0 10px; color:var(--accent); }
+    p { margin:10px 0; color:var(--ink2); }
+    strong { color:var(--ink); }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    ul, ol { margin:10px 0 14px 22px; color:var(--ink2); }
+    li { margin:6px 0; }
+    pre { background:#0f172a; color:#e2e8f0; padding:16px 18px; border-radius:12px; overflow-x:auto; margin:14px 0; font-size:13px; line-height:1.65; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.9em; background:#eff6ff; color:#1d4ed8; padding:1px 5px; border-radius:5px; }
+    pre code { background:transparent; color:inherit; padding:0; }
+    blockquote { margin:14px 0; padding:12px 16px; background:#f8fbff; border-left:4px solid var(--accent); border-radius:0 10px 10px 0; color:var(--ink2); }
+    hr { border:none; border-top:1px solid var(--border); margin:28px 0; }
+    .tbl-wrap { overflow-x:auto; margin:14px 0; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+    th { background:var(--soft); color:var(--ink); font-weight:700; }
+    @media (max-width:720px) { .paper { margin:14px 12px 36px; padding:24px 18px; } h1 { font-size:23px; } }
+    @media print { .topbar { display:none; } body { background:#fff; } .paper { border:none; box-shadow:none; margin:0; padding:0; max-width:none; } }
+  </style>
+  <link rel="stylesheet" href="../assets/google-m3.css" />
+</head>
+<body>
+  <div class="g-bar" aria-hidden="true"></div>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="toc-left-grp"><button class="toc-toggle" id="tocToggle" type="button" aria-label="切换讲义目录">☰ 目录</button><a class="brand" href="../index.html"><img src="../favicon.svg" width="22" height="22" alt="" />AI入门很简单 · 讲义</a></div>
+      <div style="display:flex;gap:16px;">
+        <a href="../lessons/03-writing-and-research/index.html">返回交互展示页</a>
+        <a href="../index.html">课程首页</a>
+      </div>
+    </div>
+  </nav>
+  <aside class="toc-rail" id="tocRail" aria-label="讲义目录">
+    <div class="toc-head"><span>讲义目录</span><button class="toc-close" id="tocClose" type="button">收起</button></div>
+  </aside>
+  <div class="toc-backdrop" id="tocBackdrop"></div>
+  <main class="paper">
+    <h1>《AI入门很简单》第 03 课完整参考讲义</h1>
+<p><strong>课程主题</strong>：用 AI 写好一篇像人写的报告：拆解“AI 味”、文风提取与分步写作<br /><strong>适用对象</strong>：需要撰写调研报告、立项评估、政策汇编与工作汇报的非技术同事<br /><strong>配套入口</strong>：<a href="../lessons/03-writing-and-research/index.html">进入第 03 课交互展示页</a> · <a href="../index.html">返回课程官网首页</a><br /><strong>背景事例推进</strong>：承接第 02 课建好的项目工作区，本课以 <strong>《XX市无人配送车规模化应用路径研究及试点示范项目》城南片区 14 家物业与快递网点访谈定稿</strong> 作为教学模拟案例，讲透如何让 AI 写出能直接交到主任手里的真人水准报告。</p>
+<hr />
+<h2>一、什么是“AI 味”？全网公认的 6 条行文规律</h2>
+<p>很多同事觉得“AI 写的稿子一眼就能看出来”，却说不清到底哪里别扭。综合中文职场写作总结与维基百科《Signs of AI Writing》社区共识，AI 腔最容易露馅的毛病集中在 6 个地方：</p>
+<div class='tbl-wrap'><table><thead><tr><th>序号</th><th>典型毛病</th><th>常见套话 / 特征</th><th>为什么发出去很要命</th></tr></thead><tbody><tr><td><strong>01</strong></td><td><strong>动不动就要“先算一笔账”</strong></td><td>“不妨算一笔账”“细算下来，这笔账很划算”“要算清经济账、社会账”</td><td>真正写调研报告是直接摆数据、给口径，只有 AI 爱先喊一句“算账”再开始加减法。</td></tr><tr><td><strong>02</strong></td><td><strong>“不是……而是……”高频连发</strong></td><td>“这不仅是技术问题，更是治理命题”“不是简单替代，而是深度协同”</td><td>偶用一句还行，一段连来两三句就像强行拔高的公众号软文。</td></tr><tr><td><strong>03</strong></td><td><strong>万物硬凑“三条”与排比对偶</strong></td><td>“精准识别、科学研判、高效处置”；每段硬凑 3 个四字短语</td><td>现实问题往往只有 1 个或 2 个真卡点，硬凑成 3 条会把重点稀释掉。</td></tr><tr><td><strong>04</strong></td><td><strong>小事硬拔到宏大趋势，不给来源</strong></td><td>“在数字经济浪潮下”“正深刻重塑城市末端物流新格局”</td><td>空泛正确但毫无信息量，主任看完不知道你到底调研了哪几家。</td></tr><tr><td><strong>05</strong></td><td><strong>满屏加粗小标题、破折号与滥用引号</strong></td><td><code>**痛点一：**</code> 列表刷屏；大量 <code>——</code> 破折号；给普通词加“双引号”</td><td>像刚从聊天框原封不动复制出来的草稿，缺乏连贯的自然段逻辑。</td></tr><tr><td><strong>06</strong></td><td><strong>四平八稳不下判断 + 文末防御性免责尾句</strong></td><td>堆砌“值得注意的是、赋能、抓手、闭环、综上所述”；文末接一句“上述研判仅供参考，请结合实际评估”</td><td><strong>最致命的一条</strong>：AI 天生怕担责，喜欢在最后顺手接一句免责尾话。自己看可以，直接交上去就像在甩锅。</td></tr></tbody></table></div>
+<h3>真实对照：同一份城南片区调研，AI 腔 vs. 真人定稿</h3>
+<ul><li><strong>AI 腔初稿（典型翻车）</strong>：<blockquote><p>&gt; 随着智慧物流浪潮席卷而来，无人配送车正深刻重塑城市末端履约新格局。这不仅是运力升级，更是城市治理现代化的一次关键跃升。不妨先算一笔账：<strong>一是</strong>园区与社区进门壁垒尚未完全打通；<strong>二是</strong>线路片段化导致单车经济账难以跑平；<strong>三是</strong>安全责任边界有待进一步明晰。综上所述，亟需多方协同赋能，构建长效治理闭环。上述分析基于阶段性调研形成，仅供参考，具体推进方案请结合实际情况审慎评估。</p></blockquote></li><li><strong>真人定稿（结论前置 + 数据出处 + 落到动作）</strong>：<blockquote><p>&gt; 城南片区 14 家受访物业中，11 家原则同意无人配送车进场（78.6%，见 <code>城南片区物业访谈摘要.txt</code>），真正卡住落地的不是物业反对，而是三家车企的门禁对接模块不统一、保安没法同时管三套系统。此外，顺丰城南网点目前仅获批 2 条独立测试线，单车日均 135 单，离 185 单盈亏线还差 50 单。建议本周由示范区办牵头，先定一版统一的门禁接口与事故责任范本，同步把周边 4 个大盘串成连片测试区。</p></blockquote></li></ul>
+<hr />
+<h2>二、为什么大模型天生爱写这种八股文？</h2>
+<p>搞懂底层原因，才能对症下药，而不是对着 AI 反复喊“说人话”：</p>
+<ol><li><strong>概率平均效应（大路货词最安全）</strong>：大模型读过海量公开新闻、企宣稿和公文模板，预测下一个字时会自动选最稳妥、出现频率最高的词（“赋能”“抓手”“闭环”），相当于把十篇普通报道搅在一起，只剩下大路货表达。</li><li><strong>对齐训练带来的“讨好型排版”和“防御本能”</strong>：模型在训练阶段因为“列加粗要点、面面俱到、结尾提醒注意风险”拿到过更高评分，所以养成了一回答就刷加粗子弹点、结尾顺手补一句免责声明的习惯。</li></ol>
+<hr />
+<h2>三、别只喊“说人话”：把你写得好的旧稿喂给 AI 提取文风</h2>
+<p>“说人话、专业一点、简洁一点”对 AI 来说过于模糊。最管用的办法是<strong>逆向提取你自己的定稿文风</strong>，写进项目根目录的 <code>AGENTS.md</code>：</p>
+<ol><li><strong>挑 2–3 篇过往满意定稿</strong>（如 <code>03_历年汇报参考/2024年XX市末端物流调研定稿.docx</code>、<code>2025年园区无人车评估定稿.docx</code>），放进参考目录。</li><li><strong>明确隔离旧数据</strong>：要求 AI <strong>只分析写法，严禁引用或混入旧稿里的数字</strong>。</li><li><strong>沉淀成半页纸《文风说明书》</strong>，直接写进 <code>AGENTS.md</code>：</li></ol>
+<pre><code>## 5. 写作口吻与禁用词（提取自 2024/2025 两篇获批定稿）
+- 结论前置：每段第一句直接给出判断，紧接调研数字与出处文件名，不铺垫“随着智慧物流发展”类大背景。
+- 段落形态：默认用长短交错的自然段推进；严禁出现“**痛点一：**”式满屏加粗子弹点，仅列 3 条以上具体措施时编号。
+- 明确忌口：禁用“算一笔账、不是……而是……、赋能、抓手、闭环、重塑、值得注意的是、综上所述、行稳致远”。
+- 严禁甩锅尾巴：文末直接落到牵头单位与下一步动作，绝不追加“仅供参考、不构成决策依据、请结合实际评估”等免责句。</code></pre>
+<hr />
+<h2>四、从一堆零散资料到能交差的报告：先核真，再三步拆解</h2>
+<h3>动笔前先核真：查政策与交叉印证的 3 条规矩</h3>
+<p>比“文风有 AI 味”更致命的，是调研底稿里混进了假文号或错口径。正式动笔前守住这 3 条：</p>
+<ol><li><strong>分清“征求意见稿”与“正式生效文件”</strong>：联网搜到的政策经常是去年的征求意见稿或新闻转述，引用具体限速、上牌要求时务必看清发布日期与正式生效状态。</li><li><strong>分清“企业宣传口径”与“官方统计口径”</strong>：车企发布会常把测试车、意向订单算成“已部署 500 辆”，而主管单位在册编码可能只有 120 辆，两类数字绝不能直接相加。</li><li><strong>政策文号、日期与补贴金额必点原文核对</strong>：AI 偶尔会顺手拼出看似工整的假文号（如“XX交发〔2025〕18号”），凡要写进正式汇报的文号和金额，必须点开政府官网原文复核。</li></ol>
+<p>让 AI 一口气从 14 份访谈记录直接写出 5,000 字报告，一定会又空又长、还顺手编数字。正确节奏是拆成 <strong>3 轮独立动作</strong>：</p>
+<h3>第 1 步：先查全，只定每节要讲什么（不写正文）</h3>
+<p>把 <code>01_政策与外部文献/</code> 和 <code>02_内部调研与访谈/</code> 交给桌面工作台，先只让它产出 <strong>带核心论点 + 拟引用文件名</strong> 的提纲。人审完提纲，删掉凑数的假问题，把真正要汇报的 2–3 个硬问题挑出来。</p>
+<h3>第 2 步：一节一节写，只塞真素材</h3>
+<p>按确认好的提纲，<strong>一次只写 1 节（400–600 字）</strong>。要求每个观点必须挂钩本地原件里的具体数字或受访者原话，并在句末括注出处文件名；材料里没提到的内容标“待核实”，绝不让 AI 自己补故事。</p>
+<h3>第 3 步：单独过一遍口吻，锁死数字</h3>
+<p>正文干货齐了，再开最后一轮专门“去 AI 味”：砍掉算账癖、反转句、加粗子弹点和文末免责尾巴，同时下死命令——<strong>文中的所有数字、百分比、日期、人名和来源文件名称一个字都不能改</strong>。</p>
+<hr />
+<h2>五、交稿前 3 分钟自检清单</h2>
+<p>发给主任或合作方前，逐项核对这 5 件事：</p>
+<ol><li><strong>查文末最后一句</strong>：有没有残留“仅供参考、不构成决策依据、请结合实际审慎评估”等防御性免责尾句？</li><li><strong>查口癖与套话</strong>：全文扫一遍“算一笔账、不是……而是……、赋能、抓手、闭环、值得注意的是、综上所述”，见一个删一个。</li><li><strong>查排版形态</strong>：是不是还在用满屏 <code>**痛点一：**</code> 加粗子弹点？把能连贯讲清的内容揉回长短交错的自然段。</li><li><strong>查数字与出处</strong>：抽查 3 个关键百分比或单量，点回原始访谈记录或表格核对，确认去 AI 味改写时没把数字改飘。</li><li><strong>查落地动作</strong>：结尾是不是直接落到了具体牵头方、时间节点或待主任拍板的选项上，而不是喊空口号。</li></ol>
+<hr />
+<h2>六、3 条直接能复制的指令模板</h2>
+<h3>① 从旧稿提取文风</h3>
+<blockquote><p>请阅读这 2–3 篇我过往满意的定稿（只分析写法，严禁引用或混入里面的旧数据），逆向拆解成一份半页纸的《文风说明书》，按以下 5 项输出：<br />1. 开篇与结构：第一句怎么切入？结论放段首还是段尾？<br />2. 句式与排版：平均句长多少？多用自然段还是编号清单？<br />3. 常用表达：高频专业术语、数据引出方式和动词习惯；<br />4. 明确忌口：通篇几乎不出现的词句或修辞（如排比、抒情、反问）；<br />5. 写法示范：照这套口吻，给出 2 句“像我们自己写的”标准例句。</p></blockquote>
+<h3>② 按提纲分节写干货</h3>
+<blockquote><p>本次只起草【第 X 节】，字数控制在【500 字】左右，面向【汇报对象，如主任/评审专家】。<br />写作要求：<br />1. 严格遵守 AGENTS.md 里的文风，用连贯自然段推进，不要出现“<strong>加粗小标题：</strong>”子弹点；<br />2. 每个观点必须绑定文件夹里的具体调研数字、原话或政策条款，并在句末括注来源文件名；材料里没有的信息标“待核实”，绝不自行发挥；<br />3. 结尾直接落到下一步具体动作或待决策事项，不喊口号，也不加免责说明。</p></blockquote>
+<h3>③ 专轮去 AI 味（锁死数字）</h3>
+<blockquote><p>请把下面这段初稿改得像真人写的专业报告，逐条执行以下 4 项修改：<br />1. 砍口癖：删掉“算一笔账、不是……而是……、值得注意的是、赋能、抓手、闭环、综上所述”等套话；<br />2. 破套壳：拆掉硬凑的三段排比、多余破折号（——）和普通名词上的引号，把零碎加粗列表揉回长短交错的自然段；<br />3. 切尾巴：彻底删掉文末“上述研判仅供参考、不构成决策依据、请结合实际评估”等防御性免责句和客套话；<br />4. 唯一红线：文中的所有数字、百分比、日期、人名和来源文件名称一个字都不能改。</p></blockquote>
+<hr />
+<h2>七、常见问题速答（Q&amp;A）</h2>
+<ul><li><strong>Q1：我手头没有自己写过的满意定稿，怎么提取文风？</strong><br />可以用单位过往获批的优秀报告、行业权威机构的公开简报，甚至主任平时批示和讲话的整理稿作为风格样板，同样强调“只学写法、不借旧数据”。</li><li><strong>Q2：把“去 AI 味”指令写进 <code>AGENTS.md</code> 后，为什么偶尔还是会冒出几句套话？</strong><br />长上下文写到后半段时，模型对规则的注意力会下降。因此最稳的办法仍是“写干货”和“去 AI 味”拆成两轮——最后一轮只干润色一件事，效果比一步到位稳定得多。</li></ul>
+  </main>
+  <footer style="text-align:center;color:var(--muted);font-size:13px;padding:0 20px 36px;">实践是最好的老师，听一万节课不如自己下个软件过来尝尝咸淡。</footer>
+
+  <script>
+    (function () {
+      var paper = document.querySelector(".paper");
+      var rail = document.getElementById("tocRail");
+      var toggleBtn = document.getElementById("tocToggle");
+      var closeBtn = document.getElementById("tocClose");
+      var backdrop = document.getElementById("tocBackdrop");
+      if (!paper || !rail) return;
+
+      var headings = Array.prototype.slice.call(paper.querySelectorAll("h2, h3"));
+      var links = [];
+      headings.forEach(function (h, idx) {
+        if (!h.id) h.id = "sec-" + (idx + 1);
+        var a = document.createElement("a");
+        a.href = "#" + h.id;
+        a.className = h.tagName === "H3" ? "toc-link toc-sub" : "toc-link";
+        a.textContent = h.textContent.replace(/｜.*$/, "").trim();
+        rail.appendChild(a);
+        links.push({ link: a, el: h });
+      });
+
+      function isMobile() { return window.innerWidth <= 1180; }
+      function toggleToc() {
+        if (isMobile()) {
+          document.body.classList.toggle("toc-open");
+        } else {
+          document.body.classList.toggle("toc-collapsed");
+        }
+      }
+      function closeToc() {
+        if (isMobile()) {
+          document.body.classList.remove("toc-open");
+        } else {
+          document.body.classList.add("toc-collapsed");
+        }
+      }
+      if (toggleBtn) toggleBtn.addEventListener("click", toggleToc);
+      if (closeBtn) closeBtn.addEventListener("click", closeToc);
+      if (backdrop) backdrop.addEventListener("click", function () { document.body.classList.remove("toc-open"); });
+      links.forEach(function (item) {
+        item.link.addEventListener("click", function () {
+          if (isMobile()) document.body.classList.remove("toc-open");
+        });
+      });
+
+      function setActive(activeLink) {
+        links.forEach(function (item) {
+          item.link.classList.toggle("active", item.link === activeLink);
+        });
+      }
+      if (links.length) {
+        setActive(links[0].link);
+        var onScroll = function () {
+          var y = window.scrollY + 110;
+          var cur = links[0].link;
+          for (var i = 0; i < links.length; i++) {
+            if (links[i].el.offsetTop <= y) cur = links[i].link;
+          }
+          if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 24) {
+            cur = links[links.length - 1].link;
+          }
+          setActive(cur);
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+      }
+    })();
+  </script>
+
+</body>
+</html>

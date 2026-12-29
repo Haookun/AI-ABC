@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 06 课完整参考讲义 | AI入门很简单</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <style>
+    :root { --bg:#ffffff; --soft:#f6f8fc; --ink:#0f172a; --ink2:#475569; --muted:#64748b; --border:#e5eaf2; --accent:#2563eb; --teal:#0f766e; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; background:var(--soft); color:var(--ink); line-height:1.82; font-size:15.5px; }
+    .topbar { position:sticky; top:0; z-index:40; background:rgba(255,255,255,0.95); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
+    .topbar-inner { max-width:900px; margin:0 auto; padding:0 24px; height:56px; display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:14px; }
+    .topbar a { color:var(--accent); text-decoration:none; font-weight:600; }
+    .topbar a:hover { text-decoration:underline; }
+    .brand { color:var(--ink) !important; font-weight:800 !important; display:flex; align-items:center; gap:8px; }
+    .paper { max-width:900px; margin:28px auto 56px; background:#fff; border:1px solid var(--border); border-radius:16px; padding:44px 48px; box-shadow:0 8px 24px rgba(15,23,42,0.04); }
+    h1 { font-size:28px; line-height:1.3; margin-bottom:16px; color:var(--ink); }
+    h2 { font-size:21px; margin:34px 0 14px; padding-bottom:8px; border-bottom:2px solid #dbeafe; color:var(--ink); }
+    h3 { font-size:17.5px; margin:26px 0 10px; color:var(--accent); }
+    p { margin:10px 0; color:var(--ink2); }
+    strong { color:var(--ink); }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    ul, ol { margin:10px 0 14px 22px; color:var(--ink2); }
+    li { margin:6px 0; }
+    pre { background:#0f172a; color:#e2e8f0; padding:16px 18px; border-radius:12px; overflow-x:auto; margin:14px 0; font-size:13px; line-height:1.65; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.9em; background:#eff6ff; color:#1d4ed8; padding:1px 5px; border-radius:5px; }
+    pre code { background:transparent; color:inherit; padding:0; }
+    blockquote { margin:14px 0; padding:12px 16px; background:#f8fbff; border-left:4px solid var(--accent); border-radius:0 10px 10px 0; color:var(--ink2); }
+    hr { border:none; border-top:1px solid var(--border); margin:28px 0; }
+    .tbl-wrap { overflow-x:auto; margin:14px 0; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+    th { background:var(--soft); color:var(--ink); font-weight:700; }
+    @media (max-width:720px) { .paper { margin:14px 12px 36px; padding:24px 18px; } h1 { font-size:23px; } }
+    @media print { .topbar { display:none; } body { background:#fff; } .paper { border:none; box-shadow:none; margin:0; padding:0; max-width:none; } }
+  </style>
+  <link rel="stylesheet" href="../assets/google-m3.css" />
+</head>
+<body>
+  <div class="g-bar" aria-hidden="true"></div>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="toc-left-grp"><button class="toc-toggle" id="tocToggle" type="button" aria-label="切换讲义目录">☰ 目录</button><a class="brand" href="../index.html"><img src="../favicon.svg" width="22" height="22" alt="" />AI入门很简单 · 讲义</a></div>
+      <div style="display:flex;gap:16px;">
+        <a href="../lessons/06-skills-and-automation/index.html">返回交互展示页</a>
+        <a href="../index.html">课程首页</a>
+      </div>
+    </div>
+  </nav>
+  <aside class="toc-rail" id="tocRail" aria-label="讲义目录">
+    <div class="toc-head"><span>讲义目录</span><button class="toc-close" id="tocClose" type="button">收起</button></div>
+  </aside>
+  <div class="toc-backdrop" id="tocBackdrop"></div>
+  <main class="paper">
+    <h1>《AI入门很简单》第 06 课完整参考讲义</h1>
+<p><strong>课程主题</strong>：把常用套路做成 Skill 技能包，再配好定时自动化<br /><strong>适用对象</strong>：已经跑顺单次任务，希望把高频周报、调研汇总沉淀给全团队复用的同事<br /><strong>配套入口</strong>：<a href="../lessons/06-skills-and-automation/index.html">进入第 06 课交互展示页</a> · <a href="../index.html">返回课程官网首页</a><br /><strong>背景事例推进</strong>：以课题组每周五都要向示范区办报送的 <strong>《XX市无人配送车试点监测周报》</strong> 为例，演示如何零代码把跑顺的流程封装成团队 Skill 技能包，并安全地设为每周五 16:00 自动出“待审草稿”。</p>
+<hr />
+<h2>一、别把好用的指令藏在聊天记录里：分清 Prompt、AGENTS.md 与 Skill</h2>
+<p>前五课里你已经积累了不少顺手的提示词、文风规范和查数流程。如果不整理，过两周连自己都翻不到，换个同事接手更得从头摸索。先把三个容易混的概念摆清楚：</p>
+<div class='tbl-wrap'><table><thead><tr><th>层级</th><th>通俗类比</th><th>放什么内容</th><th>适用范围</th></tr></thead><tbody><tr><td><strong>Prompt（提示词）</strong></td><td>用完即扔的便签纸</td><td>临时交代这一轮要干的活（字数、对象、参考哪份文件）</td><td>当前这一次对话</td></tr><tr><td><strong>AGENTS.md</strong></td><td>单个课题的专属规矩</td><td>本项目的目录分工、术语口径、文风忌口、只读红线</td><td>当前这一个项目文件夹</td></tr><tr><td><strong>Skill（技能包）</strong></td><td>全单位可复用的岗位 SOP 手册</td><td>固定的执行步骤 + 标准文档模板 + 易错自检清单</td><td>跨项目、全团队一键调用（如输入 <code>/监测周报</code>）</td></tr></tbody></table></div>
+<hr />
+<h2>二、不用写代码：一个好用的 Skill，其实就是 3 份清晰的 Markdown 文档</h2>
+<p>很多同事一听“技能包”就以为要写程序。实际上，面向研究与办公场景的 Skill，本质上是把岗位经验拆成 <strong>3 份纯文本 Markdown 文件</strong>放进同一个目录（如 <code>skills/pilot-weekly-report/</code>）：</p>
+<ol><li><strong><code>SKILL.md</code>（总指挥书：什么时候用、按哪几步做）</strong><br />写清技能名称、触发场景（如用户输入 <code>/监测周报</code> 或要求写试点周报）、4 步执行顺序（① 只读扫本周企业表与访谈摘要 → ② 调高德 MCP 核对新增点位距离与下周天气 → ③ 套 <code>template.md</code> 写正文 → ④ 跑 <code>audit_rules.md</code> 自检并存进 <code>04_待交付成品/</code>，文件名带日期和 <code>_待审</code>）。</li><li><strong><code>template.md</code>（标准版式骨架：定好每一节长什么样）</strong><br />把过去主任认可的周报定稿抽空具体数字，留出 <code>{{第N周}}</code>、<code>{{本周有效总单量}}</code>、<code>{{重点卡点与出处}}</code> 等占位符，保证两位同事轮流写出来的格式和颗粒度完全对齐。</li><li><strong><code>audit_rules.md</code>（防翻车自检清单：把踩过的坑写死）</strong><br />把以前反复叮嘱 AI 的红线全集中在这里：<br />- 空白漏报与停运 0 单必须分开统计，不得混求平均；<br />- 缺数据或口径打架时标 <code>[需人工确认]</code>，严禁估算补数；<br />- 正文禁用“算一笔账、不是……而是……、赋能、闭环”，文末严禁附带“仅供参考、请结合实际评估”等免责尾句；<br />- 原始文件区严格只读，成品绝不覆盖旧版。</li></ol>
+<blockquote><p><strong>为什么拆成 3 份而不是塞在一大段里？</strong> 这就是第 01 课提到的<strong>渐进式披露（Progressive Disclosure）</strong>：平时桌面工作台只读一句话简介，几乎不占记忆容量；命中任务时才翻开 <code>SKILL.md</code>，写正文时再读 <code>template.md</code>，交稿前再照 <code>audit_rules.md</code> 逐项过一遍，既省额度又不容易漏规矩。</p></blockquote>
+<hr />
+<h2>三、封装完怎么用？新人 1 分钟交出符合口径的待审初稿</h2>
+<p>新加入课题组的同事小周第一次接手第 20 周监测周报，不需要到处找往期模板、也不怕踩术语雷区，只需要在桌面工作台输入：</p>
+<blockquote><p><code>/监测周报 请整理本周 01_原始数据/第20周_4家企业运行表/ 与本周新增访谈记录，按规范输出第 20 周待审草稿。</code></p></blockquote>
+<p>桌面工作台会自动按 <code>SKILL.md</code> 跑完 4 步：先体检表格并标注 1 处待确认的空白格，再调高德 MCP 补全下周天气预警，按 <code>template.md</code> 写出无 AI 味的自然段，最后把 <code>XX市无人配送试点第20周监测周报_20260515_待审.docx</code> 存到 <code>04_待交付成品/</code>，并附上一份 3 行字的“需人工确认清单”交给小周复核。</p>
+<hr />
+<h2>四、把跑稳的 Skill 设成定时任务：自动出草稿，但外发必须由人签字</h2>
+<p>当一个 Skill 手动跑过 <strong>3 次以上</strong>、每次人工改动量很小，就可以在桌面工作台（如 WorkBuddy 左侧“自动化 / 定时任务”）设为按周自动触发——比如<strong>每周五 16:00 自动跑 <code>/监测周报</code></strong>，同事 16:10 打开成品目录就能直接审稿。</p>
+<h3>自动化安全分界线（必须牢记）</h3>
+<div class='tbl-wrap'><table><thead><tr><th>类别</th><th>能不能设为定时自动跑？</th><th>典型例子</th></tr></thead><tbody><tr><td><strong>本地只读收集 + 生成待审草稿</strong></td><td>✅ <strong>非常适合</strong></td><td>每周五 16:00 汇总本周企业数据出周报草稿；每周一 08:30 联网汇总国内无人配送新政策简报存本地目录</td></tr><tr><td><strong>对外发送、覆盖原件、删除文件、正式审批</strong></td><td>❌ <strong>绝对禁止无人值守</strong></td><td>自动给主任或外部企业群发邮件/微信；自动覆盖原始底表；自动删除旧文件；自动对外发布新闻稿</td></tr></tbody></table></div>
+<p><strong>铁律</strong>：定时任务只能走到<strong>“落盘为 <code>_待审</code> 草稿 + 提醒同事复核”</strong>这一步。任何触碰外发、覆盖、删除的动作，必须由安全护栏（Harness）强制拦截，交给人看完点确认。</p>
+<hr />
+<h2>五、把 Skill 分享给团队前核对这 4 项</h2>
+<p>正式把 Skill 放进团队共享目录或开启定时任务前，逐项自检：</p>
+<ol><li><strong>已脱敏、无明文密钥</strong>：检查 3 份文档里没有写死任何 API Key、内部密码、真实个人手机号或未公开涉敏数据。</li><li><strong>明确写死只读与输出路径</strong>：确认 <code>SKILL.md</code> 里写清了“原件只读、产物统一写入 <code>04_待交付成品/</code> 且带日期和 <code>_待审</code> 后缀”。</li><li><strong>缺数处理规则明确</strong>：遇到缺件、表格打架或接口报错时，明确要求标 <code>[需人工确认]</code> 并暂停，绝不自行脑补数字。</li><li><strong>手动试跑过 3 轮</strong>：至少拿 3 份不同周次或不同场景的真实素材手动跑通、确认不翻车后，再交给定时任务。</li></ol>
+<hr />
+<h2>六、3 条直接能复制的封装指令</h2>
+<h3>① 把刚跑顺的对话提炼成 Skill</h3>
+<blockquote><p>我们刚才这一轮【写周报 / 洗表】的步骤和产出效果我很满意。请帮我把它逆向封装成一个团队可复用的 Skill 技能包，包含：<br />1. SKILL.md：写清触发条件、4 步执行顺序与文风要求；<br />2. template.md：把刚才定稿的结构抽成带占位符的标准模板；<br />3. audit_rules.md：把我们刚才反复纠正的 3 条易错口径写进自检清单。</p></blockquote>
+<h3>② 给现有 Skill 补防翻车红线</h3>
+<blockquote><p>请审阅【skills/技能名/SKILL.md】，帮我补齐以下 3 条硬红线并更新文件：<br />1. 原始文件区严格只读，新产物统一写入 04_待交付成品/ 且文件名带日期和“_待审”；<br />2. 遇到缺数据或口径冲突时标“[需人工确认]”，严禁自行估算补数；<br />3. 正文末尾严禁附带“仅供参考、不构成决策依据”等防御性免责尾句。</p></blockquote>
+<h3>③ 配置安全的每周定时任务</h3>
+<blockquote><p>请帮我配置一个定时任务：每周五 16:00 自动执行以下流程：<br />1. 读取本周本地【01_原始数据/】新增的企业统计表，并调用高德 MCP 查询下周路测天气；<br />2. 调用团队技能包【/监测周报】生成监测周报草稿，存入 04_待交付成品/；<br />3. 安全边界：仅做本地落盘，绝不自动发送邮件或群消息，完成后提醒我人工复核签发。</p></blockquote>
+<hr />
+<h2>七、常见问题速答（Q&amp;A）</h2>
+<ul><li><strong>Q1：我刚学完 6 节课，手头怎么挑第一个做成 Skill 的活？</strong><br />挑你<strong>每月至少重复做 2 次以上、格式相对固定、每次都要花半小时以上整理</strong>的活（比如月度/周度监测简报、会议纪要整理、多家企业报名表汇总）。只干一次的临时活不用封装成 Skill。</li><li><strong>Q2：团队里别的同事用不同的 AI 工具，这份 Skill 还能共用吗？</strong><br />可以。因为 Skill 的核心就是纯文本 Markdown（<code>SKILL.md</code> + <code>template.md</code> + <code>audit_rules.md</code>），不绑定某一家软件——WorkBuddy、Claude Cowork、Cursor、TRAE 都能直接读取，哪怕同事只用普通网页版，把这 3 份文档拖进对话也能按同样标准干活。</li></ul>
+  </main>
+  <footer style="text-align:center;color:var(--muted);font-size:13px;padding:0 20px 36px;">实践是最好的老师，听一万节课不如自己下个软件过来尝尝咸淡。</footer>
+
+  <script>
+    (function () {
+      var paper = document.querySelector(".paper");
+      var rail = document.getElementById("tocRail");
+      var toggleBtn = document.getElementById("tocToggle");
+      var closeBtn = document.getElementById("tocClose");
+      var backdrop = document.getElementById("tocBackdrop");
+      if (!paper || !rail) return;
+
+      var headings = Array.prototype.slice.call(paper.querySelectorAll("h2, h3"));
+      var links = [];
+      headings.forEach(function (h, idx) {
+        if (!h.id) h.id = "sec-" + (idx + 1);
+        var a = document.createElement("a");
+        a.href = "#" + h.id;
+        a.className = h.tagName === "H3" ? "toc-link toc-sub" : "toc-link";
+        a.textContent = h.textContent.replace(/｜.*$/, "").trim();
+        rail.appendChild(a);
+        links.push({ link: a, el: h });
+      });
+
+      function isMobile() { return window.innerWidth <= 1180; }
+      function toggleToc() {
+        if (isMobile()) {
+          document.body.classList.toggle("toc-open");
+        } else {
+          document.body.classList.toggle("toc-collapsed");
+        }
+      }
+      function closeToc() {
+        if (isMobile()) {
+          document.body.classList.remove("toc-open");
+        } else {
+          document.body.classList.add("toc-collapsed");
+        }
+      }
+      if (toggleBtn) toggleBtn.addEventListener("click", toggleToc);
+      if (closeBtn) closeBtn.addEventListener("click", closeToc);
+      if (backdrop) backdrop.addEventListener("click", function () { document.body.classList.remove("toc-open"); });
+      links.forEach(function (item) {
+        item.link.addEventListener("click", function () {
+          if (isMobile()) document.body.classList.remove("toc-open");
+        });
+      });
+
+      function setActive(activeLink) {
+        links.forEach(function (item) {
+          item.link.classList.toggle("active", item.link === activeLink);
+        });
+      }
+      if (links.length) {
+        setActive(links[0].link);
+        var onScroll = function () {
+          var y = window.scrollY + 110;
+          var cur = links[0].link;
+          for (var i = 0; i < links.length; i++) {
+            if (links[i].el.offsetTop <= y) cur = links[i].link;
+          }
+          if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 24) {
+            cur = links[links.length - 1].link;
+          }
+          setActive(cur);
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+      }
+    })();
+  </script>
+
+</body>
+</html>

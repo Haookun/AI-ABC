@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 04 课 · 不算错数、不做丑图：用 AI 搞定表格、图表和汇报 PPT | AI入门很简单</title>
+  <meta name="description" content="避开聊天框心算翻车、生图画图表乱码、一键生成套壳丑PPT三大坑，掌握用AI处理Excel公式、出汇报级数据图和套单位母版做PPT的实用流程。" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f6f8fc;
+      --ink: #0f172a;
+      --ink-2: #475569;
+      --muted: #64748b;
+      --border: #e5eaf2;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-line: #bfdbfe;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-soft: #f0fdfa;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-line: #fecaca;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-line: #fde68a;
+      --ok: #15803d;
+      --ok-soft: #f0fdf4;
+      --ok-line: #bbf7d0;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 74px; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.75; font-size: 15.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font-family: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid rgba(37, 99, 235, 0.4); outline-offset: 2px; border-radius: 6px; }
+
+    /* 顶栏 + 左侧浮动目录 */
+    
+    .nav-inner {
+      max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 58px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .nav-left-grp { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 16.5px; color: var(--ink); text-decoration: none !important; }
+    .brand img { width: 24px; height: 24px; border-radius: 6px; }
+    .nav-right { display: flex; align-items: center; gap: 16px; font-size: 13.8px; }
+    .nav-right a { color: var(--ink-2); font-weight: 600; }
+    .nav-pill {
+      background: var(--accent-soft); color: var(--accent) !important;
+      border: 1px solid var(--accent-line); padding: 5px 12px; border-radius: 999px;
+    }
+
+
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+    /* 首屏与词云 */
+    .hero { padding: 44px 0 42px; border-bottom: 1px solid var(--border); }
+    .hero-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .badge { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-line); }
+    .badge.teal { background: var(--teal-soft); color: var(--teal-dark); border-color: #99f6e4; }
+    .hero h1 { font-size: 35px; line-height: 1.26; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.015em; }
+    .hero-sub { font-size: 15.5px; color: var(--ink-2); max-width: 780px; }
+
+    .cloud-stage {
+      position: relative; width: 100%; height: 248px; margin: 22px 0 24px; border-radius: 20px;
+      background:
+        radial-gradient(circle at var(--mx, 50%) var(--my, 45%), rgba(37, 99, 235, 0.14) 0%, rgba(13, 148, 136, 0.06) 36%, rgba(248, 250, 253, 0.96) 72%),
+        radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 100% 100%, 22px 22px;
+      border: 1px solid #dbe5f4; overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 12px 32px rgba(15, 23, 42, 0.05);
+      cursor: crosshair;
+    }
+    .cloud-hint {
+      position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.88); color: #f8fafc; padding: 5px 15px; border-radius: 999px;
+      font-size: 12.4px; font-weight: 600; white-space: nowrap; max-width: 92%;
+      overflow: hidden; text-overflow: ellipsis; pointer-events: none; z-index: 5;
+    }
+    .cloud-word {
+      position: absolute; left: 0; top: 0; padding: 6px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94); border: 1px solid #dbe4f0; color: #334155;
+      font-weight: 700; white-space: nowrap; user-select: none; cursor: pointer; will-change: transform;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: color 0.18s, border-color 0.18s, background 0.18s, box-shadow 0.18s;
+    }
+    .cloud-word.tier-lg { font-size: 15px; color: #0f172a; border-color: #bfdbfe; background: #fff; }
+    .cloud-word.tier-md { font-size: 13.4px; color: #334155; }
+    .cloud-word.tier-sm { font-size: 12px; color: #64748b; opacity: 0.88; }
+    .cloud-word.near { color: #1d4ed8; border-color: #60a5fa; background: #eff6ff; box-shadow: 0 8px 20px rgba(37, 99, 235, 0.16); opacity: 1; z-index: 3; }
+    .cloud-word:hover { color: #fff; background: #2563eb; border-color: #2563eb; box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28); z-index: 6; }
+
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 9px 17px; border-radius: 10px;
+      font-size: 14px; font-weight: 600; border: 1px solid var(--border); background: #fff; color: var(--ink);
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.primary:hover { opacity: 0.92; color: #fff; }
+
+    /* 通用章节 */
+    .sec { padding: 54px 0; border-bottom: 1px solid var(--border); }
+    .sec.soft { background: var(--bg-soft); }
+    .sec-head {
+      display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 24px; padding-bottom: 12px; border-bottom: 2px solid var(--accent-line);
+    }
+    .sec-tag { font-size: 12.2px; font-weight: 800; color: #fff; background: var(--accent); padding: 3px 11px; border-radius: 999px; }
+    .sec-head h2 { font-size: 23px; font-weight: 800; }
+    .sec-head p { font-size: 14px; color: var(--muted); }
+    .lead { font-size: 15px; color: var(--ink-2); margin-bottom: 18px; max-width: 860px; }
+
+    /* 宽幅仿真窗口 */
+    .sim-win {
+      background: #fff; border: 1px solid #cbd5e1; border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06); overflow: hidden;
+    }
+    .win-bar {
+      min-height: 44px; background: #f8fafc; border-bottom: 1px solid var(--border);
+      padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .win-bar.dark { background: #0f172a; color: #e2e8f0; border-bottom-color: #1e293b; }
+    .win-left { display: flex; align-items: center; gap: 10px; }
+    .dots { display: flex; gap: 6px; }
+    .dots i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+    .dots i:nth-child(1) { background: #ef4444; }
+    .dots i:nth-child(2) { background: #f59e0b; }
+    .dots i:nth-child(3) { background: #22c55e; }
+    .win-model { font-size: 12.8px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+    .win-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .win-btn {
+      font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 7px;
+      background: #fff; border: 1px solid var(--border); color: var(--accent); transition: all 0.15s;
+    }
+    .win-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .win-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .win-bar.dark .win-btn { background: #1e293b; border-color: #334155; color: #93c5fd; }
+    .win-bar.dark .win-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .win-foot {
+      padding: 10px 20px; border-top: 1px solid var(--border); background: #f8fafc;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.6px; color: var(--muted);
+    }
+
+    /* 01 对比卡片 */
+    .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .vs-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; }
+    .vs-card.bad { border-color: var(--danger-line); background: #fffafa; }
+    .vs-card.hi { border-color: var(--ok-line); background: #fafffb; }
+    .vs-label { font-size: 12px; font-weight: 800; margin-bottom: 6px; }
+    .vs-card.bad .vs-label { color: var(--danger); }
+    .vs-card.hi .vs-label { color: var(--ok); }
+    .vs-card h3 { font-size: 17.5px; margin-bottom: 8px; }
+    .vs-card p { font-size: 14px; color: var(--ink-2); margin-bottom: 10px; }
+    .code-snip {
+      background: #0f172a; color: #e2e8f0; padding: 10px 13px; border-radius: 9px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.4px; line-height: 1.55;
+    }
+
+
+    /* 案例与仿真一体化容器 */
+    .case-shell {
+      margin: 20px 0 18px; padding: 14px 16px 16px; border-radius: 20px;
+      background: #f1f5fb; border: 1px solid #dbe5f4;
+    }
+    .case-ctx {
+      margin: 0 0 12px; padding: 2px 4px;
+      font-size: 12.6px; color: var(--muted); line-height: 1.65;
+    }
+    .case-ctx strong { color: var(--ink-2); }
+    .chat-mini { padding: 18px 22px; display: flex; flex-direction: column; gap: 12px; }
+    .c-row { display: flex; gap: 10px; align-items: flex-start; }
+    .c-row.u { flex-direction: row-reverse; }
+    .c-av {
+      width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 800;
+    }
+    .c-row.u .c-av { background: #1e293b; color: #fff; }
+    .c-row.a .c-av { background: linear-gradient(135deg, #2563eb, #0d9488); color: #fff; }
+    .c-bub { max-width: 88%; padding: 11px 15px; border-radius: 13px; font-size: 13.8px; line-height: 1.68; }
+    .c-row.u .c-bub { background: #eff6ff; border: 1px solid #dbeafe; border-top-right-radius: 4px; }
+    .c-row.a .c-bub { background: #f8fafc; border: 1px solid var(--border); border-top-left-radius: 4px; }
+    .exec-log {
+      margin-top: 8px; padding: 10px 13px; border-radius: 9px;
+      background: #0f172a; color: #cbd5e1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.6;
+    }
+    .exec-log .ok { color: #86efac; }
+    .md-pre {
+      padding: 18px 22px; margin: 0; background: #0f172a; color: #e2e8f0; overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.6px; line-height: 1.7;
+      white-space: pre-wrap; word-break: break-word;
+    }
+
+    /* 02 表格清洗 */
+    .clean-body { padding: 20px 24px; overflow-x: auto; }
+    .data-tbl { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; }
+    .data-tbl th, .data-tbl td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    .data-tbl th { background: var(--bg-soft); font-weight: 700; }
+    .cell-bad { background: #fee2e2; color: #991b1b; font-weight: 700; }
+    .cell-warn { background: #fef3c7; color: #92400e; font-weight: 700; }
+    .cell-ok { background: #dcfce7; color: #166534; font-weight: 600; }
+    .issue-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .issue-card { padding: 11px 14px; border-radius: 10px; background: var(--amber-soft); border: 1px solid var(--amber-line); font-size: 13px; color: #92400e; }
+
+    /* 03 图表分流与审图 */
+    .chart-stage { padding: 22px 24px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: start; }
+    .svg-box { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .svg-box svg { width: 100%; height: auto; display: block; }
+    .review-box {
+      background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+      display: flex; flex-direction: column; gap: 10px; font-size: 13.5px;
+    }
+    .review-box ul { list-style: none; display: flex; flex-direction: column; gap: 8px; color: var(--ink-2); }
+
+    /* 04 PPT 仿真对比 */
+    .ppt-stage { padding: 22px 24px; }
+    .slide-mock {
+      border: 1.5px solid #cbd5e1; border-radius: 14px; overflow: hidden; background: #fff;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    .slide-hd {
+      padding: 14px 20px; background: #0f172a; color: #fff;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .slide-hd.bad { background: #64748b; }
+    .slide-bd { padding: 20px 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; }
+    .kpi-mini {
+      background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: 10px; padding: 12px 14px;
+    }
+    .kpi-mini strong { display: block; font-size: 24px; color: var(--accent); }
+    .kpi-mini span { font-size: 12.2px; color: var(--ink-2); }
+    .ppt-note {
+      margin-top: 14px; padding: 12px 15px; border-radius: 10px; font-size: 13.4px;
+    }
+    .ppt-note.bad { background: var(--danger-soft); border: 1px solid var(--danger-line); color: #991b1b; }
+    .ppt-note.good { background: var(--ok-soft); border: 1px solid var(--ok-line); color: #166534; }
+    .ppt-wf-head { margin: 28px 0 14px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .ppt-wf-head h3 { font-size: 18.5px; font-weight: 700; }
+    .ppt-wf-head span { font-size: 13.2px; color: var(--muted); }
+    .ppt-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .ppt-step { background: #fff; border-radius: 20px; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; }
+    .ppt-step-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ppt-step-no { font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 3px 10px; border-radius: 999px; }
+    .ppt-step-who { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .ppt-step h4 { font-size: 16px; font-weight: 700; }
+    .ppt-step p { font-size: 13.6px; color: var(--ink-2); line-height: 1.68; }
+    .ppt-step .step-out { margin-top: auto; padding: 8px 12px; border-radius: 10px; background: var(--bg-soft); font-size: 12.6px; color: var(--teal-dark); font-weight: 600; }
+    .ppt-route {
+      margin-top: 16px; padding: 15px 20px; border-radius: 18px;
+      background: #fff; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; font-size: 13.5px; color: var(--ink-2);
+    }
+    .ppt-route strong { display: block; color: var(--ink); margin-bottom: 3px; font-size: 14px; }
+
+    /* 05 清单与模板 */
+    .audit-box { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 22px; }
+    .audit-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .audit-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .audit-item {
+      display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 10px;
+      background: #f8fafc; border: 1px solid var(--border); cursor: pointer; font-size: 13.6px;
+    }
+    .audit-item.checked { background: var(--ok-soft); border-color: var(--ok-line); }
+    .audit-item strong { display: block; color: var(--ink); margin-bottom: 2px; }
+    .audit-item span { font-size: 12.6px; color: var(--ink-2); }
+
+    .tpl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .tpl-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .tpl-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .tpl-head h4 { font-size: 14.8px; }
+    .tpl-text {
+      background: var(--bg-soft); border: 1px solid var(--border); border-radius: 9px;
+      padding: 13px 15px; font-size: 13px; color: var(--ink-2); line-height: 1.68; white-space: pre-line;
+    }
+
+    .next-box {
+      background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px 28px; display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    }
+    footer { padding: 34px 0 48px; text-align: center; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); }
+    footer p { margin-bottom: 4px; }
+
+    
+    @media (max-width: 860px) {
+      .vs-grid, .chart-stage, .slide-bd, .issue-list, .audit-list, .tpl-grid, .ppt-steps, .ppt-route { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 26px; }
+      .cloud-stage { height: 220px; }
+    }
+  </style>
+  <link rel="stylesheet" href="../../assets/google-m3.css" />
+</head>
+<body>
+  <div class="g-bar" aria-hidden="true"></div>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../../index.html"><img src="../../favicon.svg" width="24" height="24" alt="" />AI入门很简单</a>
+      <div class="nav-right">
+        <a href="../../index.html">首页</a>
+        <a href="../03-writing-and-research/index.html">第 03 课</a>
+        <a href="../../docs/04-handbook.html">完整讲义 ↗</a>
+        <a class="nav-pill" href="../05-mcp-connectors/index.html">第 05 课 →</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <span class="badge">第 04 课 · 表格、图表与汇报</span>
+        <span class="badge teal">演练案例：《XX市无人配送车规模化应用路径研究及试点示范项目》</span>
+      </div>
+      <h1>不算错数、不做丑图：用 AI 搞定表格、图表和汇报 PPT</h1>
+      <p class="hero-sub">
+        用 AI 做表格算错数、画图表出乱码、一键生成的 PPT 丑得没法上台——这三件事几乎每个人都踩过坑。这节课不讲虚的，直接拆开告诉你为什么会翻车，以及怎么交给桌面工作台稳定出能交差的成品。
+      </p>
+      <div class="cloud-stage" id="cloudStage" aria-label="交互式关键词云图">
+        <div class="cloud-hint" id="cloudHint">✨ 移动鼠标划过词云 · 点击任意关键词直接跳到对应小节</div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn primary" href="#excel-trap">先看最常见的算表翻车坑 ↓</a>
+        <a class="btn" href="../03-writing-and-research/index.html">← 回看第 03 课</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 01. 别让 AI 靠嘴算表 ==================== -->
+  <section class="sec" id="excel-trap">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">01 / Excel 第一铁律</span>
+        <h2>为什么把表格贴进聊天框，AI 经常把总数算错？</h2>
+        <p>大模型擅长写逻辑，但直接靠嘴心算多行数字必漂移</p>
+      </div>
+
+      <div class="vs-grid">
+        <div class="vs-card bad">
+          <div class="vs-label">❌ 容易翻车：直接复制表格文字进聊天框</div>
+          <h3>它不是在按计算器，而是在“猜数字”</h3>
+          <p>把几十行车队运行表直接贴进对话框问“总单量和平均准点率是多少”，模型不会真的逐行相加，而是按语言概率顺手吐出一个“看着挺像”的数，错了几百单都查不出来。</p>
+          <div class="code-snip">真实加总：12,480 单 → 聊天框心算吐出：12,650 单（且无法回查哪行算错）</div>
+        </div>
+        <div class="vs-card hi">
+          <div class="vs-label">✅ 稳妥做法：让 AI 写脚本或写 Excel 公式</div>
+          <h3>AI 写算式，计算机负责 100% 算准</h3>
+          <p>把原始表格放进桌面工作台的文件夹里，让 AI 写 Python 脚本统计，或者直接生成带 <code>=SUM()</code>、<code>=AVERAGE()</code> 真实公式的新表。主任点开任意单元格，公式和范围一目了然。</p>
+          <div class="code-snip">=SUM(C2:C48)   # 改任何一个源数据，合计自动跟着变，绝不写死数值</div>
+        </div>
+      </div>
+
+      <div class="case-shell">
+        <p class="case-ctx"><strong>案例代入（《XX市无人配送车试点》）：</strong>5 月第 1 周结束，同事刚把从 6 家试点企业收上来的数据统计表合并成 <code>01_原始数据/5月第1周车队明细.xlsx</code>（共 47 行），周会前 15 分钟要交一份主任点开能查公式的汇总表：</p>
+        <div class="sim-win">
+        <div class="win-bar">
+          <div class="win-left">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span class="win-model">桌面工作台 · 用脚本生成带动态公式的汇总表（教学模拟）</span>
+          </div>
+          <span style="font-size:12px;color:#15803d;font-weight:700;">原表只读 · 结果带真公式</span>
+        </div>
+        <div class="chat-mini">
+          <div class="c-row u">
+            <div class="c-av">我</div>
+            <div class="c-bub">读取 <code>01_原始数据/5月第1周车队明细.xlsx</code>（共 47 行，不要改动原文件）。用 Python 统计有效总单量、剔除 0 单停运日后的日均单量，并在 <code>04_待交付成品/5月第1周汇总_带公式.xlsx</code> 里写入真实 Excel 公式，顺便核对有没有漏行。</div>
+          </div>
+          <div class="c-row a">
+            <div class="c-av">AI</div>
+            <div class="c-bub">
+              已跑完统计并生成带公式新表，关键核对结果如下：
+              <div class="exec-log">
+                $ python3 build_weekly_summary.py<br>
+                [READ] 01_原始数据/5月第1周车队明细.xlsx (47 rows, C2:C48)<br>
+                [CHECK] 有效出勤 45 行，停运(0单) 2 行，无空白异常<br>
+                <span class="ok">[WRITE] C49 = "=SUM(C2:C48)"          -> 12,480 单</span><br>
+                <span class="ok">[WRITE] C50 = '=AVERAGEIF(C2:C48,"&gt;0")' -> 277.3 单/日</span><br>
+                [SAVED] 04_待交付成品/5月第1周汇总_带公式.xlsx (原表未改动)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 02. 脏表体检与套模板 ==================== -->
+  <section class="sec soft" id="excel-clean">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">02 / 处理乱表</span>
+        <h2>拿到多家企业交上来的乱表：先体检挑毛病，再填进现成模板</h2>
+        <p>最容易被忽略的坑：“没填报的空白”和“停运的 0”完全不是一回事</p>
+      </div>
+
+      <p class="lead">
+        和第 03 课“喂旧稿提取文风”一样，做报表也有个偷懒神技：把单位往年现成的 Excel 模板放进文件夹，让 AI 先检查原始数据有哪些毛病，等你拍板规则后，直接照着模板表头和格式填好新表、保留公式。
+      </p>
+
+      <div class="case-shell">
+        <p class="case-ctx"><strong>案例代入：</strong>本周从 4 家试点企业各收上来一份车队运行统计表，日期写法、里程单位全不统一，还混着网点漏报空白与检修停运 0 单。点击下面 3 个步骤，看桌面工作台怎么先体检再按模板生成新表：</p>
+        <div class="sim-win">
+        <div class="win-bar dark">
+          <div class="win-left">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span class="win-model">桌面工作台 · 多企业车队运行统计表处理演练</span>
+          </div>
+          <div class="win-right">
+            <button class="win-btn active" id="btnC0">0. 原始乱表</button>
+            <button class="win-btn" id="btnC1">① 先体检报异常</button>
+            <button class="win-btn" id="btnC2">② 按规则生成新表</button>
+          </div>
+        </div>
+        <div class="clean-body" id="cleanBody"></div>
+        <div class="win-foot">
+          <span id="cleanFoot">原始表里混着日期不统一、单位混杂、空白与 0 混淆、重复行 4 个常见毛病。</span>
+          <span style="color:#0f766e;font-weight:700;">原表只读不动，新表另存 _汇总版.xlsx</span>
+        </div>
+      </div>
+      </div>
+
+      <div class="ppt-note good" style="margin-top:16px;background:#f0fdfa;border-color:#99f6e4;color:#0f766e;">
+        <strong>高频补充：收到盖章扫描版 PDF 或微信群里的表格截图怎么办？</strong><br>
+        纯 Python 脚本读不出图片里的字。正确做法分两步：① 先把扫描页或截图直接拖给带识图能力的 AI（或桌面工作台多模态读取），要求<strong>“按原表行列完整转录成 CSV / Excel，看不清的格子标 [模糊待核]”</strong>；② 人工重点核对首尾两行和合计数无误后，再照上面的三步法清洗并写入动态公式。
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 03. 数据图与配图怎么分 ==================== -->
+  <section class="sec" id="chart-split">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">03 / 画图别用错工具</span>
+        <h2>精确数据图用脚本画，封面和场景配图才用生图模型</h2>
+        <p>拿文生图模型画柱状图，中文乱码、比例造假，上台立刻穿帮</p>
+      </div>
+
+      <div class="vs-grid" style="margin-bottom:20px;">
+        <div class="vs-card bad">
+          <div class="vs-label">❌ 拿文生图模型画柱状图 / 折线图</div>
+          <h3>字会糊、柱子高度和数字对不上</h3>
+          <p>生图模型本质是在画画，并不懂数学比例。经常把 84% 画得比 96% 还高，坐标轴里的汉字扭成乱码，根本没法放进正式汇报。</p>
+        </div>
+        <div class="vs-card hi">
+          <div class="vs-label">✅ 正确分工：数据图跑代码，概念图才生图</div>
+          <h3>各干各擅长的事，出图又准又干净</h3>
+          <p>凡是带具体数字的柱状图、折线图、占比图，一律让桌面 Agent 跑脚本从底表直接生成；只有封面视觉、无人车进社区场景示意图，才交给生图模型，且要求“画面留白、不要塞中文小字”。</p>
+        </div>
+      </div>
+
+      <div class="case-shell" style="margin-top:0;margin-bottom:20px;">
+        <p class="case-ctx"><strong>不会写代码，怎么让 AI 用脚本画？</strong>记住两件事就行：① <strong>选对入口</strong>——在桌面工作台（如 WorkBuddy）里直接说，或在网页版 ChatGPT / Gemini / 豆包里直接传 Excel（<strong>千万别点“图片生成 / 画图”按钮</strong>）；② <strong>说清暗号</strong>——明确写一句“用 Python 脚本读取表格画图并保存 PNG，不要用生图模型”。下面看同事不会代码时的真实操作：</p>
+        <div class="sim-win">
+          <div class="win-bar">
+            <div class="win-left">
+              <div class="dots"><i></i><i></i><i></i></div>
+              <span class="win-model">桌面工作台 · 一句话让 AI 自动写脚本并出高清图（教学模拟）</span>
+            </div>
+            <span style="font-size:12px;color:#0f766e;font-weight:700;">不用懂代码 · AI 自己写完自己跑</span>
+          </div>
+          <div class="chat-mini">
+            <div class="c-row u">
+              <div class="c-av">我</div>
+              <div class="c-bub">读取 <code>04_待交付成品/5月第1周汇总_带公式.xlsx</code> 里的准点率数据，<strong>用 Python 脚本画一张水平条形图</strong>存成 300 DPI 的 PNG 到 <code>04_待交付成品/fig01_准点率排名.png</code>（不要用生图模型）。按高低排序，加一条 90% 达标虚线，低于 90% 的标红/橙色，用系统自带中文字体防止乱码。</div>
+            </div>
+            <div class="c-row a">
+              <div class="c-av">AI</div>
+              <div class="c-bub">
+                已自动编写并运行画图脚本，高清图片已直接保存到交付目录，你可以直接拖进 PPT：
+                <div class="exec-log">
+                  $ python3 draw_punctuality.py<br>
+                  [READ] 04_待交付成品/5月第1周汇总_带公式.xlsx (4 routes)<br>
+                  [FONT] 自动匹配系统自带中文字体 (PingFang SC / Microsoft YaHei)<br>
+                  <span class="ok">[SAVED] 04_待交付成品/fig01_准点率排名.png (300 DPI, 1800×960)</span>
+                </div>
+                <div style="margin-top:8px;font-size:12.6px;color:#166534;background:#f0fdf4;border:1px solid #bbf7d0;padding:8px 12px;border-radius:8px;">
+                  <strong>如果用网页版 AI（没装桌面工作台）：</strong>直接把 Excel 拖进对话框发同一句话，AI 会在云端沙盒里跑完脚本，直接在回复里给你一张可点击下载的高清 PNG。如果它只吐了一段代码没出图，回一句“请直接运行这段代码并把图片发给我下载”即可。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-win">
+        <div class="win-bar">
+          <div class="win-left">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span class="win-model">汇报常用的 3 种数据图 + 审图 3 件事</span>
+          </div>
+          <div class="win-right">
+            <button class="win-btn active" data-ch="rank">① 准点率排名（条形图）</button>
+            <button class="win-btn" data-ch="cost">② 单票成本盈亏（折线图）</button>
+            <button class="win-btn" data-ch="cause">③ 异常接管占比（堆叠图）</button>
+          </div>
+        </div>
+        <div class="chart-stage">
+          <div class="svg-box" id="chartSvgWrap"></div>
+          <div class="review-box" id="chartReview"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 04. 做出能上台的 PPT ==================== -->
+  <section class="sec soft" id="ppt-flow">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">04 / 告别套壳丑 PPT</span>
+        <h2>为什么“一句话一键生成 PPT”没法用？怎么做出能上台的片子</h2>
+        <p>核心就一条：先磨透每页的一句话结论，再套单位自己的母版</p>
+      </div>
+
+      <p class="lead">
+        市面上很多工具吹“输入标题一键生成 20 页 PPT”，实际点开全是千篇一律的“左图右字三段废话”。原因很简单：你让 AI 一步同时决定“讲什么 + 怎么排版 + 配什么图”，它只能拿最廉价的套壳模板应付你。点击下面切换，看差别在哪：
+      </p>
+
+      <div class="sim-win">
+        <div class="win-bar dark">
+          <div class="win-left">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span class="win-model">同一页汇报 PPT · 一键套壳 vs. 三步精做</span>
+          </div>
+          <div class="win-right">
+            <button class="win-btn" id="btnPptBad">❌ 一键生成的套壳页</button>
+            <button class="win-btn active" id="btnPptGood">✅ 先定结论 + 套单位母版</button>
+          </div>
+        </div>
+        <div class="ppt-stage" id="pptStage"></div>
+      </div>
+
+      <div class="ppt-wf-head">
+        <h3>能直接上会的 PPT 四步制作流程（把 80% 体力活交给 AI，关键判断留在人手里）</h3>
+        <span>按顺序做，比直接“一键生成再硬改”省一半以上时间</span>
+      </div>
+
+      <div class="ppt-steps">
+        <div class="ppt-step">
+          <div class="ppt-step-top"><span class="ppt-step-no">第 1 步 · 备齐底料与母版</span><span class="ppt-step-who">人准备 · 2 分钟</span></div>
+          <h4>把“核对过的文稿 + 数据图 + 单位母版”放进同一文件夹</h4>
+          <p>别让 AI 凭空编造内容。把第 03 课定好的报告终稿、第 03 节脚本跑出来的高清图表，以及单位现成的 <code>.pptx</code> 母版（含固定 Logo、页眉和配色）一起放进目录，并写清汇报对象与页数上限（如：向主任汇报 10 分钟、共 10 页）。</p>
+          <div class="step-out">产出：干净的输入目录（绝不靠一句话空手起楼）</div>
+        </div>
+
+        <div class="ppt-step">
+          <div class="ppt-step-top"><span class="ppt-step-no">第 2 步 · 先磨纯文字分镜</span><span class="ppt-step-who">人机共创 · 最省返工</span></div>
+          <h4>先别出片子，逐页敲定“标题结论 + 事实数字 + 版式”</h4>
+          <p>让 AI 先交一份逐页文字大纲，每页只定 4 件事：① <strong>一句话结论标题</strong>（不是“问题分析”，而是直接亮观点）、② 2–3 条带数字的事实、③ 打算插哪张图/表、④ 用什么版式（KPI 卡、左图右字、对比表）。这一步改顺逻辑只需 5 分钟，胜过生成完再一页页拖拽。</p>
+          <div class="step-out">产出：经人工拍板的《10 页 PPT 逐页分镜表.md》</div>
+        </div>
+
+        <div class="ppt-step">
+          <div class="ppt-step-top"><span class="ppt-step-no">第 3 步 · 套母版批量生成</span><span class="ppt-step-who">桌面 Agent 执行</span></div>
+          <h4>继承单位母版一键落盘，精确数据图与场景图各归其位</h4>
+          <p>分镜定稿后，让桌面工作台调用脚本照着单位 <code>.pptx</code> 母版批量生成初稿：所有数据页直接插入前面画好的高清统计图，封面或过渡页如需配图再单独调用生图模型（要求留白、无小字）。单页正文严控在 80–100 字以内，绝不把大段 Word 整段搬上去。</p>
+          <div class="step-out">产出：<code>04_待交付成品/汇报初稿_v1.pptx</code>（可编辑源文件）</div>
+        </div>
+
+        <div class="ppt-step">
+          <div class="ppt-step-top"><span class="ppt-step-no">第 4 步 · 本机打开做视觉体检</span><span class="ppt-step-who">人精修 · 10 分钟</span></div>
+          <h4>用 PowerPoint / WPS 逐页翻一遍，解决最后 20% 细节</h4>
+          <p>AI 负责跑完 0 到 80 分，最后 20 分必须自己打开文件检查：看有没有<strong>文字压框、换行错位、图表被遮挡</strong>；确认投影仪上字号够大（正文尽量 ≥ 14pt）；抽核每页关键数字和 Excel 汇总表一字不差，再顺手微调封面与核心结论页对齐。</p>
+          <div class="step-out">产出：排版工整、数字零差错、可直接上台的终稿</div>
+        </div>
+      </div>
+
+      <div class="ppt-route">
+        <div>
+          <strong>什么情况可以用“网页一键生成 PPT”（Gamma / Kimi+ 等）？</strong>
+          内部临时脑暴、快速拉个思路草稿、或者完全没有现成母版想找点排版灵感时，用一键工具出个雏形很快。
+        </div>
+        <div>
+          <strong>什么情况必须走上面的“四步法 + 单位母版”？</strong>
+          凡是正式立项评审、向主任汇报、对外宣讲，有严格单位视觉规范和真实数据口径的场合，必须先磨分镜再套母版生成可编辑 <code>.pptx</code>。
+        </div>
+      </div>
+
+      <div class="case-shell">
+        <p class="case-ctx"><strong>案例代入（第 2 步分镜文件实景）：</strong>课题中期评审前两天，同事要向主任做 10 分钟汇报。套用单位母版出片之前，先让桌面工作台基于定稿报告和图表产出了下面这份纯文字分镜表（节选前 4 页），改顺逻辑后再一键落盘：</p>
+        <div class="sim-win">
+        <div class="win-bar dark">
+          <div class="win-left">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span class="win-model">04_待交付成品/立项汇报_10页分镜表.md（节选前 4 页 · 教学模拟）</span>
+          </div>
+          <span style="font-size:12px;color:#94a3b8;">先审分镜 · 拍板后再套母版</span>
+        </div>
+        <pre class="md-pre">【第 01 页 · 封面】
+- 标题：XX市无人配送车规模化应用路径研究 · 阶段汇报
+- 副标：试点运行评估与下一步连片推进建议（2026年5月）
+- 配图：单位标准封面底图 + 留白无人车街景概念图（无小字）
+
+【第 02 页 · 核心结论总览（先亮底牌）】
+- 结论标题：试点整体运行平稳，但要跑通规模化必须先解“进小区”和“连片单量”
+- 支撑事实：本周有效配送 12,480 单；2 条示范线准点率超 93%，但 B04/C02 低于 90% 红线
+- 版式：顶部 3 张 KPI 数字卡 + 底部一句核心建议（全页 74 字）
+
+【第 03 页 · 线路运行表现】
+- 结论标题：B04 科技园西线与 C02 城南线低于 90% 达标线，违停与闸机占 75% 接管
+- 插图：左图 fig01_各线路准点率排名.png ｜ 右图 fig03_接管原因堆叠图.png
+- 版式：双图并排 + 底部 2 行整改重点（不抄大段文字）
+
+【第 04 页 · 进小区卡点与下一步动作】
+- 结论标题：11/14 家物业不反对进场，先出统一闸机白名单与定责模板即可破冰
+- 支撑事实：翠湖花园反馈“三家车企三套模块”；顺丰城南网点单车日均 135 单（盈亏线 185 单）
+- 版式：左侧 2 张硬数字卡 + 右侧 2 条牵头落地动作（对应上方仿真成品页）</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 05. 交付核对与常用指令 ==================== -->
+  <section class="sec" id="check">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">05 / 交付把关</span>
+        <h2>发出去前花 5 分钟核这 4 件事 + 4 条直接能复制的指令</h2>
+        <p>守住数字、公式和字数，成品就能直接上会</p>
+      </div>
+
+      <div class="audit-box">
+        <div class="audit-top">
+          <div>
+            <h3 style="font-size:17px;">上汇报前，逐项打勾确认</h3>
+            <p style="font-size:13px;color:#64748b;">避免出现“PPT 里的数和 Excel 汇总表对不上”的尴尬</p>
+          </div>
+          <span id="dAuditStat" style="font-size:13.5px;font-weight:800;color:#2563eb;">已核对 0 / 4 项</span>
+        </div>
+        <div class="audit-list">
+          <label class="audit-item"><input type="checkbox" class="d-ck" /><div><strong>1. 点开 Excel 合计单元格看公式</strong><span>确认写的是 <code>=SUM()</code> 这类真公式，且框选范围没漏掉最后一行。</span></div></label>
+          <label class="audit-item"><input type="checkbox" class="d-ck" /><div><strong>2. 核对空白与 0 没混在一起算均值</strong><span>确认漏报的空白单元格没被当成 0 拉低整体平均数。</span></div></label>
+          <label class="audit-item"><input type="checkbox" class="d-ck" /><div><strong>3. 图表标题说清结论、数字和底表一致</strong><span>顺手瞄一眼单位、样本量（n=?）有没有标漏。</span></div></label>
+          <label class="audit-item"><input type="checkbox" class="d-ck" /><div><strong>4. 删掉 PPT 里多余的字</strong><span>单页正文超过 100 字就拆成两页，把假大空形容词全删掉。</span></div></label>
+        </div>
+      </div>
+
+      <div class="tpl-grid">
+        <div class="tpl-card">
+          <div class="tpl-head"><h4>① 先体检原始乱表（不改原件）</h4><button class="win-btn" data-copy="pt1">复制</button></div>
+          <div class="tpl-text" id="pt1">请先只读检查文件夹里的【原始数据表.xlsx】（严禁修改原件），帮我出一份数据体检清单：
+1. 列出所有日期格式不统一、单位混杂（如米/公里）和完全重复的行；
+2. 单独标出所有空白单元格和数值为 0 的单元格，并反问我两者分别按“漏报剔除”还是“计入 0”处理；
+3. 在我回复确认规则前，先不要生成清洗结果。</div>
+        </div>
+        <div class="tpl-card">
+          <div class="tpl-head"><h4>② 照单位模板出带公式 Excel</h4><button class="win-btn" data-copy="pt2">复制</button></div>
+          <div class="tpl-text" id="pt2">按我们刚才确认的规则清洗数据，参考 03 目录里的【往年汇总表模板.xlsx】表头和样式，在 04_待交付成品/ 生成新表：
+1. 合计、均值、占比和同比增幅必须写入动态 Excel 公式（如 =SUM、=AVERAGE），严禁写死计算结果；
+2. 另建一个“清洗日志”工作表，写明删除了哪几行重复数据、处理了哪些异常值，方便复查。</div>
+        </div>
+        <div class="tpl-card">
+          <div class="tpl-head"><h4>③ 生成能直接贴进汇报的数据图</h4><button class="win-btn" data-copy="pt3">复制</button></div>
+          <div class="tpl-text" id="pt3">基于刚才的汇总表，用 Python 生成【2 张】高分辨率（300 DPI）PNG 汇报图存到 04_待交付成品/：
+1. 主标题直接写核心结论（不要只写“数据统计”），副标题标清单位、统计时间与样本数 n；
+2. 正常项统一用深蓝色，低于达标线的异常项用红橙色高亮，并在图中加一条达标参考虚线；
+3. 选用系统自带中文字体避免乱码，留足页边距，确保放进 PPT 后远看清晰。</div>
+        </div>
+        <div class="tpl-card">
+          <div class="tpl-head"><h4>④ 先磨分镜再套母版做 PPT</h4><button class="win-btn" data-copy="pt4">复制</button></div>
+          <div class="tpl-text" id="pt4">先别急着生成 .pptx 文件。请基于文件夹里的报告终稿与图表，先交一份【10 页】纯文字 PPT 分镜表（面向【汇报对象】，时长 10 分钟），每页只列 4 项：
+1. 一句话结论标题（直接亮观点，不用“现状分析”这类目录词）；
+2. 2–3 条带具体数字的支撑事实（单页总字数不超过 90 字）；
+3. 计划插入的图表文件名或 KPI 数字卡；
+4. 建议选用的版式布局。
+等我逐页改满意后，你再套用文件夹里的【单位母版.pptx】生成可编辑成品。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec soft">
+    <div class="wrap">
+      <div class="next-box">
+        <div>
+          <h3>写报告、算表格、做 PPT 都跑顺了，下一步怎么让 AI 直连外部系统？</h3>
+          <p>进入第 05 课，看看怎么零开发挂载高德地图等现成只读 MCP 连接器，告别来回查图和复制粘贴。</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn" href="../../docs/04-handbook.html">打开第 04 课完整讲义 ↗</a>
+          <a class="btn primary" href="../05-mcp-connectors/index.html">进入第 05 课 · MCP 连接器 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>AI入门很简单</strong> · 实践是最好的老师，听一万节课不如自己下个软件过来尝尝咸淡。</p>
+      <p>全部案例均为教学模拟 · 离线可用 · <a href="../../index.html">返回课程首页</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      /* 1. 脏表体检与生成新表 */
+      function renderClean(step) {
+        ["btnC0", "btnC1", "btnC2"].forEach(function (id, idx) {
+          document.getElementById(id).classList.toggle("active", idx === step);
+        });
+        var body = document.getElementById("cleanBody");
+        var foot = document.getElementById("cleanFoot");
+        if (step === 0) {
+          body.innerHTML =
+            '<table class="data-tbl"><thead><tr><th>日期</th><th>线路</th><th>日单量</th><th>运行里程</th><th>准点率</th><th>备注</th></tr></thead><tbody>' +
+              '<tr><td>2026/05/03</td><td>B04 科技园西线</td><td>310</td><td>18.5 km</td><td>84.2%</td><td>晚高峰违停接管</td></tr>' +
+              '<tr><td>5月4日</td><td>B04 科技园西线</td><td>310</td><td>18500 m</td><td>84.2%</td><td>重复录入</td></tr>' +
+              '<tr><td>2026-05-04</td><td>C02 城南社区线</td><td>（空白）</td><td>21.0 km</td><td>87.6%</td><td>网点漏报</td></tr>' +
+              '<tr><td>2026-05-05</td><td>L01 中心商圈线</td><td>0</td><td>0 km</td><td>—</td><td>例行检修停运</td></tr>' +
+              '<tr><td>2026-05-05</td><td>L02 高新园区线</td><td>420</td><td>24.2 km</td><td>96.1%</td><td>正常</td></tr>' +
+            '</tbody></table>';
+          foot.textContent = "原始表里混着日期不统一、单位混杂、空白与 0 混淆、重复行 4 个常见毛病。";
+        } else if (step === 1) {
+          body.innerHTML =
+            '<table class="data-tbl"><thead><tr><th>日期</th><th>线路</th><th>日单量</th><th>运行里程</th><th>准点率</th><th>查出的问题</th></tr></thead><tbody>' +
+              '<tr><td class="cell-warn">2026/05/03</td><td>B04 科技园西线</td><td>310</td><td>18.5 km</td><td>84.2%</td><td>日期格式待统一</td></tr>' +
+              '<tr><td class="cell-warn">5月4日</td><td class="cell-bad">B04 科技园西线</td><td>310</td><td class="cell-warn">18500 m</td><td>84.2%</td><td>重复行 + 单位写成了米</td></tr>' +
+              '<tr><td>2026-05-04</td><td>C02 城南社区线</td><td class="cell-bad">（空白）</td><td>21.0 km</td><td>87.6%</td><td>网点漏报（不能补 0）</td></tr>' +
+              '<tr><td>2026-05-05</td><td>L01 中心商圈线</td><td class="cell-warn">0</td><td>0 km</td><td>—</td><td>检修停运（算日均时应剔除）</td></tr>' +
+              '<tr><td>2026-05-05</td><td>L02 高新园区线</td><td>420</td><td>24.2 km</td><td>96.1%</td><td>正常</td></tr>' +
+            '</tbody></table>' +
+            '<div class="issue-list">' +
+              '<div class="issue-card"><strong>先问清楚再动手：</strong>C02 没填报不能补 0，L01 停运当天也不该算进正常出勤分母，否则平均单量会被莫名拉低。</div>' +
+              '<div class="issue-card"><strong>格式统一：</strong>日期统一成 YYYY-MM-DD，里程全部换算成 km，删掉 1 条重复记录并记日志。</div>' +
+            '</div>';
+          foot.textContent = "第 ① 步：只读体检完先停下，把拿不准的口径交给人拍板。";
+        } else {
+          body.innerHTML =
+            '<table class="data-tbl"><thead><tr><th>日期</th><th>线路</th><th>日单量</th><th>里程(km)</th><th>准点率</th><th>状态备注</th></tr></thead><tbody>' +
+              '<tr><td class="cell-ok">2026-05-03</td><td>B04 科技园西线</td><td>310</td><td class="cell-ok">18.5</td><td>84.2%</td><td>日期已统一</td></tr>' +
+              '<tr><td class="cell-ok">2026-05-04</td><td>C02 城南社区线</td><td class="cell-ok">NA（待补报）</td><td>21.0</td><td>87.6%</td><td>不拉低均值</td></tr>' +
+              '<tr><td class="cell-ok">2026-05-05</td><td>L01 中心商圈线</td><td class="cell-ok">0（停运）</td><td>0.0</td><td>NA</td><td>不计入有效出勤</td></tr>' +
+              '<tr><td class="cell-ok">2026-05-05</td><td>L02 高新园区线</td><td>420</td><td>24.2</td><td>96.1%</td><td>正常（已去重 1 条）</td></tr>' +
+              '<tr style="background:#eff6ff;font-weight:700;"><td colspan="2">有效出勤汇总（动态公式）</td><td>=SUM(C2:C5)</td><td>=SUM(D2:D5)</td><td>=AVERAGE(E2:E5)</td><td>已套用单位模板表头</td></tr>' +
+            '</tbody></table>';
+          foot.textContent = "✅ 已生成 04_待交付成品/试点车队运行_汇总版.xlsx，底部汇总行保留真实 Excel 公式。";
+        }
+      }
+      document.getElementById("btnC0").addEventListener("click", function () { renderClean(0); });
+      document.getElementById("btnC1").addEventListener("click", function () { renderClean(1); });
+      document.getElementById("btnC2").addEventListener("click", function () { renderClean(2); });
+      renderClean(0);
+
+      /* 2. 三类汇报数据图 */
+      var CHARTS = {
+        rank: {
+          svg:
+            '<svg viewBox="0 0 480 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="各试点线路准点率排名">' +
+              '<text x="12" y="22" font-size="13.5" font-weight="800" fill="#0f172a">B04 与 C02 准点率低于 90% 红线，需优先整改</text>' +
+              '<text x="12" y="40" font-size="11" fill="#64748b">单位：% · 统计范围：本周有效运行 4 条线路（教学模拟）</text>' +
+              '<text x="12" y="76" font-size="12" fill="#334155">L02 高新园区线</text><rect x="120" y="61" width="288" height="20" rx="5" fill="#2563eb"/><text x="416" y="76" font-size="12" font-weight="700" fill="#2563eb">96.1%</text>' +
+              '<text x="12" y="114" font-size="12" fill="#334155">L03 物流港专线</text><rect x="120" y="99" width="279" height="20" rx="5" fill="#2563eb"/><text x="407" y="114" font-size="12" font-weight="700" fill="#2563eb">93.0%</text>' +
+              '<text x="12" y="152" font-size="12" fill="#334155">C02 城南社区线</text><rect x="120" y="137" width="263" height="20" rx="5" fill="#f59e0b"/><text x="375" y="151" text-anchor="end" font-size="11.5" font-weight="700" fill="#ffffff">87.6%</text>' +
+              '<text x="12" y="190" font-size="12" fill="#334155">B04 科技园西线</text><rect x="120" y="175" width="252" height="20" rx="5" fill="#dc2626"/><text x="364" y="189" text-anchor="end" font-size="11.5" font-weight="700" fill="#ffffff">84.2%</text>' +
+              '<line x1="390" y1="52" x2="390" y2="205" stroke="#dc2626" stroke-dasharray="4 4" stroke-width="1.5"/><text x="348" y="215" font-size="10.5" fill="#dc2626">90% 达标线</text>' +
+            '</svg>',
+          title: "比高低：用水平条形图",
+          tips: [
+            "<strong>标题直接说结论：</strong>别只写“准点率统计”，直接写“B04 与 C02 低于 90% 红线”。",
+            "<strong>排好序、拉红线：</strong>从高到低排好，加一条 90% 虚线，扫一眼就知道谁拖了后腿。",
+            "<strong>少用花哨颜色：</strong>达标统一蓝色，出问题的标红/橙，重点一下就跳出来了。"
+          ]
+        },
+        cost: {
+          svg:
+            '<svg viewBox="0 0 480 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="单票成本随单量变化">' +
+              '<text x="12" y="22" font-size="13.5" font-weight="800" fill="#0f172a">日均单量超过 185 单后，无人车比传统三轮车更省钱</text>' +
+              '<text x="12" y="40" font-size="11" fill="#64748b">单位：元/票 · 按 1:5 安全员配比、月固定成本 3,800 元测算</text>' +
+              '<line x1="56" y1="184" x2="440" y2="184" stroke="#cbd5e1"/><line x1="56" y1="56" x2="56" y2="184" stroke="#cbd5e1"/>' +
+              '<line x1="56" y1="118" x2="440" y2="118" stroke="#64748b" stroke-dasharray="5 4" stroke-width="1.5"/><text x="326" y="112" font-size="11" fill="#475569">三轮车基准 1.15 元</text>' +
+              '<polyline fill="none" stroke="#2563eb" stroke-width="3" points="80,72 170,115 260,142 350,158 425,167"/>' +
+              '<circle cx="80" cy="72" r="4" fill="#dc2626"/><text x="68" y="64" font-size="11" fill="#dc2626">1.39</text>' +
+              '<circle cx="170" cy="115" r="4.5" fill="#0d9488"/><text x="160" y="106" font-size="11" font-weight="700" fill="#0f766e">1.04</text>' +
+              '<circle cx="260" cy="142" r="4" fill="#2563eb"/><text x="252" y="134" font-size="11" fill="#2563eb">0.69</text>' +
+              '<circle cx="425" cy="167" r="4" fill="#2563eb"/><text x="406" y="160" font-size="11" fill="#2563eb">0.42</text>' +
+              '<text x="66" y="202" font-size="11" fill="#64748b">150单</text><text x="155" y="202" font-size="11" fill="#64748b">200单</text><text x="245" y="202" font-size="11" fill="#64748b">300单</text><text x="408" y="202" font-size="11" fill="#64748b">500单</text>' +
+            '</svg>',
+          title: "看变化和拐点：用折线图",
+          tips: [
+            "<strong>副标题写清前提：</strong>写明“1:5 配比、月固定 3,800 元”，别人就不会拿别的口径质疑你。",
+            "<strong>画条基准线：</strong>把传统三轮车 1.15 元/票拉成虚线，盈亏交点一眼能看见。",
+            "<strong>别把每个点都标满字：</strong>只标首尾和拐点数字，画面最清爽。"
+          ]
+        },
+        cause: {
+          svg:
+            '<svg viewBox="0 0 480 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="异常接管原因占比">' +
+              '<text x="12" y="22" font-size="13.5" font-weight="800" fill="#0f172a">违停占道和闸机延迟占了全部人工接管的四分之三</text>' +
+              '<text x="12" y="40" font-size="11" fill="#64748b">样本量 n = 24 次本周接管记录（教学模拟）</text>' +
+              '<rect x="20" y="76" width="198" height="44" rx="6" fill="#2563eb"/><text x="119" y="103" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">违停占道 45%</text>' +
+              '<rect x="222" y="76" width="132" height="44" rx="6" fill="#0d9488"/><text x="288" y="103" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">闸机延迟 30%</text>' +
+              '<rect x="358" y="76" width="66" height="44" rx="6" fill="#f59e0b"/><text x="391" y="103" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">雨天 15%</text>' +
+              '<rect x="428" y="76" width="38" height="44" rx="6" fill="#94a3b8"/><text x="447" y="103" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">10%</text>' +
+              '<text x="20" y="158" font-size="12.2" fill="#475569">结论：先清违停、再统一小区闸机白名单，就能解决 75% 的卡顿问题。</text>' +
+            '</svg>',
+          title: "看占比构成：用堆叠条形图少用饼图",
+          tips: [
+            "<strong>长条比扇形好认得多：</strong>人眼对长度敏感，字直接放进色块里也不用拉一堆指引线。",
+            "<strong>一定要标样本数 n：</strong>24 次和 2400 次的说服力差很远，写上 n 显得非常专业。",
+            "<strong>图下面补一句动作建议：</strong>让看图的人立刻明白下一步该先改哪两件事。"
+          ]
+        }
+      };
+      function renderChart(k) {
+        document.querySelectorAll("[data-ch]").forEach(function (b) { b.classList.toggle("active", b.dataset.ch === k); });
+        document.getElementById("chartSvgWrap").innerHTML = CHARTS[k].svg;
+        document.getElementById("chartReview").innerHTML =
+          '<h4>' + CHARTS[k].title + '</h4><ul>' + CHARTS[k].tips.map(function (t) { return '<li>' + t + '</li>'; }).join("") + '</ul>';
+      }
+      document.querySelectorAll("[data-ch]").forEach(function (b) { b.addEventListener("click", function () { renderChart(b.dataset.ch); }); });
+      renderChart("rank");
+
+      /* 3. PPT 套壳 vs 精做 */
+      function renderPpt(good) {
+        document.getElementById("btnPptGood").classList.toggle("active", good);
+        document.getElementById("btnPptBad").classList.toggle("active", !good);
+        var box = document.getElementById("pptStage");
+        if (!good) {
+          box.innerHTML =
+            '<div class="slide-mock">' +
+              '<div class="slide-hd bad"><strong>03 · 项目现存问题分析</strong><span style="font-size:12px;">一键生成套壳版</span></div>' +
+              '<div class="slide-bd">' +
+                '<div style="background:#f1f5f9;border-radius:10px;height:150px;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:13px;">[ 无关的蓝色科技感配图 ]</div>' +
+                '<div style="font-size:13px;color:#475569;line-height:1.7;">' +
+                  '· <strong>问题一：</strong>政策法规有待进一步完善，行业标准尚需健全。<br>' +
+                  '· <strong>问题二：</strong>社区基础设施建设滞后，影响末端配送效率。<br>' +
+                  '· <strong>问题三：</strong>商业模式仍处于探索期，盈利能力有待提升。' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="ppt-note bad"><strong>为什么没法上台：</strong>标题只是目录名（“问题分析”），右边全是放之四海而皆准的废话，左边塞了一张跟内容毫无关系的蓝色科技图。</div>';
+        } else {
+          box.innerHTML =
+            '<div class="slide-mock">' +
+              '<div class="slide-hd"><strong>进小区难和线路不连片，是眼下最卡脖子的两件事</strong><span style="font-size:12px;opacity:.8;">已套用单位母版 · 第 4 页</span></div>' +
+              '<div class="slide-bd">' +
+                '<div style="display:flex;flex-direction:column;gap:10px;">' +
+                  '<div class="kpi-mini"><strong>11 / 14 家</strong><span>受访物业愿意放行，但缺统一闸机接口与磕碰定责模板</span></div>' +
+                  '<div class="kpi-mini" style="background:#fef2f2;border-color:#fecaca;"><strong style="color:#dc2626;">仅 2 条</strong><span>当前示范区独立测试线，没法串联周边网点冲单量</span></div>' +
+                '</div>' +
+                '<div style="font-size:13.5px;color:#334155;line-height:1.75;">' +
+                  '<strong>下一步只需要先办两件事：</strong><br>' +
+                  '1. 由街道牵头出统一的闸机白名单与定责参考模板；<br>' +
+                  '2. 优先打通科技园西线与城南社区两条连片路线，把单车日均单量拉过 185 单盈亏线。' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="ppt-note good"><strong>为什么能直接上台：</strong>标题就是核心结论，左侧用两个硬数字撑场面，右侧直接给行动建议，整页不到 90 字，主任 5 秒就能看完。</div>';
+        }
+      }
+      document.getElementById("btnPptBad").addEventListener("click", function () { renderPpt(false); });
+      document.getElementById("btnPptGood").addEventListener("click", function () { renderPpt(true); });
+      renderPpt(true);
+
+      /* 4. 核对清单 & 复制 */
+      var dcks = document.querySelectorAll(".d-ck");
+      dcks.forEach(function (c) {
+        c.addEventListener("change", function () {
+          var n = 0;
+          dcks.forEach(function (x) { x.closest(".audit-item").classList.toggle("checked", x.checked); if (x.checked) n++; });
+          var el = document.getElementById("dAuditStat");
+          el.textContent = n === 4 ? "✅ 4 / 4 已核清，可以放心上会" : "已核对 " + n + " / 4 项";
+          el.style.color = n === 4 ? "#15803d" : "#2563eb";
+        });
+      });
+      document.querySelectorAll("[data-copy]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var txt = document.getElementById(b.dataset.copy).textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () {
+              b.textContent = "已复制 ✔";
+              setTimeout(function () { b.textContent = "复制"; }, 1500);
+            });
+          }
+        });
+      });
+
+      /* 6. 首屏交互词云 */
+      (function () {
+        var stage = document.getElementById("cloudStage");
+        var hint = document.getElementById("cloudHint");
+        if (!stage) return;
+        var defaultHint = "✨ 移动鼠标划过词云 · 点击任意关键词直接跳到对应小节";
+        var terms = [
+          { t: "别让 AI 靠嘴算表", tier: "lg", to: "#excel-trap", tip: "聊天框心算多行数字必错，要让它写公式或跑脚本 — 点击看 01 节" },
+          { t: "保留真 Excel 公式", tier: "lg", to: "#excel-trap", tip: "点开合计单元格能看到 =SUM()，改数自动重算 — 点击看 01 节" },
+          { t: "空白与 0 不能混", tier: "lg", to: "#excel-clean", tip: "漏报空白绝不能粗暴补 0 拉低平均值 — 点击看 02 节" },
+          { t: "数据图别用生图模型", tier: "lg", to: "#chart-split", tip: "精确柱状图/折线图必须跑脚本，防止乱码假比例 — 点击看 03 节" },
+          { t: "告别套壳丑 PPT", tier: "lg", to: "#ppt-flow", tip: "先磨透每页一句话结论，再套单位自己的母版 — 点击看 04 节" },
+          { t: "套单位母版 .pptx", tier: "lg", to: "#ppt-flow", tip: "把现成母版放进文件夹，继承固定页眉与配色 — 点击看 04 节" },
+          { t: "先体检再洗脏表", tier: "md", to: "#excel-clean", tip: "先只读查出重复行、日期和单位问题再动手 — 点击看 02 节" },
+          { t: "照旧模板填新表", tier: "md", to: "#excel-clean", tip: "把往年报表模板喂给 AI，直接按格式填新数 — 点击看 02 节" },
+          { t: "标题直接说结论", tier: "md", to: "#chart-split", tip: "图表和 PPT 标题别只写“数据分析”，直接亮观点 — 点击看 03 节" },
+          { t: "少用饼图用堆叠条", tier: "md", to: "#chart-split", tip: "人眼对比长度比扇形准，版面也更干净 — 点击看 03 节" },
+          { t: "单页不超 100 字", tier: "md", to: "#check", tip: "字太多就拆页，留给观众一眼能抓的重点 — 点击看 05 节" },
+          { t: "原表只读不覆盖", tier: "sm", to: "#excel-clean", tip: "所有清洗汇总结果另存新文件名 — 点击看 02 节" },
+          { t: "标注样本数 n", tier: "sm", to: "#chart-split", tip: "让看图的人知道结论基于多少条样本 — 点击看 03 节" },
+          { t: "生图留白少塞字", tier: "sm", to: "#chart-split", tip: "画封面或场景配图时避免塞入大段中文小字 — 点击看 03 节" },
+          { t: "上会前 4 项核对", tier: "sm", to: "#check", tip: "核公式、核空白、核底数、删废字 — 点击看 05 节" },
+          { t: "4 条实用指令", tier: "sm", to: "#check", tip: "直接复制体检脏表、出图和做 PPT 指令 — 点击看 05 节" }
+        ];
+        var cols = 4, rows = 4, nodes = [];
+        terms.forEach(function (item, idx) {
+          var el = document.createElement("button");
+          el.type = "button"; el.className = "cloud-word tier-" + item.tier; el.textContent = item.t;
+          stage.appendChild(el);
+          var col = idx % cols, row = Math.floor(idx / cols);
+          var baseX = ((col + 0.5) / cols) * 86 + 7 + (((idx * 17) % 7) - 3.5);
+          var baseY = ((row + 0.5) / rows) * 68 + 10 + (((idx * 13) % 7) - 3.5);
+          var depth = item.tier === "lg" ? 1.2 : (item.tier === "md" ? 0.9 : 0.65);
+          el.addEventListener("mouseenter", function () { hint.textContent = item.tip; });
+          el.addEventListener("click", function () { var t = document.querySelector(item.to); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); });
+          nodes.push({ el: el, baseX: baseX, baseY: baseY, x: 0, y: 0, depth: depth, phase: idx * 0.72 });
+        });
+        var mouse = { x: -999, y: -999, nx: 0, ny: 0, inside: false };
+        stage.addEventListener("mousemove", function (e) {
+          var rect = stage.getBoundingClientRect();
+          mouse.x = e.clientX - rect.left; mouse.y = e.clientY - rect.top;
+          mouse.nx = (mouse.x / rect.width - 0.5) * 2; mouse.ny = (mouse.y / rect.height - 0.5) * 2; mouse.inside = true;
+          stage.style.setProperty("--mx", ((mouse.x / rect.width) * 100) + "%");
+          stage.style.setProperty("--my", ((mouse.y / rect.height) * 100) + "%");
+        });
+        stage.addEventListener("mouseleave", function () { mouse.inside = false; mouse.nx = 0; mouse.ny = 0; hint.textContent = defaultHint; });
+        function animate(ts) {
+          var rect = stage.getBoundingClientRect(), t = ts * 0.001;
+          nodes.forEach(function (n) {
+            var homeX = (n.baseX / 100) * rect.width, homeY = (n.baseY / 100) * rect.height;
+            var tx = homeX + Math.sin(t * 0.8 + n.phase) * 6 * n.depth - mouse.nx * 16 * n.depth;
+            var ty = homeY + Math.cos(t * 0.7 + n.phase) * 4.5 * n.depth - mouse.ny * 10 * n.depth;
+            var near = false;
+            if (mouse.inside) {
+              var dx = tx - mouse.x, dy = ty - mouse.y, dist = Math.hypot(dx, dy);
+              if (dist < 130 && dist > 1) { near = true; var p = ((130 - dist) / 130) * 24; tx += (dx / dist) * p; ty += (dy / dist) * p; }
+            }
+            if (n.x === 0 && n.y === 0) { n.x = tx; n.y = ty; }
+            n.x += (tx - n.x) * 0.12; n.y += (ty - n.y) * 0.12;
+            n.el.classList.toggle("near", near);
+            n.el.style.transform = "translate3d(" + (n.x - n.el.offsetWidth / 2) + "px, " + (n.y - n.el.offsetHeight / 2) + "px, 0) scale(" + (near ? 1.07 : 1) + ")";
+          });
+          requestAnimationFrame(animate);
+        }
+        requestAnimationFrame(animate);
+      })();
+    })();
+  </script>
+</body>
+</html>

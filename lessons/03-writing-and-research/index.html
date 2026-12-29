@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 03 课 · 用 AI 写好一篇像人写的报告：拆解“AI 味”与文风提取 | AI入门很简单</title>
+  <meta name="description" content="搞懂什么是AI味、为什么大模型天生爱写八股文，学会从自己过往的定稿里提取文风说明书，配合三步写作法写出自然耐读的研究报告。" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f6f8fc;
+      --ink: #0f172a;
+      --ink-2: #475569;
+      --muted: #64748b;
+      --border: #e5eaf2;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-line: #bfdbfe;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-soft: #f0fdfa;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-line: #fecaca;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-line: #fde68a;
+      --ok: #15803d;
+      --ok-soft: #f0fdf4;
+      --ok-line: #bbf7d0;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 74px; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.75; font-size: 15.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font-family: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid rgba(37, 99, 235, 0.4); outline-offset: 2px; border-radius: 6px; }
+
+    /* 顶栏 + 左侧浮动目录 */
+    
+    .nav-inner {
+      max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 58px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .nav-left-grp { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 16.5px; color: var(--ink); text-decoration: none !important; }
+    .brand img { width: 24px; height: 24px; border-radius: 6px; }
+    .nav-right { display: flex; align-items: center; gap: 16px; font-size: 13.8px; }
+    .nav-right a { color: var(--ink-2); font-weight: 600; }
+    .nav-pill {
+      background: var(--accent-soft); color: var(--accent) !important;
+      border: 1px solid var(--accent-line); padding: 5px 12px; border-radius: 999px;
+    }
+
+
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+    /* 首屏与词云 */
+    .hero { padding: 44px 0 42px; border-bottom: 1px solid var(--border); }
+    .hero-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .badge {
+      font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-line);
+    }
+    .badge.teal { background: var(--teal-soft); color: var(--teal-dark); border-color: #99f6e4; }
+    .hero h1 { font-size: 35px; line-height: 1.26; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.015em; }
+    .hero-sub { font-size: 15.5px; color: var(--ink-2); max-width: 780px; }
+
+    .cloud-stage {
+      position: relative; width: 100%; height: 248px; margin: 22px 0 24px; border-radius: 20px;
+      background:
+        radial-gradient(circle at var(--mx, 50%) var(--my, 45%), rgba(37, 99, 235, 0.14) 0%, rgba(13, 148, 136, 0.06) 36%, rgba(248, 250, 253, 0.96) 72%),
+        radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 100% 100%, 22px 22px;
+      border: 1px solid #dbe5f4; overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 12px 32px rgba(15, 23, 42, 0.05);
+      cursor: crosshair;
+    }
+    .cloud-hint {
+      position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.88); color: #f8fafc; padding: 5px 15px; border-radius: 999px;
+      font-size: 12.4px; font-weight: 600; white-space: nowrap; max-width: 92%;
+      overflow: hidden; text-overflow: ellipsis; pointer-events: none; z-index: 5;
+    }
+    .cloud-word {
+      position: absolute; left: 0; top: 0; padding: 6px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94); border: 1px solid #dbe4f0; color: #334155;
+      font-weight: 700; white-space: nowrap; user-select: none; cursor: pointer; will-change: transform;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: color 0.18s, border-color 0.18s, background 0.18s, box-shadow 0.18s;
+    }
+    .cloud-word.tier-lg { font-size: 15px; color: #0f172a; border-color: #bfdbfe; background: #fff; }
+    .cloud-word.tier-md { font-size: 13.4px; color: #334155; }
+    .cloud-word.tier-sm { font-size: 12px; color: #64748b; opacity: 0.88; }
+    .cloud-word.near { color: #1d4ed8; border-color: #60a5fa; background: #eff6ff; box-shadow: 0 8px 20px rgba(37, 99, 235, 0.16); opacity: 1; z-index: 3; }
+    .cloud-word:hover { color: #fff; background: #2563eb; border-color: #2563eb; box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28); z-index: 6; }
+
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 9px 17px; border-radius: 10px;
+      font-size: 14px; font-weight: 600; border: 1px solid var(--border); background: #fff; color: var(--ink);
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.primary:hover { opacity: 0.92; color: #fff; }
+
+    /* 通用章节 */
+    .sec { padding: 54px 0; border-bottom: 1px solid var(--border); }
+    .sec.soft { background: var(--bg-soft); }
+    .sec-head {
+      display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 24px; padding-bottom: 12px; border-bottom: 2px solid var(--accent-line);
+    }
+    .sec-tag { font-size: 12.2px; font-weight: 800; color: #fff; background: var(--accent); padding: 3px 11px; border-radius: 999px; }
+    .sec-head h2 { font-size: 23px; font-weight: 800; }
+    .sec-head p { font-size: 14px; color: var(--muted); }
+    .lead { font-size: 15px; color: var(--ink-2); margin-bottom: 18px; max-width: 860px; }
+
+    /* 宽幅仿真窗口 */
+    .sim-win {
+      background: #fff; border: 1px solid #cbd5e1; border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06); overflow: hidden;
+    }
+    .win-bar {
+      min-height: 44px; background: #f8fafc; border-bottom: 1px solid var(--border);
+      padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .win-bar.dark { background: #0f172a; color: #e2e8f0; border-bottom-color: #1e293b; }
+    .win-left { display: flex; align-items: center; gap: 10px; }
+    .dots { display: flex; gap: 6px; }
+    .dots i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+    .dots i:nth-child(1) { background: #ef4444; }
+    .dots i:nth-child(2) { background: #f59e0b; }
+    .dots i:nth-child(3) { background: #22c55e; }
+    .win-model { font-size: 12.8px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+    .win-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .win-btn {
+      font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 7px;
+      background: #fff; border: 1px solid var(--border); color: var(--accent); transition: all 0.15s;
+    }
+    .win-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .win-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .win-bar.dark .win-btn { background: #1e293b; border-color: #334155; color: #93c5fd; }
+    .win-bar.dark .win-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .win-foot {
+      padding: 10px 20px; border-top: 1px solid var(--border); background: #f8fafc;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.6px; color: var(--muted);
+    }
+    .next-btn { background: var(--accent); color: #fff; border: none; padding: 6px 14px; border-radius: 8px; font-size: 12.6px; font-weight: 700; display: none; }
+
+    /* AI味照妖镜 */
+    .mirror-body { padding: 22px 26px; font-size: 14.8px; line-height: 1.85; color: var(--ink); }
+    .m-word { background: #fee2e2; color: #b91c1c; padding: 1px 5px; border-radius: 4px; font-weight: 700; border-bottom: 2px solid #ef4444; }
+    .m-fmt { background: #fef3c7; color: #92400e; padding: 1px 5px; border-radius: 4px; font-weight: 700; border-bottom: 2px solid #f59e0b; }
+    .m-ok { background: #dcfce7; color: #166534; padding: 1px 5px; border-radius: 4px; font-weight: 600; }
+    .mirror-explain {
+      margin-top: 16px; padding: 12px 16px; border-radius: 10px; font-size: 13.4px; line-height: 1.65;
+      background: var(--bg-soft); border: 1px solid var(--border); color: var(--ink-2);
+    }
+
+    /* 双栏卡片 & 6大AI腔规律网格 */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .pat-head { margin: 30px 0 14px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .pat-head h3 { font-size: 18.5px; font-weight: 700; }
+    .pat-head span { font-size: 13.2px; color: var(--muted); }
+    .pat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .pat-card { background: var(--bg-soft); border-radius: 20px; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; }
+    .pat-no { font-size: 11.8px; font-weight: 700; color: var(--accent); letter-spacing: 0.03em; }
+    .pat-card h4 { font-size: 15.8px; font-weight: 700; line-height: 1.38; }
+    .pat-card p { font-size: 13.6px; color: var(--ink-2); line-height: 1.68; }
+    .pat-ex { margin-top: auto; padding: 9px 12px; border-radius: 10px; background: #fff; font-size: 12.6px; color: var(--muted); line-height: 1.58; }
+    .pat-ex strong { color: #b91c1c; font-weight: 600; }
+    .def-warn {
+      margin-top: 18px; padding: 18px 22px; border-radius: 20px;
+      background: #fce8e6; border-left: 4px solid #c5221f;
+      font-size: 14px; line-height: 1.72; color: #5f1412;
+    }
+    .def-warn strong { color: #9a1b18; }
+    .def-warn .def-ex {
+      margin-top: 8px; padding: 9px 13px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.78); font-size: 13px; color: #7f1d1d;
+    }
+    .card {
+      background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px;
+    }
+    .card h3 { font-size: 17px; margin-bottom: 8px; }
+    .card p { font-size: 14.2px; color: var(--ink-2); margin-bottom: 8px; }
+    .card ul { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13.8px; color: var(--ink-2); }
+    .tag-sm { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--teal-dark); background: var(--teal-soft); padding: 2px 8px; border-radius: 999px; margin-bottom: 8px; }
+
+    /* 对话区 */
+    .chat-body { padding: 20px 24px; display: flex; flex-direction: column; gap: 16px; }
+    .turn { display: flex; flex-direction: column; gap: 11px; }
+    .turn.hidden { display: none; }
+    .turn-sep { display: flex; align-items: center; gap: 10px; font-size: 11.8px; font-weight: 800; color: var(--muted); }
+    .turn-sep::before, .turn-sep::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+    .turn-sep.good { color: var(--ok); }
+    .turn-sep.mid { color: var(--amber); }
+    .msg { display: flex; gap: 11px; align-items: flex-start; }
+    .msg.user { flex-direction: row-reverse; }
+    .av {
+      width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800;
+    }
+    .msg.user .av { background: #1e293b; color: #fff; }
+    .msg.ai .av { background: linear-gradient(135deg, #2563eb, #0d9488); color: #fff; }
+    .bub { max-width: 88%; padding: 12px 16px; border-radius: 14px; font-size: 14.2px; line-height: 1.7; }
+    .msg.user .bub { background: #eff6ff; border: 1px solid #dbeafe; border-top-right-radius: 4px; }
+    .msg.ai .bub { background: #f8fafc; border: 1px solid var(--border); border-top-left-radius: 4px; }
+    .note-strip { margin-left: 41px; padding: 9px 13px; border-radius: 9px; font-size: 12.8px; line-height: 1.6; }
+    .note-strip.good { background: var(--ok-soft); border: 1px solid var(--ok-line); color: #166534; }
+    .note-strip.bad { background: var(--danger-soft); border: 1px solid var(--danger-line); color: #991b1b; }
+
+    .code-win pre {
+      padding: 18px 22px; background: #0f172a; color: #e2e8f0; overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; line-height: 1.68;
+    }
+
+
+    /* 案例与仿真一体化容器 */
+    .case-shell {
+      margin: 20px 0 18px; padding: 14px 16px 16px; border-radius: 20px;
+      background: #f1f5fb; border: 1px solid #dbe5f4;
+    }
+    .case-ctx {
+      margin: 0 0 12px; padding: 2px 4px;
+      font-size: 12.6px; color: var(--muted); line-height: 1.65;
+    }
+    .case-ctx strong { color: var(--ink-2); }
+    .file-sim {
+      background: #fff; border: 1px solid #cbd5e1; border-radius: 14px;
+      overflow: hidden; margin-bottom: 14px;
+    }
+    .file-sim-hd {
+      padding: 7px 14px; background: #f1f5f9; border-bottom: 1px solid var(--border);
+      font-size: 12px; font-weight: 700; color: var(--ink-2);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .file-sim pre {
+      padding: 13px 16px; margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.4px; line-height: 1.68; color: #334155; background: #fff;
+      white-space: pre-wrap; word-break: break-word;
+    }
+
+    /* 三步写作流 */
+    .steps3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+    .st-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+    .st-card .k { font-size: 11.5px; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
+    .st-card h4 { font-size: 15.5px; margin-bottom: 6px; }
+    .st-card p { font-size: 13.5px; color: var(--ink-2); }
+    .tip-strip {
+      padding: 13px 16px; border-radius: 12px; background: var(--teal-soft); border: 1px solid #99f6e4;
+      font-size: 13.8px; color: var(--teal-dark);
+    }
+
+    /* 清单与指令模板 */
+    .audit-box { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 22px; }
+    .audit-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .audit-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .audit-item {
+      display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 10px;
+      background: #f8fafc; border: 1px solid var(--border); cursor: pointer; font-size: 13.6px;
+    }
+    .audit-item.checked { background: var(--ok-soft); border-color: var(--ok-line); }
+    .audit-item strong { display: block; color: var(--ink); margin-bottom: 2px; }
+    .audit-item span { font-size: 12.6px; color: var(--ink-2); }
+
+    .tpl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .tpl-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .tpl-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .tpl-head h4 { font-size: 14.8px; }
+    .tpl-text {
+      background: var(--bg-soft); border: 1px solid var(--border); border-radius: 9px;
+      padding: 13px 15px; font-size: 13px; color: var(--ink-2); line-height: 1.68; white-space: pre-line;
+    }
+
+    .next-box {
+      background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px 28px; display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    }
+    footer { padding: 34px 0 48px; text-align: center; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); }
+    footer p { margin-bottom: 4px; }
+
+    
+    @media (max-width: 960px) {
+      .pat-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 860px) {
+      .two-col, .steps3, .audit-list, .tpl-grid, .pat-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 26px; }
+      .cloud-stage { height: 220px; }
+      .note-strip { margin-left: 0; }
+      .bub { max-width: 95%; }
+    }
+  </style>
+  <link rel="stylesheet" href="../../assets/google-m3.css" />
+</head>
+<body>
+  <div class="g-bar" aria-hidden="true"></div>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../../index.html"><img src="../../favicon.svg" width="24" height="24" alt="" />AI入门很简单</a>
+      <div class="nav-right">
+        <a href="../../index.html">首页</a>
+        <a href="../02-agent-workflow/index.html">第 02 课</a>
+        <a href="../../docs/03-handbook.html">完整讲义 ↗</a>
+        <a class="nav-pill" href="../04-excel-chart-ppt/index.html">第 04 课 →</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <span class="badge">第 03 课 · 写作与调研</span>
+        <span class="badge teal">演练案例：《XX市无人配送车规模化应用路径研究及试点示范项目》</span>
+      </div>
+      <h1>用 AI 写好一篇像人写的报告：拆解“AI 味”与文风提取</h1>
+      <p class="hero-sub">
+        用 AI 写材料最怕的不是写不出来，而是主任扫一眼就皱眉：“这稿子是你让 AI 生成的吧？”这节课讲清楚“AI 味”到底长什么样、为什么会这样，再教你把单位过去写得好的旧稿喂给 AI，让它照着你的说话方式写。
+      </p>
+      <div class="cloud-stage" id="cloudStage" aria-label="交互式关键词云图">
+        <div class="cloud-hint" id="cloudHint">✨ 移动鼠标划过词云 · 点击任意关键词直接跳到对应小节</div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn primary" href="#what-is-ai">先看“AI 味”长什么样 ↓</a>
+        <a class="btn" href="../02-agent-workflow/index.html">← 回看第 02 课</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 01. 什么是 AI 味 ==================== -->
+  <section class="sec" id="what-is-ai">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">01 / 一眼看穿</span>
+        <h2>什么是“AI 味”？从算账癖、反转口癖到机械排版，全网公认的 6 条规律</h2>
+        <p>先点开下面窗口看实景对比，再对着 6 大行文规律逐条排雷</p>
+      </div>
+
+      <p class="lead">
+        很多人以为“AI 味”只是蹦出几个奇怪的词，其实不对。它是<strong>固定口癖（爱算账、爱反转、爱拔高）</strong>加上<strong>机械排版（总分总、加粗列表、破折号扎堆）</strong>一起凑出来的。你在下面这个窗口里点点按钮，一眼就能看出差别。
+      </p>
+
+      <div class="sim-win">
+        <div class="win-bar dark">
+          <div class="win-left">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span class="win-model">“AI 味”照妖镜 · 同一段调研小结对比</span>
+          </div>
+          <div class="win-right">
+            <button class="win-btn active" data-m="words">① 标出套话与口癖</button>
+            <button class="win-btn" data-m="fmt">② 标出机械格式</button>
+            <button class="win-btn" data-m="human">③ 改成真人写法</button>
+          </div>
+        </div>
+        <div class="mirror-body" id="mirrorBody"></div>
+        <div class="win-foot">
+          <span id="mirrorFoot">红色标记的是大模型最爱用的反转句、算账腔和空洞套词。</span>
+          <span style="color:#0f766e;font-weight:700;">好文章的标准：把空话删掉，信息量一点不减</span>
+        </div>
+      </div>
+
+      <div class="pat-head">
+        <h3>全网公认的 6 大“AI 腔”行文规律（综合中文写作总结与维基百科 Signs of AI Writing）</h3>
+        <span>只要一篇稿子里同时撞上 3 条，读者基本一眼就能看穿</span>
+      </div>
+      <div class="pat-grid">
+        <div class="pat-card">
+          <span class="pat-no">规律 01 · 算账癖</span>
+          <h4>动不动就要“先算一笔账”</h4>
+          <p>不管是谈政策、讲管理还是写感悟，AI 都极爱拽着读者“算账”——经济账、时间账、信任账、长远账，甚至随手拍几个数字乘一乘制造冲击感，连算账都要套反转句。</p>
+          <div class="pat-ex"><strong>典型套话：</strong>“不妨先算一笔账……”“这算的不是眼前的短期账，而是长远的综合账。”</div>
+        </div>
+        <div class="pat-card">
+          <span class="pat-no">规律 02 · 反转口癖</span>
+          <h4>“不是……而是……”高频连发</h4>
+          <p>中英文社区公认的头号 AI 味。不管需不需要转折，先替读者立个稻草人否定掉，再甩出一个看似高级的反转，一句话硬演成一场迷你辩论，带着浓浓说教感。</p>
+          <div class="pat-ex"><strong>典型套话：</strong>“这不是简单的技术升级，而是深层的治理重构；不是被动应对，而是主动破局。”</div>
+        </div>
+        <div class="pat-card">
+          <span class="pat-no">规律 03 · 三段强迫症</span>
+          <h4>万物硬凑“三条”与排比对偶</h4>
+          <p>不管真实调研里有 2 个还是 5 个卡点，AI 都喜欢硬凑成“三重挑战 / 三大抓手 / 三个维度”，而且每条字数差不多、句式工整对偶，读起来像三块切好的方豆腐。</p>
+          <div class="pat-ex"><strong>典型套话：</strong>“路权供给层面……；社区协同层面……；安全保障层面……”</div>
+        </div>
+        <div class="pat-card">
+          <span class="pat-no">规律 04 · 过度拔高 + 伪出处</span>
+          <h4>小事硬拔到宏大趋势，却不给具体来源</h4>
+          <p>维基百科将此列为最典型特征：一个普通试点也要写成“标志关键转折点”“折射宏大趋势”；论据爱用“大量实践证明”“相关研究表明”，但说不出具体是哪份文件、哪家单位。</p>
+          <div class="pat-ex"><strong>典型套话：</strong>“值得注意的是……”“相关研究表明……”“唯有精准施策，方能行稳致远。”</div>
+        </div>
+        <div class="pat-card">
+          <span class="pat-no">规律 05 · 排版与标点异常</span>
+          <h4>满屏加粗小标题、破折号与滥用引号</h4>
+          <p>正文里反复出现“**加粗词：**”子弹点、高频破折号（——），给普通名词强行加引号显得“有深意”；同时句子长度极其均匀（几乎全在 20 字上下），缺少真人的长短句节奏。</p>
+          <div class="pat-ex"><strong>典型套话：</strong>“打通‘最后一百米’——这不仅关乎‘效率’，更牵动着背后的‘隐形账本’。”</div>
+        </div>
+        <div class="pat-card">
+          <span class="pat-no">规律 06 · 端水腔与黑名单词</span>
+          <h4>四平八稳不下判断，堆砌高频安全词</h4>
+          <p>生怕得罪任何一方，习惯性写“机遇与挑战并存”“一方面……另一方面……”，同时高频蹦出“赋能、抓手、闭环、重塑、凸显、说白了、本质上、综上所述”等万金油套词。</p>
+          <div class="pat-ex"><strong>典型套话：</strong>“总体而言机遇与挑战并存，既要……也要……，综上所述，未来可期。”</div>
+        </div>
+      </div>
+
+      <div class="def-warn">
+        <strong>特别警惕：最要命的“防御性写作”（免责甩锅尾句）</strong><br>
+        AI 为了规避风险，特别喜欢在正文最后顺手补一句“免责声明”或“客服话术”。这些话你自己在对话框里看觉得“挺严谨”，<strong>但要是忘了删、直接交到主任或合作方手里，不仅一眼露馅，还显得写报告的人毫无担当</strong>：
+        <div class="def-ex">
+          · <strong>无缝衔接的免责甩锅句：</strong>“当然，上述研判仅基于目前有限的调研样本与公开信息，随着各地法规动态调整及市场环境变化，实际落地效果仍存在较大不确定性，相关建议不构成任何正式政策或投资决策依据，具体推进务必以主管部门最终审批意见和专业机构评估为准。”<br>
+          · <strong>AI 客服尾句：</strong>“如果您希望我进一步调整口吻、补充案例或将其整理为汇报 PPT，请随时告诉我！”
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 02. 为什么会有 AI 味 ==================== -->
+  <section class="sec soft" id="why-ai">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">02 / 搞懂原因</span>
+        <h2>为什么大模型天生爱写这种八股文？</h2>
+        <p>知道根源，才不会只靠“请说人话”三个字碰运气</p>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <span class="tag-sm">原因一 · 选词总挑“最稳妥的平均值”</span>
+          <h3>像把十篇普通报道搅在一起，只剩大路货词</h3>
+          <p>第 01 课讲过，大模型是按概率一个词一个词往外猜的。你不给具体约束，它默认挑语料里出现频率最高、最不容易犯错的“安全词”——于是“赋能、抓手、显著提升、综上所述”就全冒出来了。</p>
+          <p>同时，为了两边不得罪，它特别爱写“既要……也要……”“总体来看机遇与挑战并存”这种四平八稳、谁也不得罪的话。</p>
+        </div>
+        <div class="card">
+          <span class="tag-sm">原因二 · 训练时养成的“讨好型排版”</span>
+          <h3>以为列满加粗小标题，你就觉得它很有条理</h3>
+          <p>大模型在出厂前做过大量人工打分训练。打分的人看到“先总起一句、中间三点加粗小标题、最后总结升华”的答案，习惯给高分。模型就把这套格式刻进骨子里了。</p>
+          <p>结果不管你让它写汇报、写邮件还是写调研纪要，它都下意识给你排成“**核心维度一：……**”的 Markdown 列表，读两段就让人审美疲劳。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 03. 提取现有文本文风 ==================== -->
+  <section class="sec" id="extract-style">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">03 / 治本办法</span>
+        <h2>别只喊“说人话”，把你写得好的旧稿喂给 AI 提取文风</h2>
+        <p>给 AI 看样板，比写十句抽象要求管用十倍</p>
+      </div>
+
+      <p class="lead">
+        你对 AI 说“写得专业一点、自然一点”，它其实听不懂你心里的“自然”是什么。最省心的做法是：挑 2–3 篇你或者单位里写得最舒服的过往定稿，让 AI 自己拆解出一份《文风说明书》，直接存进项目的 <code>AGENTS.md</code>。
+      </p>
+
+      <div class="sim-win" data-replayable>
+        <div class="win-bar">
+          <div class="win-left">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span class="win-model">桌面工作台 · 从旧稿反推文风说明书（同窗 2 轮）</span>
+          </div>
+          <div class="win-right">
+            <button class="win-btn" data-replay>逐步重演 ▶</button>
+          </div>
+        </div>
+        <div class="chat-body">
+          <div class="turn">
+            <div class="turn-sep mid">第 1 轮 · 喂 2 篇单位过往定稿，让 AI 总结写作习惯</div>
+            <div class="msg user"><div class="av">我</div><div class="bub">请只读 <code>03_历年汇报参考/</code> 里的两篇过往定稿报告（只学写法，不要引用里面的旧数据）。帮我拆解它们的写作风格：句子多长、段落怎么展开、怎么引出数据和结论、有哪些明显不用的词，整理成一份半页纸的《文风规范》。</div></div>
+            <div class="msg ai"><div class="av">AI</div><div class="bub">
+              拆解完成，这两篇定稿有 4 个很鲜明的写法习惯：<br>
+              1. <strong>先给判断再摆事实</strong>：每段第一句直接说结论，紧接着补具体数字和调研来源，不绕弯子铺垫大背景。<br>
+              2. <strong>短句为主、自然段推进</strong>：正文以连贯段落为主，很少用“**加粗词：**”式列表，只有列 3 条以上具体措施时才编号。<br>
+              3. <strong>克制用词</strong>：通篇没出现“赋能、抓手、破局、闭环、值得注意的是”等词，形容程度只用实际数字（如“14 家里有 11 家”）。<br>
+              4. <strong>结尾落到具体动作</strong>：不写空泛的展望和口号，最后一段直接写下一步需要哪家单位配合、解决什么具体卡点。
+            </div></div>
+          </div>
+          <div class="turn">
+            <div class="turn-sep good">第 2 轮 · 把文风规范写进 AGENTS.md，后续所有稿子自动照着来</div>
+            <div class="msg user"><div class="av">我</div><div class="bub">总结得很准。把这 4 条直接追加到根目录的 <code>AGENTS.md</code> 里，作为本项目之后所有报告的写作要求。</div></div>
+            <div class="msg ai"><div class="av">AI</div><div class="bub">已写入 <code>AGENTS.md</code> 第 5 节《文风与禁用词》。以后每次新开对话起草材料，只要先读一遍说明书，就会自动按这套口吻来写。</div></div>
+            <div class="note-strip good"><strong>为什么这招最稳：</strong>一旦存进 <code>AGENTS.md</code>，你就不用每次写稿都重新念一遍“别用排比、别加粗小标题”，团队新人也能直接复用同一套文风。</div>
+          </div>
+        </div>
+        <div class="win-foot">
+          <span data-foot-msg>2 轮对话已同窗展示</span>
+          <button class="next-btn" data-next>发送下一轮 ▶</button>
+        </div>
+      </div>
+
+      <div class="case-shell">
+        <p class="case-ctx"><strong>案例代入（《XX市无人配送车规模化应用路径研究》）：</strong>课题启动第 3 天，同事把往年获批的《2024年XX市末端物流调研定稿.docx》与《2025年园区无人车评估定稿.docx》放进 <code>03_历年汇报参考/</code>，上方对话执行完毕后，桌面工作台直接把下面这份文风规范写进了根目录：</p>
+        <div class="sim-win code-win">
+        <div class="win-bar dark">
+          <div class="win-left">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span class="win-model">AGENTS.md（第 5 节 · 由旧稿提取的文风规范 · 教学模拟）</span>
+          </div>
+          <span style="font-size:12px;color:#94a3b8;">根目录规则文件 · 只读生效</span>
+        </div>
+        <pre>## 5. 写作口吻与禁用词（提取自 2024/2025 两篇获批定稿）
+- 结论前置：每段第一句直接给出判断，紧接调研数字与出处文件名，不铺垫“随着智慧物流发展”类大背景。
+- 段落形态：默认用长短交错的自然段推进；严禁出现“**痛点一：**”式满屏加粗子弹点，仅列 3 条以上具体措施时编号。
+- 明确忌口：禁用“算一笔账、不是……而是……、赋能、抓手、闭环、重塑、值得注意的是、综上所述、行稳致远”。
+- 严禁甩锅尾巴：文末直接落到牵头单位与下一步动作，绝不追加“仅供参考、不构成决策依据、请结合实际评估”等免责句。
+- 写法示范：“受访的 14 家物业中，11 家不反对无人车进场，主要顾虑集中在闸机对接标准不统一与磕碰定责缺失。”</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 04. 三步写出能交差的报告 ==================== -->
+  <section class="sec soft" id="write-flow">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">04 / 实战写作流</span>
+        <h2>从一堆零散资料到能交差的报告，别让 AI 一步写完</h2>
+        <p>一口气让 AI 生成 3000 字，九成会变成注水八股；先核真、再拆成三步反而最快</p>
+      </div>
+
+      <div class="audit-box" style="margin-bottom:20px;border-left:4px solid #0d9488;">
+        <div class="audit-top" style="margin-bottom:10px;">
+          <div>
+            <h3 style="font-size:16.5px;">动笔前先核真：查政策与交叉印证的 3 条规矩</h3>
+            <p style="font-size:13px;color:#64748b;">比“文风有 AI 味”更致命的，是调研底稿里混进了假文号或错口径</p>
+          </div>
+        </div>
+        <div class="steps3" style="margin-bottom:0;">
+          <div class="st-card">
+            <div class="k">核真 01 · 文件效力</div>
+            <h4>分清“征求意见稿”与“正式生效文件”</h4>
+            <p>联网搜到的政策经常是去年的征求意见稿或新闻转述。凡是引用具体限速、上牌要求，务必看清发布日期与正式生效状态。</p>
+          </div>
+          <div class="st-card">
+            <div class="k">核真 02 · 统计口径</div>
+            <h4>分清“企业宣传口径”与“官方统计口径”</h4>
+            <p>车企发布会常把测试车、意向订单算成“已部署 500 辆”，而主管单位在册编码可能只有 120 辆——两类数字绝不能直接相加。</p>
+          </div>
+          <div class="st-card">
+            <div class="k">核真 03 · 政策文号</div>
+            <h4>文号、日期与补贴金额必点原文核对</h4>
+            <p>AI 偶尔会顺手拼出看似工整的假文号（如“XX交发〔2025〕18号”）。凡要写进正式汇报的文号和金额，必须点开政府官网原文复核。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="steps3">
+        <div class="st-card">
+          <div class="k">第一步 · 摸底列提纲</div>
+          <h4>先查全，只定每节要讲什么</h4>
+          <p>外面的最新政策用联网搜索查，手头的访谈和需求书直接让桌面工作台读本地文件夹。先只让 AI 出提纲，每节标出准备用哪份文件里的数据。</p>
+        </div>
+        <div class="st-card">
+          <div class="k">第二步 · 分节填干货</div>
+          <h4>一节一节写，只塞真素材</h4>
+          <p>提纲定好后，按章节逐段展开。要求每段必须带具体的调研原话、政策条款或真实数字——只要事实密度够高，AI 就没空间说空话。</p>
+        </div>
+        <div class="st-card">
+          <div class="k">第三步 · 专轮去 AI 味</div>
+          <h4>单独过一遍口吻，锁死数字</h4>
+          <p>初稿写完，专门发一条审校指令：删掉空洞修饰词、把零碎列表揉回自然段，同时明确要求“所有已核对数字和来源名称一字不许改”。</p>
+        </div>
+      </div>
+
+      <div class="case-shell">
+        <p class="case-ctx"><strong>案例代入（《XX市无人配送车规模化应用路径研究》）：</strong>同事刚跑完城南片区 14 家物业与快递网点访谈，原始记录杂乱地存在本地文本里。把这份文件和下面两轮对话连起来看，就是“先定提纲、再写单节”的真实操作：</p>
+        <div class="file-sim">
+        <div class="file-sim-hd">
+          <span>📄 02_内部调研与访谈/城南片区物业访谈摘要.txt（原始素材节选）</span>
+          <span>14 家受访单位 · 5月12日整理</span>
+        </div>
+        <pre>[05-08 翠湖花园物业王经理] 不反对无人车进小区，每天快递三轮车乱停更头疼；但三家车企要装三个不同模块，保安管不过来。
+[05-09 阳光新城业委会] 车速慢、有语音提示可以接受，关键是万一蹭到老人小孩算谁的？需要街道出个统一责任范本。
+[05-10 顺丰城南网点] 目前只批了 2 条独立测试线，串不起周边 4 个大盘，单车一天才跑 135 单，离 185 单盈亏线还差一截。
+[汇总统计] 14 家受访物业中：11 家原则同意进场（78.6%），2 家因地下车库限高暂缓，1 家明确拒绝。</pre>
+      </div>
+
+      <div class="sim-win" data-replayable style="margin-bottom:18px;">
+        <div class="win-bar">
+          <div class="win-left">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span class="win-model">桌面工作台 · 先定提纲再写单节（同窗 2 轮演练）</span>
+          </div>
+          <div class="win-right">
+            <button class="win-btn" data-replay>逐步重演 ▶</button>
+          </div>
+        </div>
+        <div class="chat-body">
+          <div class="turn">
+            <div class="turn-sep mid">第 1 轮 · 只出第 2 节提纲，绑定每一条素材来源</div>
+            <div class="msg user"><div class="av">我</div><div class="bub">请读取 <code>02_内部调研与访谈/城南片区物业访谈摘要.txt</code>，先别写正文，只给我出《报告第 2 节：社区端落地卡点》的提纲，每小点注明准备用哪条访谈数字。</div></div>
+            <div class="msg ai"><div class="av">AI</div><div class="bub">
+              拟定第 2 节提纲如下（确认后我再展开正文）：<br>
+              · <strong>2.1 物业整体态度偏积极，但卡在接口与定责</strong>（引用：14 家中 11 家同意进场；翠湖花园“三家车企三个模块”、阳光新城“缺定责范本”）。<br>
+              · <strong>2.2 独立测试线过散，单车跑不满盈亏线</strong>（引用：顺丰城南网点 2 条独立线、日均 135 单对比 185 单盈亏线）。<br>
+              · <strong>2.3 下一步推进建议</strong>（先由街道出统一闸机白名单与定责模板，再打通城南连片线路）。
+            </div></div>
+          </div>
+          <div class="turn">
+            <div class="turn-sep good">第 2 轮 · 提纲拍板后，按 AGENTS.md 口吻只写 2.1 节</div>
+            <div class="msg user"><div class="av">我</div><div class="bub">提纲没问题。现在按 <code>AGENTS.md</code> 第 5 节的文风，只起草 2.1 节，控制在 220 字以内，不用列表，末尾括注出处。</div></div>
+            <div class="msg ai"><div class="av">AI</div><div class="bub">
+              从本轮城南片区 14 家物业的走访情况看，社区端并非普遍排斥无人配送车，真正拖慢进场节奏的是接入标准与定责空白。受访的 14 家物业中，有 11 家（78.6%）明确表示愿意放行，部分经理甚至认为规范运行的无人车比乱停的快递三轮更好管理；但三家车企各自要求安装不同闸机模块，增加了门岗维护负担，且缺少人车磕碰后的权责参考模板，导致物业迟迟不敢签字放行（来源：《城南片区物业访谈摘要.txt》）。
+            </div></div>
+            <div class="note-strip good"><strong>效果对比：</strong>因为提纲先锁死了素材来源、字数和文风规范，这一段首稿就几乎没有 AI 腔，核完数字就能直接粘进正式报告。</div>
+          </div>
+        </div>
+        <div class="win-foot">
+          <span data-foot-msg>2 轮对话已同窗展示</span>
+          <button class="next-btn" data-next>发送下一轮 ▶</button>
+        </div>
+      </div>
+      </div>
+
+      <div class="tip-strip">
+        <strong>顺带说一句关于知识库工具（NotebookLM / 腾讯 ima）：</strong>现在桌面工作台已经能直接读本地项目文件夹，平时写报告不需要专门再去搭一套 RAG 知识库。只有当你手头攒了几十篇超长外文文献想快速找重点、或者想把资料转成语音通勤听时，再拿 NotebookLM 当个顺手的辅助工具就行。
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 05. 交稿前去 AI 味清单 ==================== -->
+  <section class="sec" id="polish">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">05 / 交稿把关</span>
+        <h2>交稿前花 3 分钟过一遍：5 项自检 + 3 条直接能用的指令</h2>
+        <p>对着清单删掉多余的套话和格式，稿子立刻像真人写的</p>
+      </div>
+
+      <div class="audit-box">
+        <div class="audit-top">
+          <div>
+            <h3 style="font-size:17px;">发给主任或合作方前，勾选这 5 项</h3>
+            <p style="font-size:13px;color:#64748b;">每勾完一项，稿子的可读性就上一个台阶</p>
+          </div>
+          <span id="wAuditStat" style="font-size:13.5px;font-weight:800;color:#2563eb;">已检查 0 / 5 项</span>
+        </div>
+        <div class="audit-list">
+          <label class="audit-item"><input type="checkbox" class="w-ck" /><div><strong>1. 删掉开头和结尾的套话</strong><span>把“随着……的快速发展”“综上所述，未来可期”这类废话直接砍掉，第一句就进正题。</span></div></label>
+          <label class="audit-item"><input type="checkbox" class="w-ck" /><div><strong>2. 检查是不是满屏加粗小标题</strong><span>把没必要的“**痛点一：……**”改回顺畅的自然段，只在真要列清单时用序号。</span></div></label>
+          <label class="audit-item"><input type="checkbox" class="w-ck" /><div><strong>3. 查一遍高频口癖和黑名单词</strong><span>搜一下“算一笔账、不是……而是……、赋能、抓手、闭环、值得注意的是、综上所述”，有的话换成大白话。</span></div></label>
+          <label class="audit-item"><input type="checkbox" class="w-ck" /><div><strong>4. 抽核关键数字有没有被改串</strong><span>去 AI 味润色后，抽查 2–3 个核心数字和来源文件名，确认没被顺手改错。</span></div></label>
+          <label class="audit-item" style="grid-column:1 / -1;"><input type="checkbox" class="w-ck" /><div><strong>5. 盯死最后一句：删掉“防御性免责句”与客服尾巴</strong><span>重点检查文末有没有残留“以上仅供参考、具体请结合实际评估、不构成决策依据”或“如需进一步修改请告诉我”——自己看没关系，交上去最要命。</span></div></label>
+        </div>
+      </div>
+
+      <div class="tpl-grid">
+        <div class="tpl-card">
+          <div class="tpl-head"><h4>① 从旧稿提取文风</h4><button class="win-btn" data-copy="wt1">复制</button></div>
+          <div class="tpl-text" id="wt1">请阅读这 2–3 篇我过往满意的定稿（只分析写法，严禁引用或混入里面的旧数据），逆向拆解成一份半页纸的《文风说明书》，按以下 5 项输出：
+1. 开篇与结构：第一句怎么切入？结论放段首还是段尾？
+2. 句式与排版：平均句长多少？多用自然段还是编号清单？
+3. 常用表达：高频专业术语、数据引出方式和动词习惯；
+4. 明确忌口：通篇几乎不出现的词句或修辞（如排比、抒情、反问）；
+5. 写法示范：照这套口吻，给出 2 句“像我们自己写的”标准例句。</div>
+        </div>
+        <div class="tpl-card">
+          <div class="tpl-head"><h4>② 按提纲分节写干货</h4><button class="win-btn" data-copy="wt2">复制</button></div>
+          <div class="tpl-text" id="wt2">本次只起草【第 X 节】，字数控制在【500 字】左右，面向【汇报对象，如主任/评审专家】。
+写作要求：
+1. 严格遵守 AGENTS.md 里的文风，用连贯自然段推进，不要出现“**加粗小标题：**”子弹点；
+2. 每个观点必须绑定文件夹里的具体调研数字、原话或政策条款，并在句末括注来源文件名；材料里没有的信息标“待核实”，绝不自行发挥；
+3. 结尾直接落到下一步具体动作或待决策事项，不喊口号，也不加免责说明。</div>
+        </div>
+        <div class="tpl-card">
+          <div class="tpl-head"><h4>③ 专轮去 AI 味（锁死数字）</h4><button class="win-btn" data-copy="wt3">复制</button></div>
+          <div class="tpl-text" id="wt3">请把下面这段初稿改得像真人写的专业报告，逐条执行以下 4 项修改：
+1. 砍口癖：删掉“算一笔账、不是……而是……、值得注意的是、赋能、抓手、闭环、综上所述”等套话；
+2. 破套壳：拆掉硬凑的三段排比、多余破折号（——）和普通名词上的引号，把零碎加粗列表揉回长短交错的自然段；
+3. 切尾巴：彻底删掉文末“上述研判仅供参考、不构成决策依据、请结合实际评估”等防御性免责句和客套话；
+4. 唯一红线：文中的所有数字、百分比、日期、人名和来源文件名称一个字都不能改。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec soft">
+    <div class="wrap">
+      <div class="next-box">
+        <div>
+          <h3>文字稿能写出真人水准了，下一课解决更头疼的表格、图表和 PPT</h3>
+          <p>进入第 04 课，看看怎么避免 AI 算错数、画出乱码图和套壳丑 PPT。</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn" href="../../docs/03-handbook.html">打开第 03 课完整讲义 ↗</a>
+          <a class="btn primary" href="../04-excel-chart-ppt/index.html">进入第 04 课 · 表格、图表与 PPT →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>AI入门很简单</strong> · 实践是最好的老师，听一万节课不如自己下个软件过来尝尝咸淡。</p>
+      <p>全部案例均为教学模拟 · 离线可用 · <a href="../02-agent-workflow/index.html">回看第 02 课</a> · <a href="../../index.html">返回课程首页</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      /* 1. AI 味照妖镜 */
+      var MIRROR = {
+        words: {
+          html:
+            '随着智慧物流的蓬勃发展，XX市无人配送车试点<span class="m-word">不是</span>简单的运力补充，<span class="m-word">而是</span>为城市治理<span class="m-word">深度赋能</span>的关键一环。<span class="m-word">不妨先算一笔账</span>——算的<span class="m-word">不是</span>眼前的短期投入账，<span class="m-word">而是</span>长远的“综合治理账”。<span class="m-word">值得注意的是</span>，当前推进仍面临三重挑战：<br><br>' +
+            '· <strong>路权供给层面：</strong>部分路段尚未形成连片通行网络，制约规模化<span class="m-word">商业闭环</span>；<br>' +
+            '· <strong>社区协同层面：</strong>物业闸机对接缺乏统一<span class="m-word">抓手</span>，导致“最后一百米”衔接不畅；<br>' +
+            '· <strong>安全保障层面：</strong>事故定责细则有待进一步完善。<br><br>' +
+            '<span class="m-word">综上所述</span>，唯有政企协同、精准施策，方能<span class="m-word">行稳致远</span>。<span class="m-word">当然，上述研判仅基于当前有限的公开信息与调研样本，受政策动态调整及市场不确定性影响，相关建议不构成任何正式决策依据，具体推进方案务必以主管部门最终审批意见和专业机构评估为准。</span>' +
+            '<div class="mirror-explain"><strong>哪里露馅了：</strong>一上来就“不是……而是……”反转，接着强行“算一笔账”并给普通词打引号，再加上“深度赋能、值得注意的是、商业闭环、抓手、综上所述、行稳致远”，全是典型 AI 口癖，最后还挂了一句“仅供参考、请结合实际评估”的防御性免责尾巴——直接交稿极易翻车。</div>',
+          foot: "红色标记的是大模型最爱用的反转句、算账腔和空洞套词。"
+        },
+        fmt: {
+          html:
+            '<span class="m-fmt">【僵硬总起 + 破折号/引号扎堆】</span>随着智慧物流的蓬勃发展，XX市无人配送车试点不是简单的运力补充，而是为城市治理深度赋能的关键一环。不妨先算一笔账<span class="m-fmt">——</span>算的不是眼前的短期投入账，而是长远的<span class="m-fmt">“综合治理账”</span>。值得注意的是，当前推进仍面临三重挑战：<br><br>' +
+            '<span class="m-fmt">· **加粗小标题：**</span> 路权供给层面：部分路段尚未形成连片通行网络，制约规模化商业闭环；<br>' +
+            '<span class="m-fmt">· **加粗小标题：**</span> 社区协同层面：物业闸机对接缺乏统一抓手，导致<span class="m-fmt">“最后一百米”</span>衔接不畅；<br>' +
+            '<span class="m-fmt">· **加粗小标题：**</span> 安全保障层面：事故定责细则有待进一步完善。<br><br>' +
+            '<span class="m-fmt">【强行升华 + 防御性甩锅结尾】</span>综上所述，唯有政企协同、精准施策，方能行稳致远。当然，上述研判仅基于当前有限的公开信息与调研样本，受政策动态调整及市场不确定性影响，相关建议不构成任何正式决策依据，具体推进方案务必以主管部门最终审批意见和专业机构评估为准。' +
+            '<div class="mirror-explain"><strong>格式上的毛病：</strong>典型的“总起 + 破折号/引号强调 + 硬凑三条加粗子弹点 + 空喊口号结尾”。真实研究报告讲究按轻重缓急用自然段讲透问题，不会每件事都切得像三块方豆腐。</div>',
+          foot: "黄色标记的是大模型最常见的“总—分—总 + 破折号/引号 + 加粗列表”套壳。"
+        },
+        human: {
+          html:
+            '从本轮 14 家社区物业和快递网点的访谈来看，XX市无人配送车要跑通规模化，眼下最卡脖子的是<span class="m-ok">进小区和跑够单量</span>两件事。<br><br>' +
+            '受访的 14 家物业里，有 11 家明确表示不反感无人车进场，但各品牌车企的闸机对接方式不统一，且缺少小区内人车磕碰后的定责参考，物业不敢轻易放行。路权方面，目前示范区只开放了 2 条独立测试线，车辆串不起周边网点，单车日均单量摊不薄运维成本。<br><br>' +
+            '建议下一步先由街道和交警牵头，出台统一的物业闸机白名单和定责模板，再优先打通科技园西线与城南社区两条连片路线。' +
+            '<div class="mirror-explain"><strong>改完后好在哪：</strong>彻底删掉了“不是……而是……”“算账”、空洞升华和文末甩锅免责句，直接拿“14 家里有 11 家”“2 条独立测试线”说事，结尾干脆落到谁来牵头干什么。</div>',
+          foot: "真人写法：不绕弯、不端水、不甩锅，直接拿具体事实和下一步动作说话。"
+        }
+      };
+      function renderMirror(k) {
+        document.querySelectorAll("[data-m]").forEach(function (b) { b.classList.toggle("active", b.dataset.m === k); });
+        document.getElementById("mirrorBody").innerHTML = MIRROR[k].html;
+        document.getElementById("mirrorFoot").textContent = MIRROR[k].foot;
+      }
+      document.querySelectorAll("[data-m]").forEach(function (b) {
+        b.addEventListener("click", function () { renderMirror(b.dataset.m); });
+      });
+      renderMirror("words");
+
+      /* 2. 同窗逐步重演 */
+      document.querySelectorAll("[data-replayable]").forEach(function (win) {
+        var turns = Array.prototype.slice.call(win.querySelectorAll(".turn"));
+        var replayBtn = win.querySelector("[data-replay]");
+        var nextBtn = win.querySelector("[data-next]");
+        var footMsg = win.querySelector("[data-foot-msg]");
+        var shown = turns.length;
+        function sync() {
+          turns.forEach(function (t, i) { t.classList.toggle("hidden", i >= shown); });
+          if (shown < turns.length) {
+            nextBtn.style.display = "inline-block";
+            nextBtn.textContent = "发送第 " + (shown + 1) + " 轮 ▶";
+            footMsg.textContent = "正在同窗逐步演练（当前第 " + shown + " / " + turns.length + " 轮）";
+            replayBtn.textContent = "展开全部";
+          } else {
+            nextBtn.style.display = "none";
+            footMsg.textContent = turns.length + " 轮对话已同窗展示";
+            replayBtn.textContent = "逐步重演 ▶";
+          }
+        }
+        replayBtn.addEventListener("click", function () { shown = shown < turns.length ? turns.length : 1; sync(); });
+        nextBtn.addEventListener("click", function () { if (shown < turns.length) { shown++; sync(); } });
+      });
+
+      /* 3. 自检清单 & 复制 */
+      var cks = document.querySelectorAll(".w-ck");
+      cks.forEach(function (c) {
+        c.addEventListener("change", function () {
+          var n = 0;
+          cks.forEach(function (x) { x.closest(".audit-item").classList.toggle("checked", x.checked); if (x.checked) n++; });
+          var el = document.getElementById("wAuditStat");
+          el.textContent = n === 5 ? "✅ 5 / 5 已过关，可以放心交稿" : "已检查 " + n + " / 5 项";
+          el.style.color = n === 5 ? "#15803d" : "#2563eb";
+        });
+      });
+      document.querySelectorAll("[data-copy]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var txt = document.getElementById(b.dataset.copy).textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () {
+              b.textContent = "已复制 ✔";
+              setTimeout(function () { b.textContent = "复制"; }, 1500);
+            });
+          }
+        });
+      });
+
+      /* 5. 首屏交互词云 */
+      (function () {
+        var stage = document.getElementById("cloudStage");
+        var hint = document.getElementById("cloudHint");
+        if (!stage) return;
+        var defaultHint = "✨ 移动鼠标划过词云 · 点击任意关键词直接跳到对应小节";
+        var terms = [
+          { t: "爱算一笔账", tier: "lg", to: "#what-is-ai", tip: "经济账、时间账、长远账，AI 最爱拽着读者算账 — 点击看 01 节" },
+          { t: "提取旧稿文风", tier: "lg", to: "#extract-style", tip: "把过往满意的定稿喂给 AI 拆解写作习惯 — 点击看 03 节" },
+          { t: "三步写作法", tier: "lg", to: "#write-flow", tip: "定提纲 → 分节填干货 → 专轮去 AI 味 — 点击看 04 节" },
+          { t: "满屏加粗列表", tier: "lg", to: "#what-is-ai", tip: "最容易露馅的格式毛病，能写自然段就别列点 — 点击看 01 节" },
+          { t: "禁用词黑名单", tier: "lg", to: "#polish", tip: "干掉赋能、抓手、闭环、综上所述 — 点击看 05 节" },
+          { t: "不是……而是……", tier: "lg", to: "#what-is-ai", tip: "公认头号 AI 口癖：先立稻草人否定，再甩高级反转 — 点击看 01 节" },
+          { t: "文风存进 AGENTS.md", tier: "md", to: "#extract-style", tip: "写进项目说明书，以后新开对话自动照着写 — 点击看 03 节" },
+          { t: "先给判断再摆事实", tier: "md", to: "#extract-style", tip: "每段第一句说重点，别绕弯子铺垫大背景 — 点击看 03 节" },
+          { t: "润色时锁死数字", tier: "md", to: "#polish", tip: "专门过一遍口吻，但严禁改动已核对数字 — 点击看 05 节" },
+          { t: "概率均值化", tier: "md", to: "#why-ai", tip: "没给约束时模型总挑语料里最常见的安全词 — 点击看 02 节" },
+          { t: "总—分—总套壳", tier: "md", to: "#what-is-ai", tip: "强行凑满三条排比、结尾喊空口号 — 点击看 01 节" },
+          { t: "别一步写完 3000 字", tier: "sm", to: "#write-flow", tip: "一口气生成长文必然注水，分节填料反而更快 — 点击看 04 节" },
+          { t: "只学写法不套旧数", tier: "sm", to: "#extract-style", tip: "喂旧报告时明确告诉 AI 不要混入往年数据 — 点击看 03 节" },
+          { t: "NotebookLM 怎么定位", tier: "sm", to: "#write-flow", tip: "几十篇超长文献速读或听播客时再拿来辅助 — 点击看 04 节" },
+          { t: "防御性免责尾句", tier: "lg", to: "#what-is-ai", tip: "文末“仅供参考、请结合实际评估”千万别带进正式稿 — 点击看 01 / 05 节" },
+          { t: "3 条实用写作指令", tier: "sm", to: "#polish", tip: "直接复制提取文风、分节起草与去 AI 味指令 — 点击看 05 节" }
+        ];
+        var cols = 4, rows = 4, nodes = [];
+        terms.forEach(function (item, idx) {
+          var el = document.createElement("button");
+          el.type = "button"; el.className = "cloud-word tier-" + item.tier; el.textContent = item.t;
+          stage.appendChild(el);
+          var col = idx % cols, row = Math.floor(idx / cols);
+          var baseX = ((col + 0.5) / cols) * 86 + 7 + (((idx * 17) % 7) - 3.5);
+          var baseY = ((row + 0.5) / rows) * 68 + 10 + (((idx * 13) % 7) - 3.5);
+          var depth = item.tier === "lg" ? 1.2 : (item.tier === "md" ? 0.9 : 0.65);
+          el.addEventListener("mouseenter", function () { hint.textContent = item.tip; });
+          el.addEventListener("click", function () { var t = document.querySelector(item.to); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); });
+          nodes.push({ el: el, baseX: baseX, baseY: baseY, x: 0, y: 0, depth: depth, phase: idx * 0.72 });
+        });
+        var mouse = { x: -999, y: -999, nx: 0, ny: 0, inside: false };
+        stage.addEventListener("mousemove", function (e) {
+          var rect = stage.getBoundingClientRect();
+          mouse.x = e.clientX - rect.left; mouse.y = e.clientY - rect.top;
+          mouse.nx = (mouse.x / rect.width - 0.5) * 2; mouse.ny = (mouse.y / rect.height - 0.5) * 2; mouse.inside = true;
+          stage.style.setProperty("--mx", ((mouse.x / rect.width) * 100) + "%");
+          stage.style.setProperty("--my", ((mouse.y / rect.height) * 100) + "%");
+        });
+        stage.addEventListener("mouseleave", function () { mouse.inside = false; mouse.nx = 0; mouse.ny = 0; hint.textContent = defaultHint; });
+        function animate(ts) {
+          var rect = stage.getBoundingClientRect(), t = ts * 0.001;
+          nodes.forEach(function (n) {
+            var homeX = (n.baseX / 100) * rect.width, homeY = (n.baseY / 100) * rect.height;
+            var tx = homeX + Math.sin(t * 0.8 + n.phase) * 6 * n.depth - mouse.nx * 16 * n.depth;
+            var ty = homeY + Math.cos(t * 0.7 + n.phase) * 4.5 * n.depth - mouse.ny * 10 * n.depth;
+            var near = false;
+            if (mouse.inside) {
+              var dx = tx - mouse.x, dy = ty - mouse.y, dist = Math.hypot(dx, dy);
+              if (dist < 130 && dist > 1) { near = true; var p = ((130 - dist) / 130) * 24; tx += (dx / dist) * p; ty += (dy / dist) * p; }
+            }
+            if (n.x === 0 && n.y === 0) { n.x = tx; n.y = ty; }
+            n.x += (tx - n.x) * 0.12; n.y += (ty - n.y) * 0.12;
+            n.el.classList.toggle("near", near);
+            n.el.style.transform = "translate3d(" + (n.x - n.el.offsetWidth / 2) + "px, " + (n.y - n.el.offsetHeight / 2) + "px, 0) scale(" + (near ? 1.07 : 1) + ")";
+          });
+          requestAnimationFrame(animate);
+        }
+        requestAnimationFrame(animate);
+      })();
+    })();
+  </script>
+</body>
+</html>

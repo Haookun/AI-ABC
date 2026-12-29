@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 05 课 · MCP 连接器实战：安全接入业务系统与外部数据 | AI入门很简单</title>
+  <meta name="description" content="教非技术岗位同事看懂并用好 MCP 连接器，通过只读接口安全直连业务台账、知识库与常用工具，告别反复导表和复制粘贴。" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f6f8fc;
+      --ink: #0f172a;
+      --ink-2: #475569;
+      --muted: #64748b;
+      --border: #e5eaf2;
+      --accent: #056cc1;
+      --accent-soft: #eaf4ff;
+      --accent-line: #b4d8f8;
+      --teal: #3a5f00;
+      --teal-dark: #274100;
+      --teal-soft: #edf7d8;
+      --danger: #c5221f;
+      --danger-soft: #fce8e6;
+      --danger-line: #f5b4ae;
+      --amber: #9a5800;
+      --amber-soft: #fef5e2;
+      --amber-line: #f4d082;
+      --ok: #3a5f00;
+      --ok-soft: #edf7d8;
+      --ok-line: #c6e28e;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 78px; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.76; font-size: 15.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font-family: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid rgba(5, 108, 193, 0.35); outline-offset: 2px; border-radius: 6px; }
+
+    .nav-inner {
+      max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 64px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 16.5px; color: var(--ink); text-decoration: none !important; }
+    .brand img { width: 24px; height: 24px; border-radius: 6px; }
+    .nav-right { display: flex; align-items: center; gap: 14px; font-size: 13.8px; }
+    .nav-right a { color: var(--ink-2); font-weight: 600; }
+
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+    /* 首屏与词云 */
+    .hero { padding: 48px 0 42px; }
+    .hero-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .badge { font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+    .badge.teal { background: var(--teal-soft); color: var(--teal-dark); }
+    .hero h1 { font-size: 35px; line-height: 1.24; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.02em; }
+    .hero-sub { font-size: 15.5px; color: var(--ink-2); max-width: 780px; }
+
+    .cloud-stage {
+      position: relative; width: 100%; height: 244px; margin: 22px 0 24px; border-radius: 28px;
+      background: #eef3f8; overflow: hidden; cursor: crosshair;
+    }
+    .cloud-hint {
+      position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+      background: rgba(17, 24, 39, 0.86); color: #f8fafc; padding: 6px 16px; border-radius: 999px;
+      font-size: 12.2px; font-weight: 500; white-space: nowrap; max-width: 92%;
+      overflow: hidden; text-overflow: ellipsis; pointer-events: none; z-index: 5;
+    }
+    .cloud-word {
+      position: absolute; left: 0; top: 0; padding: 6px 14px; border-radius: 999px;
+      background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.06); color: #334155;
+      font-weight: 600; white-space: nowrap; user-select: none; cursor: pointer; will-change: transform;
+      transition: color 0.18s, background 0.18s, box-shadow 0.18s;
+    }
+    .cloud-word.tier-lg { font-size: 14.8px; color: #111827; }
+    .cloud-word.tier-md { font-size: 13.4px; color: #334155; }
+    .cloud-word.tier-sm { font-size: 12px; color: #64748b; opacity: 0.9; }
+    .cloud-word.near { color: #002c52; background: #d8ecff; opacity: 1; z-index: 3; }
+    .cloud-word:hover { color: #fff; background: #056cc1; z-index: 6; }
+
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; border-radius: 999px; font-size: 14px; font-weight: 600; }
+
+    /* 通用章节 */
+    .sec { padding: 64px 0; }
+    .sec.soft { background: var(--bg-soft); }
+    .sec-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+    .sec-tag { font-size: 12.2px; font-weight: 700; color: #002c52; background: #d8ecff; padding: 4px 13px; border-radius: 999px; }
+    .sec-head h2 { font-size: 24px; font-weight: 700; }
+    .sec-head p { font-size: 14px; color: var(--muted); }
+    .lead { font-size: 15px; color: var(--ink-2); margin-bottom: 18px; max-width: 860px; }
+
+    /* 案例与仿真一体化容器 */
+    .case-shell {
+      margin: 18px 0 16px; padding: 14px 16px 16px; border-radius: 24px;
+      background: #eef3f8; border: 1px solid rgba(5, 108, 193, 0.12);
+    }
+    .case-ctx {
+      margin: 0 0 12px; padding: 2px 4px;
+      font-size: 12.8px; color: #3b4758; line-height: 1.65;
+    }
+    .case-ctx strong { color: #056cc1; font-weight: 700; }
+
+    /* 仿真窗口 */
+    .sim-win { background: #fff; border: 1px solid rgba(15, 23, 42, 0.09); border-radius: 22px; overflow: hidden; }
+    .win-bar {
+      min-height: 46px; background: #f6f8fb; border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+      padding: 9px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .win-bar.dark { background: #141c2b; color: #f1f5f9; border-bottom-color: rgba(255, 255, 255, 0.08); }
+    .win-left { display: flex; align-items: center; gap: 10px; }
+    .dots { display: flex; gap: 6px; }
+    .dots i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+    .dots i:nth-child(1) { background: #ef4444; }
+    .dots i:nth-child(2) { background: #f59e0b; }
+    .dots i:nth-child(3) { background: #22c55e; }
+    .win-model { font-size: 12.8px; font-weight: 700; }
+    .win-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .win-btn {
+      font-size: 12.2px; font-weight: 600; padding: 5px 13px; border-radius: 999px;
+      background: #fff; border: 1px solid rgba(15, 23, 42, 0.12); color: #3b4758;
+    }
+    .win-btn.active { background: #056cc1; color: #fff; border-color: transparent; }
+    .win-foot {
+      padding: 10px 20px; border-top: 1px solid rgba(15, 23, 42, 0.06); background: #f6f8fb;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.6px; color: var(--muted);
+    }
+    .next-btn { background: #056cc1; color: #fff; border: none; padding: 6px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 600; display: none; }
+
+    /* 01 对比演示 */
+    .flow-body { padding: 22px 24px; }
+    .flow-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+    .f-step { padding: 14px 16px; border-radius: 14px; background: #f6f8fb; font-size: 13.4px; color: var(--ink-2); line-height: 1.6; }
+    .f-step strong { display: block; color: var(--ink); margin-bottom: 4px; font-size: 14px; }
+    .f-step.good { background: #edf7d8; color: #274100; }
+    .f-step.good strong { color: #274100; }
+    .flow-note { padding: 11px 15px; border-radius: 12px; font-size: 13.2px; }
+    .flow-note.bad { background: var(--danger-soft); color: #7f1d1d; }
+    .flow-note.good { background: var(--ok-soft); color: #274100; }
+
+    /* 02 三件套与只读配置 */
+    .tri-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+    .tri-card { background: #fff; border-radius: 20px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; }
+    .tri-k { font-size: 11.8px; font-weight: 700; color: #056cc1; }
+    .tri-card h3 { font-size: 16.5px; font-weight: 700; }
+    .tri-card p { font-size: 13.6px; color: var(--ink-2); line-height: 1.68; }
+    .code-pane {
+      background: #141c2b; color: #e2e8f0; padding: 18px 22px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.8px; line-height: 1.68; overflow-x: auto;
+    }
+    .code-pane .k { color: #7dd3fc; }
+    .code-pane .s { color: #bef264; }
+    .code-pane .w { color: #fca5a5; font-weight: 700; }
+    .perm-banner { padding: 12px 20px; font-size: 13.2px; line-height: 1.6; }
+    .perm-banner.safe { background: var(--ok-soft); color: #274100; }
+    .perm-banner.risk { background: var(--danger-soft); color: #7f1d1d; }
+
+    /* 03 对话与 MCP Tool Call */
+    .chat-body { padding: 22px 24px; display: flex; flex-direction: column; gap: 18px; }
+    .turn { display: flex; flex-direction: column; gap: 11px; }
+    .turn.hidden { display: none; }
+    .turn-sep { display: flex; align-items: center; gap: 10px; font-size: 11.8px; font-weight: 700; color: var(--muted); }
+    .turn-sep::before, .turn-sep::after { content: ""; flex: 1; height: 1px; background: rgba(15, 23, 42, 0.08); }
+    .turn-sep.good { color: #3a5f00; }
+    .msg { display: flex; gap: 11px; align-items: flex-start; }
+    .msg.user { flex-direction: row-reverse; }
+    .av {
+      width: 30px; height: 30px; border-radius: 999px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;
+    }
+    .msg.user .av { background: #111827; color: #fff; }
+    .msg.ai .av { background: #056cc1; color: #fff; }
+    .bub { max-width: 88%; padding: 13px 17px; border-radius: 18px; font-size: 14.2px; line-height: 1.72; }
+    .msg.user .bub { background: #d8ecff; color: #002c52; border-bottom-right-radius: 4px; }
+    .msg.ai .bub { background: #f6f8fb; color: #111827; border-bottom-left-radius: 4px; }
+    .tool-call {
+      background: #141c2b; color: #e2e8f0; border-radius: 12px; padding: 11px 15px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.2px; line-height: 1.6; margin-bottom: 10px;
+    }
+    .tool-call .k { color: #7dd3fc; } .tool-call .v { color: #bef264; }
+    .mini-tbl { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; background: #fff; }
+    .mini-tbl th, .mini-tbl td { padding: 8px 10px; text-align: left; }
+    .note-strip { margin-left: 41px; padding: 9px 14px; border-radius: 10px; font-size: 12.8px; line-height: 1.6; background: var(--ok-soft); color: #274100; }
+
+    /* 04 四类常用 MCP */
+    .use-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .use-card { background: #fff; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px; }
+    .use-tag { display: inline-block; align-self: flex-start; font-size: 11.8px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #d8ecff; color: #002c52; }
+    .use-card h3 { font-size: 16.5px; font-weight: 700; }
+    .use-card p { font-size: 13.8px; color: var(--ink-2); line-height: 1.68; }
+    .use-ex { margin-top: auto; padding: 9px 12px; border-radius: 10px; background: #f6f8fb; font-size: 12.6px; color: #3b4758; }
+
+    /* 05 自检与模板 */
+    .audit-box { background: #f6f8fb; border-radius: 24px; padding: 22px 26px; margin-bottom: 22px; }
+    .audit-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .audit-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .audit-item {
+      display: flex; gap: 10px; align-items: flex-start; padding: 13px 15px; border-radius: 14px;
+      background: #fff; cursor: pointer; font-size: 13.6px;
+    }
+    .audit-item.checked { background: var(--ok-soft); }
+    .audit-item strong { display: block; color: var(--ink); margin-bottom: 2px; }
+    .audit-item span { font-size: 12.6px; color: var(--ink-2); }
+
+    .tpl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .tpl-card { background: #f6f8fb; border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+    .tpl-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .tpl-head h4 { font-size: 14.8px; }
+    .tpl-text {
+      background: #fff; border-radius: 12px; padding: 13px 15px;
+      font-size: 13px; color: var(--ink-2); line-height: 1.68; white-space: pre-line;
+    }
+
+    .next-box {
+      background: #fff; border-radius: 24px; padding: 26px 30px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    }
+    footer { padding: 38px 0 50px; text-align: center; font-size: 13.5px; color: var(--muted); }
+    footer p { margin-bottom: 5px; }
+
+    @media (max-width: 860px) {
+      .flow-steps, .tri-grid, .use-grid, .audit-list, .tpl-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 27px; }
+      .cloud-stage { height: 220px; }
+      .note-strip { margin-left: 0; }
+      .bub { max-width: 95%; }
+    }
+  </style>
+  <link rel="stylesheet" href="../../assets/google-m3.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../../index.html"><img src="../../favicon.svg" width="24" height="24" alt="" />AI入门很简单</a>
+      <div class="nav-right">
+        <a href="../../index.html">首页</a>
+        <a href="../04-excel-chart-ppt/index.html">第 04 课</a>
+        <a href="../../docs/05-handbook.html">完整讲义 ↗</a>
+        <a class="nav-pill" href="../06-skills-and-automation/index.html">第 06 课 →</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <span class="badge">第 05 课 · 外部数据接入</span>
+        <span class="badge teal">演练案例：《XX市无人配送车规模化应用路径研究及试点示范项目》</span>
+      </div>
+      <h1>MCP 连接器实战：零开发接入高德地图等现成外部工具</h1>
+      <p class="hero-sub">
+        非技术同事用 MCP，根本不需要自己写代码开发接口！高德地图、飞书、在线表格等都已经有现成的官方 MCP 连接器，填个免费密钥就能直接插进桌面工作台。这节课用真实的高德地图官方 MCP 带你走一遍全流程。
+      </p>
+      <div class="cloud-stage" id="cloudStage" aria-label="交互式关键词云图">
+        <div class="cloud-hint" id="cloudHint">✨ 移动鼠标划过词云 · 点击任意关键词直接跳到对应小节</div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn primary" href="#why-mcp">先看接上 MCP 省了多少事 ↓</a>
+        <a class="btn" href="../04-excel-chart-ppt/index.html">← 回看第 04 课</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 01. 为什么需要 MCP ==================== -->
+  <section class="sec" id="why-mcp">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">01 / 告别导表复制</span>
+        <h2>为什么需要 MCP？把“人工搬运数据”变成“直接发问取数”</h2>
+        <p>MCP 就像 AI 界的 USB-C 统一接口，接一次就能在桌面工作台里随时查</p>
+      </div>
+
+      <p class="lead">
+        平时做课题调研，经常要查地图距离、周边网点、天气或在线文档。靠人工打开网页逐个搜、截图、手抄进 Excel，不仅耗时，主任一追问换个点位还得重搜一遍。挂上现成的官方 MCP 连接器（比如高德地图官方 MCP）后，AI 能直接调用真实接口把准确数据拉回来。
+      </p>
+
+      <div class="case-shell">
+        <div class="case-ctx">
+          <strong>案例代入（《XX市无人配送车试点》）：</strong>周五上午 9:30，主任临时要看城南片区 5 个备选小区到顺丰城南网点的非机动车道距离与耗时，顺便查明天有没有雨影响路测，10:00 就要开碰头会。点下方切换，看人工查地图和接上现成高德 MCP 的差别：
+        </div>
+        <div class="sim-win">
+          <div class="win-bar dark">
+            <div class="win-left">
+              <div class="dots"><i></i><i></i><i></i></div>
+              <span class="win-model">同一份路线测算任务 · 手动查地图抄表 vs. 高德地图官方 MCP</span>
+            </div>
+            <div class="win-right">
+              <button class="win-btn" id="btnFlowOld">❌ 手动打开地图逐个查（约 30 分钟）</button>
+              <button class="win-btn active" id="btnFlowMcp">✅ 挂载高德官方 MCP（约 30 秒）</button>
+            </div>
+          </div>
+          <div class="flow-body" id="flowBody"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 02. MCP 三件套与只读原则 ==================== -->
+  <section class="sec soft" id="mcp-basics">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">02 / 听懂结构与边界</span>
+        <h2>非技术同事只要记住两件事：MCP 三件套 + “只读优先”</h2>
+        <p>配置通常由 IT 或管理员一次配好，但你自己必须懂权限边界在哪</p>
+      </div>
+
+      <div class="tri-grid">
+        <div class="tri-card">
+          <span class="tri-k">能力 01 · Tools（现成工具）</span>
+          <h3>官方已经封装好的查询动作</h3>
+          <p>以高德地图官方 MCP 为例，直接自带 <code>maps_bicycling</code>（骑行/非机动车道规划）、<code>maps_around_search</code>（周边搜）和 <code>maps_weather</code>（查天气），AI 听懂中文会自动调用。</p>
+        </div>
+        <div class="tri-card">
+          <span class="tri-k">能力 02 · 零开发即插即用</span>
+          <h3>复制几行官方配置就能上线</h3>
+          <p>高德开放平台、飞书、在线表格等都提供现成官方 MCP。去高德开放平台申请一个免费“Web 服务”API Key，填进桌面工作台的 MCP 设置里，1 分钟就能用，完全不用自己开发。</p>
+        </div>
+        <div class="tri-card">
+          <span class="tri-k">能力 03 · 权限与密钥边界</span>
+          <h3>只读优先、Key 不外泄</h3>
+          <p>地图、天气、网页抓取这类官方 MCP 天生是只读的；如果以后接邮箱、飞书或在线表格，务必先只开“读取/搜索”，把“修改/发送”关掉或设为弹窗确认。</p>
+        </div>
+      </div>
+
+      <div class="case-shell">
+        <div class="case-ctx">
+          <strong>真实可用配置预览（高德开放平台官方 MCP）：</strong>在高德开放平台申请免费“Web 服务”Key 后，把下面这几行官方配置粘贴进桌面工作台（WorkBuddy / Cursor / TRAE 等）的 MCP 设置即可生效。点击右上角对比“安全写法”和“常见踩坑写法”：
+        </div>
+        <div class="sim-win">
+          <div class="win-bar dark">
+            <div class="win-left">
+              <div class="dots"><i></i><i></i><i></i></div>
+              <span class="win-model">mcp_config.json · 高德地图官方 MCP（amap-maps）</span>
+            </div>
+            <div class="win-right">
+              <button class="win-btn active" id="btnPermSafe">✅ 官方只读 + 环境变量（推荐）</button>
+              <button class="win-btn" id="btnPermRisk">⚠️ 明文泄密 + 滥开写入（踩坑）</button>
+            </div>
+          </div>
+          <div class="code-pane" id="permCode"></div>
+          <div class="perm-banner safe" id="permBanner"></div>
+        </div>
+        <div style="margin-top:12px;padding:11px 15px;border-radius:14px;background:#fff;border:1px solid rgba(5,108,193,0.16);font-size:13px;color:#334155;line-height:1.65;">
+          <strong style="color:#056cc1;">💡 办公电脑没装 Node.js，报 <code>npx: command not found</code> 怎么办？</strong><br>
+          不用折腾装开发环境！高德开放平台同时提供<strong>免安装的云端远程 MCP（Streamable HTTP）</strong>接入方式：在支持远程 MCP 的桌面工作台里选择“远程 / HTTP”类型，直接填入高德官方文档里的官方接入地址并附上自己的免费 Web 服务 Key 即可立刻使用。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 03. 实战演练：MCP + 本地文档联合分析 ==================== -->
+  <section class="sec" id="mcp-live">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">03 / 真实对话演练</span>
+        <h2>真正厉害的地方：把“高德实时路况距离”和“本地访谈文档”放一起算</h2>
+        <p>单查地图只是省了手动搜索，和本地物业访谈纪要联动才能直接出选址判断</p>
+      </div>
+
+      <div class="case-shell">
+        <div class="case-ctx">
+          <strong>案例代入（《XX市无人配送车试点》）：</strong>桌面工作台已同时挂载①现成的高德地图官方 MCP（<code>amap-maps</code>）与②本地项目目录 <code>02_内部调研与访谈/城南片区物业访谈摘要.txt</code>。下面看同事 2 轮对话直接拿到碰头会选线建议：
+        </div>
+        <div class="sim-win" data-replayable>
+          <div class="win-bar">
+            <div class="win-left">
+              <div class="dots"><i></i><i></i><i></i></div>
+              <span class="win-model">桌面工作台 · 高德官方 MCP 实时测距 + 本地访谈交叉比对（同窗 2 轮）</span>
+            </div>
+            <div class="win-right">
+              <button class="win-btn" data-replay>逐步重演 ▶</button>
+            </div>
+          </div>
+          <div class="chat-body">
+            <div class="turn">
+              <div class="turn-sep good">第 1 轮 · 调高德 MCP 批量测算非机动车道里程与明日天气</div>
+              <div class="msg user"><div class="av">我</div><div class="bub">用高德地图 MCP 查一下顺丰城南网点分别到翠湖花园、阳光新城、城南雅苑 3 个小区的骑行路线距离和耗时（模拟无人配送车走非机动车道），顺便查一下明天 XX 市城南片区有没有雨。</div></div>
+              <div class="msg ai">
+                <div class="av">AI</div>
+                <div class="bub">
+                  <div class="tool-call">
+                    <span class="k">MCP Call [amap-maps]:</span> maps_geo() → maps_bicycling(3 routes) + maps_weather(city=<span class="v">"XX市"</span>)<br>
+                    <span class="k">Response:</span> <span class="v">200 OK · 返回 3 条非机动车道实测里程与明日天气预报</span>
+                  </div>
+                  已按骑行路径（自动避开天桥与禁行路段）批量测算完成，明日城南片区<strong>小雨转阴（19–25℃）</strong>，路测需注意雨天激光雷达误检：
+                  <table class="mini-tbl">
+                    <thead><tr><th>备选小区</th><th>距顺丰城南网点（骑行）</th><th>单程预计耗时</th><th>沿途特点</th></tr></thead>
+                    <tbody>
+                      <tr><td>翠湖花园西门</td><td><strong>1.6 km</strong></td><td>8 分钟</td><td>全程有独立非机动车道，仅 2 个红绿灯</td></tr>
+                      <tr><td>城南雅苑南门</td><td><strong>2.1 km</strong></td><td>11 分钟</td><td>主干道平缓，南门外有 30 米临时停靠区</td></tr>
+                      <tr><td>阳光新城东门</td><td><strong>3.4 km</strong></td><td>18 分钟</td><td>需绕行施工路段，单程耗时偏长</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="turn">
+              <div class="turn-sep good">第 2 轮 · 结合本地《城南片区物业访谈摘要.txt》直接出优先落地建议</div>
+              <div class="msg user"><div class="av">我</div><div class="bub">把上面高德算出来的距离，和本地 <code>02_内部调研与访谈/城南片区物业访谈摘要.txt</code> 里的物业放行态度对照一下，挑出最适合先串成连片试点的 2 个小区，写一段 150 字以内的碰头会口播要点。</div></div>
+              <div class="msg ai">
+                <div class="av">AI</div>
+                <div class="bub">
+                  <div class="tool-call">
+                    <span class="k">Local Read:</span> 02_内部调研与访谈/城南片区物业访谈摘要.txt（已匹配 3 家小区访谈原话）
+                  </div>
+                  <strong>碰头会口播要点：</strong>结合高德实测距离和前期物业访谈，建议优先把<strong>翠湖花园（1.6 km）</strong>和<strong>城南雅苑（2.1 km）</strong>串成城南首批连片线——两家物业原则上均不反对进场，且单程都在 11 分钟内，利于把单车日均单量从 135 单拉过 185 单盈亏线；眼下只需先统一两家小区的闸机白名单模块。另提醒明天有小雨，现场路测建议避开早高峰。
+                </div>
+              </div>
+              <div class="note-strip"><strong>实操价值：</strong>零代码挂上现成的高德地图官方 MCP，1 分钟就把“真实地图里程 + 天气 + 本地访谈原话”扣成了直接能向主任汇报的选线结论。</div>
+            </div>
+          </div>
+          <div class="win-foot">
+            <span data-foot-msg>2 轮对话已同窗展示</span>
+            <button class="next-btn" data-next>发送下一轮 ▶</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 04. 非技术岗位最实用的 4 类 MCP ==================== -->
+  <section class="sec soft" id="mcp-usecases">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">04 / 常见应用场景</span>
+        <h2>除了高德地图，非技术岗位平时还能接哪 4 类 MCP？</h2>
+        <p>不用自己写代码，选现成官方或单位 IT 配好的只读连接器直接挂上就能用</p>
+      </div>
+
+      <div class="use-grid">
+        <div class="use-card">
+          <span class="use-tag">场景 01 · 协同办公</span>
+          <h3>企业微信 / 飞书 / 邮箱（只读检索）</h3>
+          <p>项目群里翻聊天记录、找上周审批回复最费劲。挂上只读连接器后，直接问“查一下上个月关于无人车保险费率的最终确认邮件是谁回的”，秒出原件时间与正文。</p>
+          <div class="use-ex"><strong>安全提醒：</strong>先只开“读取/搜索”，把“发送邮件/发群消息”设为必须弹窗人工确认。</div>
+        </div>
+        <div class="use-card">
+          <span class="use-tag">场景 02 · 业务台账</span>
+          <h3>多维表格 / 业务监控库（只读查询）</h3>
+          <p>无论是车队运营台账、项目进度表还是行政资产表，接上只读 MCP 后随时能按企业、按日期做交叉汇总，再也不用每周找同事挨家催表再手动合并。</p>
+          <div class="use-ex"><strong>安全提醒：</strong>使用专用只读查询账号，禁止对源表执行更新或删行操作。</div>
+        </div>
+        <div class="use-card">
+          <span class="use-tag">场景 03 · 地图与区位</span>
+          <h3>高德 / 百度地图 MCP</h3>
+          <p>做物流、选址或试点路线调研时，直接让 AI 查某片区 3 公里内有多少快递网点、社区出入口与主干道距离，顺手生成网点距离清单表格。</p>
+          <div class="use-ex"><strong>案例用法：</strong>排查《XX市无人配送示范区》科技园片区 5 个快递站点到周边小区的非机动车道里程。</div>
+        </div>
+        <div class="use-card">
+          <span class="use-tag">场景 04 · 政策与资讯</span>
+          <h3>网页抓取与内部知识库 MCP</h3>
+          <p>直接抓取指定政府网站或行业协会官网的最新通告原文（避免普通搜索只看摘要漏掉附件），再和单位历史归档知识库做条款差异对照。</p>
+          <div class="use-ex"><strong>案例用法：</strong>自动对比北京、深圳、苏州三地最新无人配送编码细则，抽出差异表。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 05. 安全核对与常用指令 ==================== -->
+  <section class="sec" id="mcp-check">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">05 / 安全把关与指令</span>
+        <h2>挂载新 MCP 前的 4 项安全核对 + 3 条常用查数指令</h2>
+        <p>把权限关在笼子里，再用自然语言放心取数</p>
+      </div>
+
+      <div class="audit-box">
+        <div class="audit-top">
+          <div>
+            <h3 style="font-size:17px;">启用任何外部连接器前，先勾清这 4 项</h3>
+            <p style="font-size:13px;color:#64748b;">守住这 4 条底线，外部接入既顺手又不会闯祸</p>
+          </div>
+          <span id="mAuditStat" style="font-size:13.5px;font-weight:800;color:#056cc1;">已核对 0 / 4 项</span>
+        </div>
+        <div class="audit-list">
+          <label class="audit-item"><input type="checkbox" class="m-ck" /><div><strong>1. 确认配的是“只读账号”</strong><span>能查、能算、能汇总，但物理上没有修改或删除源数据的权限。</span></div></label>
+          <label class="audit-item"><input type="checkbox" class="m-ck" /><div><strong>2. 确认只开放当前需要的表或目录</strong><span>只挂本课题相关的试点运行表，不把财务、人事或全公司库一口气全挂进来。</span></div></label>
+          <label class="audit-item"><input type="checkbox" class="m-ck" /><div><strong>3. 查回来的关键总数人工抽核 1 次</strong><span>第一次用新连接器时，拿返回的总单量或行数去原后台对一眼，确认口径没歪。</span></div></label>
+          <label class="audit-item"><input type="checkbox" class="m-ck" /><div><strong>4. 涉及个人隐私字段先在接口层脱敏</strong><span>手机号、身份证号、具体合同底价不在 MCP 返回字段里暴露。</span></div></label>
+        </div>
+      </div>
+
+      <div class="tpl-grid">
+        <div class="tpl-card">
+          <div class="tpl-head"><h4>① 先摸清连接器里有什么</h4><button class="win-btn" data-copy="mt1">复制</button></div>
+          <div class="tpl-text" id="mt1">请先检查当前已挂载的【连接器名称】有哪些只读工具和字段字典（不要执行任何写入操作），用大白话告诉我：
+1. 我能用它查哪几类数据？
+2. 查询时通常需要我提供哪些筛选条件（如起止日期、线路编号）？</div>
+        </div>
+        <div class="tpl-card">
+          <div class="tpl-head"><h4>② 用高德 MCP 批量测距建表</h4><button class="win-btn" data-copy="mt2">复制</button></div>
+          <div class="tpl-text" id="mt2">请调用高德地图 MCP（amap-maps）的骑行路径规划工具，批量测算【起点网点地址】到以下【5 个备选小区】的实际距离与预计耗时：
+1. 按距离从近到远排成表格；
+2. 顺便查一下未来 3 天当地天气，标出是否有雨雪影响外业调研或路测。</div>
+        </div>
+        <div class="tpl-card">
+          <div class="tpl-head"><h4>③ 高德数据 + 本地访谈联合分析</h4><button class="win-btn" data-copy="mt3">复制</button></div>
+          <div class="tpl-text" id="mt3">请把刚才通过高德 MCP 查到的距离、耗时和天气结果，和本地文件夹【02_内部调研与访谈/】里的访谈纪要交叉对照：
+1. 找出距离近且物业配合度高、可优先落地的具体点位，以及存在硬障碍（如限高、门禁不统一）的点位；
+2. 整理成一段 200 字以内的碰头会口播要点，每条结论标明地图查询结果与访谈出处文件名。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec soft">
+    <div class="wrap">
+      <div class="next-box">
+        <div>
+          <h3>外部数据接顺了，最后一课把所有常用套路打包成团队 Skill 和每周定时周报</h3>
+          <p>进入第 06 课，看懂怎么把成熟工作流变成全员复用的技能包与带护栏的自动化。</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn" href="../../docs/05-handbook.html">打开第 05 课完整讲义 ↗</a>
+          <a class="btn primary" href="../06-skills-and-automation/index.html">进入第 06 课 · Skill 技能包与定时自动化 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>AI入门很简单</strong> · 实践是最好的老师，听一万节课不如自己下个软件过来尝尝咸淡。</p>
+      <p>全部案例与接口调用均为教学模拟 · 离线可用 · <a href="../../index.html">返回课程首页</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      /* 1. 传统导表 vs MCP 对比 */
+      function renderFlow(mcp) {
+        document.getElementById("btnFlowMcp").classList.toggle("active", mcp);
+        document.getElementById("btnFlowOld").classList.toggle("active", !mcp);
+        var box = document.getElementById("flowBody");
+        if (!mcp) {
+          box.innerHTML =
+            '<div class="flow-steps">' +
+              '<div class="f-step"><strong>1. 打开地图网页逐个搜路线</strong>输入网点和小区名，切到骑行模式，5 个小区来回搜 5 遍，再单独查一遍天气。</div>' +
+              '<div class="f-step"><strong>2. 手动把公里数抄进 Excel</strong>一边切窗口一边手抄里程和耗时，很容易看串行，还要自己核对本地访谈表。</div>' +
+              '<div class="f-step"><strong>3. 主任追问一句又得重头搜</strong>开会时主任问“那周边 2 公里内还有哪些大盘？”，只能散会后再重查。</div>' +
+            '</div>' +
+            '<div class="flow-note bad"><strong>痛点：</strong>大量时间耗在切网页、抄数字、人工对照上，临时改个起点就得全盘重来。</div>';
+        } else {
+          box.innerHTML =
+            '<div class="flow-steps">' +
+              '<div class="f-step good"><strong>1. 1 分钟挂上现成高德官方 MCP</strong>去高德开放平台领免费 Key，填进工作台配置即可，零代码、不用自己开发接口。</div>' +
+              '<div class="f-step good"><strong>2. 一句中文批量算完 5 条线 + 天气</strong>AI 自动调用官方骑行规划与天气接口，30 秒吐出排好序的距离对照表。</div>' +
+              '<div class="f-step good"><strong>3. 顺手联动本地访谈出选线建议</strong>追问一句就能和本地物业访谈摘要交叉比对，当场给出碰头会口播要点。</div>' +
+            '</div>' +
+            '<div class="flow-note good"><strong>核心变化：</strong>用的是官方现成连接器，不用写一行代码，直接把实时地图能力和本地调研文档打通。</div>';
+        }
+      }
+      document.getElementById("btnFlowOld").addEventListener("click", function () { renderFlow(false); });
+      document.getElementById("btnFlowMcp").addEventListener("click", function () { renderFlow(true); });
+      renderFlow(true);
+
+      /* 2. 只读 vs 写入配置对比 */
+      function renderPerm(safe) {
+        document.getElementById("btnPermSafe").classList.toggle("active", safe);
+        document.getElementById("btnPermRisk").classList.toggle("active", !safe);
+        var code = document.getElementById("permCode");
+        var banner = document.getElementById("permBanner");
+        if (safe) {
+          code.innerHTML =
+            '{\n' +
+            '  <span class="k">"mcpServers"</span>: {\n' +
+            '    <span class="k">"amap-maps"</span>: {\n' +
+            '      <span class="k">"command"</span>: <span class="s">"npx"</span>,\n' +
+            '      <span class="k">"args"</span>: [<span class="s">"-y"</span>, <span class="s">"@amap/amap-maps-mcp-server"</span>],\n' +
+            '      <span class="k">"env"</span>: { <span class="k">"AMAP_MAPS_API_KEY"</span>: <span class="s">"${AMAP_MAPS_API_KEY}"</span> }\n' +
+            '    }\n' +
+            '  }\n' +
+            '}';
+          banner.className = "perm-banner safe";
+          banner.innerHTML = "<strong>✅ 真实可用、安全省心：</strong>直接调用高德开放平台现成官方 MCP（也支持高德官网提供的在线流式地址），全程纯只读查询（查地址、骑行路线、周边 POI、天气），密钥走环境变量不写死明文，零开发成本。";
+        } else {
+          code.innerHTML =
+            '{\n' +
+            '  <span class="k">"mcpServers"</span>: {\n' +
+            '    <span class="k">"amap-maps"</span>: { <span class="k">"env"</span>: { <span class="k">"AMAP_MAPS_API_KEY"</span>: <span class="w">"9f8a7c6d明文密钥直接发群里"</span> } },\n' +
+            '    <span class="k">"company_mail_all"</span>: { <span class="k">"accessMode"</span>: <span class="w">"read_write_send_no_confirm"</span> }\n' +
+            '  }\n' +
+            '}';
+          banner.className = "perm-banner risk";
+          banner.innerHTML = "<strong>⚠️ 常见两大踩坑：</strong>① 把明文 API Key 写死在配置文件里随手转发或上传 GitHub，导致额度被盗刷；② 挂载邮箱/表格等连接器时顺手开了无确认写入或群发权限。";
+        }
+      }
+      document.getElementById("btnPermSafe").addEventListener("click", function () { renderPerm(true); });
+      document.getElementById("btnPermRisk").addEventListener("click", function () { renderPerm(false); });
+      renderPerm(true);
+
+      /* 3. 同窗逐步重演 */
+      document.querySelectorAll("[data-replayable]").forEach(function (win) {
+        var turns = Array.prototype.slice.call(win.querySelectorAll(".turn"));
+        var replayBtn = win.querySelector("[data-replay]");
+        var nextBtn = win.querySelector("[data-next]");
+        var footMsg = win.querySelector("[data-foot-msg]");
+        var shown = turns.length;
+        function sync() {
+          turns.forEach(function (t, i) { t.classList.toggle("hidden", i >= shown); });
+          if (shown < turns.length) {
+            nextBtn.style.display = "inline-block";
+            nextBtn.textContent = "发送第 " + (shown + 1) + " 轮 ▶";
+            footMsg.textContent = "正在同窗逐步演练（当前第 " + shown + " / " + turns.length + " 轮）";
+            replayBtn.textContent = "展开全部";
+          } else {
+            nextBtn.style.display = "none";
+            footMsg.textContent = turns.length + " 轮对话已同窗展示";
+            replayBtn.textContent = "逐步重演 ▶";
+          }
+        }
+        replayBtn.addEventListener("click", function () { shown = shown < turns.length ? turns.length : 1; sync(); });
+        nextBtn.addEventListener("click", function () { if (shown < turns.length) { shown++; sync(); } });
+      });
+
+      /* 4. 自检 & 复制 */
+      var cks = document.querySelectorAll(".m-ck");
+      cks.forEach(function (c) {
+        c.addEventListener("change", function () {
+          var n = 0;
+          cks.forEach(function (x) { x.closest(".audit-item").classList.toggle("checked", x.checked); if (x.checked) n++; });
+          var el = document.getElementById("mAuditStat");
+          el.textContent = n === 4 ? "✅ 4 / 4 已核清，可放心启用连接器" : "已核对 " + n + " / 4 项";
+          el.style.color = n === 4 ? "#3a5f00" : "#056cc1";
+        });
+      });
+      document.querySelectorAll("[data-copy]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var txt = document.getElementById(b.dataset.copy).textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () {
+              b.textContent = "已复制 ✔";
+              setTimeout(function () { b.textContent = "复制"; }, 1500);
+            });
+          }
+        });
+      });
+
+      /* 5. 首屏交互词云 */
+      (function () {
+        var stage = document.getElementById("cloudStage");
+        var hint = document.getElementById("cloudHint");
+        if (!stage) return;
+        var defaultHint = "✨ 移动鼠标划过词云 · 点击任意关键词直接跳到对应小节";
+        var terms = [
+          { t: "MCP 统一接口", tier: "lg", to: "#why-mcp", tip: "AI 界的 USB-C，接一次就能随时查外部系统 — 点击看 01 节" },
+          { t: "只读优先原则", tier: "lg", to: "#mcp-basics", tip: "日常查数只开 Read-Only，物理杜绝误删源表 — 点击看 02 节" },
+          { t: "零开发现成连接器", tier: "lg", to: "#why-mcp", tip: "不用自己写接口，填个官方 Key 1 分钟就能用 — 点击看 01 节" },
+          { t: "地图 + 访谈联动", tier: "lg", to: "#mcp-live", tip: "把高德实测距离和本地物业访谈摘要放一起做选址判断 — 点击看 03 节" },
+          { t: "Tools / Resources", tier: "lg", to: "#mcp-basics", tip: "MCP 暴露给 AI 的查询工具与只读数据字典 — 点击看 02 节" },
+          { t: "字段脱敏掩码", tier: "lg", to: "#mcp-check", tip: "在接口层屏蔽手机号和涉密字段更稳妥 — 点击看 05 节" },
+          { t: "高德地图官方 MCP", tier: "lg", to: "#mcp-live", tip: "零开发直接挂载官方现成 MCP，批量测距查周边 — 点击看 03 节" },
+          { t: "mcp_config.json", tier: "md", to: "#mcp-basics", tip: "看看真实只读连接器配置长什么样 — 点击看 02 节" },
+          { t: "企微 / 飞书检索", tier: "md", to: "#mcp-usecases", tip: "快速找回历史群决议与邮件审批口径 — 点击看 04 节" },
+          { t: "地图选址与测距", tier: "md", to: "#mcp-usecases", tip: "接地图 MCP 排查示范区网点与社区距离 — 点击看 04 节" },
+          { t: "网页政策抓取", tier: "md", to: "#mcp-usecases", tip: "直接读各地交通局官网通告原文做条款对比 — 点击看 04 节" },
+          { t: "首次查数要抽核", tier: "sm", to: "#mcp-check", tip: "拿返回总条数回原后台对一眼确认口径一致 — 点击看 05 节" },
+          { t: "单库最小授权", tier: "sm", to: "#mcp-check", tip: "只挂本课题需要的表，不挂财务和人事库 — 点击看 05 节" },
+          { t: "3 条实用查数指令", tier: "sm", to: "#mcp-check", tip: "直接复制摸底、定口径查数和交叉分析指令 — 点击看 05 节" },
+          { t: "源库零修改", tier: "sm", to: "#mcp-live", tip: "只读模式下所有查询都不会改坏原业务数据 — 点击看 03 节" },
+          { t: "200 OK 返回日志", tier: "sm", to: "#mcp-live", tip: "每次工具调用都有清晰日志，查了哪几天一目了然 — 点击看 03 节" }
+        ];
+        var cols = 4, rows = 4, nodes = [];
+        terms.forEach(function (item, idx) {
+          var el = document.createElement("button");
+          el.type = "button"; el.className = "cloud-word tier-" + item.tier; el.textContent = item.t;
+          stage.appendChild(el);
+          var col = idx % cols, row = Math.floor(idx / cols);
+          var baseX = ((col + 0.5) / cols) * 86 + 7 + (((idx * 17) % 7) - 3.5);
+          var baseY = ((row + 0.5) / rows) * 68 + 10 + (((idx * 13) % 7) - 3.5);
+          var depth = item.tier === "lg" ? 1.2 : (item.tier === "md" ? 0.9 : 0.65);
+          el.addEventListener("mouseenter", function () { hint.textContent = item.tip; });
+          el.addEventListener("click", function () { var t = document.querySelector(item.to); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); });
+          nodes.push({ el: el, baseX: baseX, baseY: baseY, x: 0, y: 0, depth: depth, phase: idx * 0.72 });
+        });
+        var mouse = { x: -999, y: -999, nx: 0, ny: 0, inside: false };
+        stage.addEventListener("mousemove", function (e) {
+          var rect = stage.getBoundingClientRect();
+          mouse.x = e.clientX - rect.left; mouse.y = e.clientY - rect.top;
+          mouse.nx = (mouse.x / rect.width - 0.5) * 2; mouse.ny = (mouse.y / rect.height - 0.5) * 2; mouse.inside = true;
+        });
+        stage.addEventListener("mouseleave", function () { mouse.inside = false; mouse.nx = 0; mouse.ny = 0; hint.textContent = defaultHint; });
+        function animate(ts) {
+          var rect = stage.getBoundingClientRect(), t = ts * 0.001;
+          nodes.forEach(function (n) {
+            var homeX = (n.baseX / 100) * rect.width, homeY = (n.baseY / 100) * rect.height;
+            var tx = homeX + Math.sin(t * 0.8 + n.phase) * 6 * n.depth - mouse.nx * 16 * n.depth;
+            var ty = homeY + Math.cos(t * 0.7 + n.phase) * 4.5 * n.depth - mouse.ny * 10 * n.depth;
+            var near = false;
+            if (mouse.inside) {
+              var dx = tx - mouse.x, dy = ty - mouse.y, dist = Math.hypot(dx, dy);
+              if (dist < 130 && dist > 1) { near = true; var p = ((130 - dist) / 130) * 24; tx += (dx / dist) * p; ty += (dy / dist) * p; }
+            }
+            if (n.x === 0 && n.y === 0) { n.x = tx; n.y = ty; }
+            n.x += (tx - n.x) * 0.12; n.y += (ty - n.y) * 0.12;
+            n.el.classList.toggle("near", near);
+            n.el.style.transform = "translate3d(" + (n.x - n.el.offsetWidth / 2) + "px, " + (n.y - n.el.offsetHeight / 2) + "px, 0) scale(" + (near ? 1.07 : 1) + ")";
+          });
+          requestAnimationFrame(animate);
+        }
+        requestAnimationFrame(animate);
+      })();
+    })();
+  </script>
+</body>
+</html>

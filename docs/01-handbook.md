@@ -1,234 +1,241 @@
-# AI 工具入门第一课：完整参考讲义（专业深化与行业实战版）
+# 《AI入门很简单》第 01 课完整参考讲义
 
-- **配套交互展示页**：[AI工具入门第一课_产品展示页.html](./AI工具入门第一课_产品展示页.html)（培训投屏首选）
-- **配套网页版讲义**：[AI工具入门第一课_网页手册.html](./AI工具入门第一课_网页手册.html)（浏览器直接阅读与演示）
-- **适用对象**：全体非计算机专业同事（行业研究、项目管理、行政、运营等岗位）
-- **理论与工程参考**：本讲义在保持通俗易懂的前提下，系统吸收了 O'Reilly 经典著作 Chip Huyen《[AI Engineering](https://www.oreilly.com/library/view/ai-engineering/9781098166298/)》、Anthropic 官方工程指南《[Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)》与《[Effective Harnesses for Long-Running Agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)》、OpenAI《[A Practical Guide to Building AI Agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/)》与《[Harness Engineering](https://openai.com/index/harness-engineering/)》，以及 [Model Context Protocol (MCP) 官方规范](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro)。
+**课程主题**：按时间线看懂 AI 的 10 个核心概念、代表工具与实战边界  
+**适用对象**：全体非计算机专业同事（行业研究、项目管理、行政、运营等岗位）  
+**配套入口**：[进入第 01 课交互展示页](../lessons/01-ai-basics/index.html) · [返回课程官网首页](../index.html)  
+**背景事例说明**：本讲义以虚构的 **《XX市无人配送车规模化应用路径研究及试点示范项目》** 作为教学演练案例（不对应任何真实机构或项目），方便把抽象概念落到具体工作场景中。
 
 ---
 
-## 一、AI 核心名词全景树
+## 一、顺着 2022–2026 时间线，看清 10 个核心名词的来龙去脉
 
-所有令人眼花缭乱的 AI 新词，本质上都围绕 **LLM（基础大模型）** 逐层演化。每一个概念都不是凭空制造的技术黑话，而是为了解决上一步在真实工作中遇到的具体瓶颈：
+过去几年冒出的所有 AI 新词，并不是工程师为了制造门槛发明的黑话，而是**为了解决上一阶段在真实办公中碰到的具体卡点**，按时间一步步演化出来的：
 
 ```text
-LLM（大语言模型：AI 的“大脑”）
-├── Token（词元：最小处理单位 / Token ID / 额度与成本刻度）
-├── Prompt（输入指令：Prompt Engineering 提示词工程）
-│   ├── System Prompt（系统提示词：角色设定 / 口径规范 / 行为红线）
-│   └── User Prompt（用户提示词：本次具体研究任务与格式约束）
-├── Deep Thinking / Reasoning（深度思考：先在草稿纸推演因果，再输出结论）
-├── Context（本次上下文：多轮对话 + 手动上传的参考文献/PPT）
-├── Context Window（上下文窗口：单次“会议桌”容量，2026 主流 200K–1M）
-│   └── Memory（长期记忆：压缩提炼后可跨对话保留的研究偏好）
-├── Web Search（联网搜索：突破知识截止日期，实时抓取公开网络数据）
-├── RAG / 知识库（检索增强生成：外挂机构内部历年调研报告书架）
-│
-├── Tool（外部工具能力：让 AI 从“只动嘴”变成“能动手”）
-│   ├── Function Calling（函数调用：模型按约定结构发出工具调用指令）
-│   ├── MCP（Model Context Protocol：USB-C 统一接入标准，如 ev-diagnosis-mcp）
-│   └── CLI（命令行界面：后台批量处理本地文件、清洗数据与运行脚本）
-│
-└── Agent（智能体：Model 大脑 + Tools 工具 + Instructions 规则 + 循环执行）
-    ├── Workflows vs. Agents（固定流程工作流 vs. 开放式自主智能体）
-    ├── Agent Skill（领域技能包：可复用 SOP 书 + 三层渐进式按需加载）
-    ├── Harness（驾驭工程 / 马具：目录权限、高危拦截护栏、自动验收与自修）
-    └── Automation（定时自动化任务：每周定时产出待审行业监测周报）
+2022.11 起 · 第一阶段：通用对话起步（从“能聊天”到“会提问”）
+├── 01. LLM（大语言模型）与 Token（词元）      → 代表产品：ChatGPT、文心一言、通义千问
+└── 02. Prompt（提示词）与 Prompt Engineering  → 两层结构：System Prompt + User Prompt
+
+2023–2024 · 第二阶段：长文本与实时联网（解决“装不下”和“太陈旧”）
+├── 03. Context、Context Window、对话压缩与 Memory → 代表产品：Kimi、Claude、Gemini（1M）
+└── 04. Web Search（联网搜索）                 → 代表产品：Perplexity、ChatGPT Search、豆包
+
+2024 下半年–2025 初 · 第三阶段：慢思考与专属书架（解决“算不深”和“查不到内部资料”）
+├── 05. Deep Thinking / Reasoning（深度思考）  → 代表产品：DeepSeek-R1、OpenAI o1/o3、Gemini Thinking
+└── 06. RAG（检索增强生成 / 机构内部知识库）   → 代表产品：NotebookLM、腾讯 ima、飞书知识问答
+
+2024 底–2025 · 第四阶段：从“只动嘴”到“能动手”（工具连接与自主执行）
+├── 07. Tool、Function Calling 与 MCP 统一接口 → 开放标准：Model Context Protocol（AI 的 USB-C）
+└── 08. Agent（智能体）、Workflows 与 CLI      → 代表产品：Claude Code、Gemini CLI、桌面智能体
+
+2025–2026 · 第五阶段：团队复用与安全驾驭（从个人试用到组织落地）
+├── 09. Agent Skill（领域技能包）与渐进式披露  → 可复用 SOP 技能书，团队一键共享
+└── 10. Harness（驾驭工程 / 马具）与定时自动化 → 代表产品：腾讯 WorkBuddy、Claude Cowork
 ```
 
 ---
 
-## 二、以“汽车后市场与维修领域研究”为主线的 10 项核心能力详讲
+## 二、按时间线逐个讲透 10 个核心概念（附无人配送车研究事例）
 
-### 01. LLM（大语言模型）与 Token（词元）
+### 01. LLM（大语言模型）与 Token（词元）｜2022.11 起
 
-- **底层原理（通俗版）**：
-  - **LLM** 是通过阅读海量公开书籍、网页、论文与代码训练出来的“概率语言大脑”（参考 Chip Huyen《[AI Engineering](https://www.oreilly.com/library/view/ai-engineering/9781098166298/)》基础模型章节）。
-  - 它并不像传统数据库那样“精准检索存好的答案”，而是把输入文本切分成最小单元 **Token（词元）**，每个 Token 映射为一个数字编号（Token ID），随后通过计算概率分布，逐个预测“下一个最合理的 Token 应该是什么”，像高阶词语接龙一样拼出回答。
+- **代表工具**：ChatGPT（GPT-3.5 / GPT-4）、文心一言、通义千问。
+- **通俗原理**：
+  - **LLM** 是读过海量公开书籍、网页、论文和代码后训练出的“概率语言大脑”（参考 Chip Huyen《[AI Engineering](https://www.oreilly.com/library/view/ai-engineering/9781098166298/)》）。它并不像数据库那样“去仓库翻一条存好的标准答案”，而是把你输入的文字切分成最小处理单位 **Token（词元）**，算出每个词元的概率分布，再像高阶词语接龙一样逐字续写。
+  - **中文换算**：大约 **1 个汉字 ≈ 1–2 个 Token**，1 个常用英文词 ≈ 1.3 个 Token。一份 5,000 字的调研简报约占 7,000–9,000 Token；多轮对话每追问一次，软件都会把历史记录重新算一遍 Token，因此对话越长消耗越快。
 - **为什么会产生“幻觉（Hallucination）”？**
-  - 正因为大模型本质是在“根据概率续写看起来最合理的文字”，当遇到它没学过的数据（例如某地 2026 年最新政策或机构内部访谈数字）时，它可能会顺着语气流畅地“编造”出一个看似逼真的数字。这也是后续必须引入联网搜索、RAG 和人工复核的根本原因。
-- **日常使用换算**：
-  - 中文环境下大致 **1 个汉字 ≈ 1–2 个 Token**，英文大致 1 个常用词 ≈ 1.3 个 Token。
-  - 一份 5,000 字的调研简报约占 7,000–9,000 Token；把大体积 PDF 塞进对话框反复追问 10 轮，每一轮都会重新计算全部历史 Token，额度与积分会迅速消耗。
-- **汽车后市场案例起点**：
-  - 随口问“新能源汽车后市场与维修领域有什么趋势？”，纯大模型只能给出“保有量增长、三电维修上升、传统门店转型”等百科式笼统结论，无法直接用于研究报告。
+  - 当大模型遇到它没读过的信息（如今年刚发布的地方路权细则、本机构内部未公开的试点车数）时，它会顺着流畅的语气凭概率“编造”出一个听起来很像真的数字。
+- **无人配送车事例（立项初探）**：
+  - *直接问纯大模型*：“我们要做一个《XX市无人配送车规模化应用路径研究及试点示范项目》，请告诉我 XX 市目前有多少辆无人配送车、核心痛点是什么。”
+  - *结果与局限*：模型会给出“降低末端人力成本、法规尚待完善”等放之四海而皆准的百科套话，甚至顺口编出某年份的车辆总数——因为纯大模型既看不到你的项目需求书，也不知道当地最新动态。
 
 ---
 
-### 02. Prompt（提示词）与 Prompt Engineering（提示词工程）
+### 02. Prompt（提示词）与 Prompt Engineering（提示词工程）｜2023 年普及
 
-- **核心定义**：
-  - 给 AI 下达的任务说明书就是 **Prompt**。参考 OpenAI《[A Practical Guide to Building AI Agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/)》中关于 Instructions（指令设计）的建议：好的指令应当清晰无歧义，像给同事写的标准操作指南，必要时采用编号清单。
+- **核心定义**：给 AI 下达的任务说明书就是 **Prompt**。同样一个大模型，问法不同，产出质量天差地别（参考 OpenAI《[A Practical Guide to Building AI Agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/)》中关于 Instructions 的工程建议）。
 - **两层指令结构**：
-  1. **System Prompt（系统提示词 = 角色、风格与红线）**：设定 AI 的长期人设与底线（如豆包/ChatGPT 的“自定义指令”、WorkBuddy 的“助理/专家设定”）。
-     - *研究场景示例*：“你是新能源汽车产业研究员，语言客观平实，不使用夸张形容词；所有结论须严格区分事实与推论，未查到的数据直接说明，严禁编造。”
-  2. **User Prompt（用户提示词 = 本次具体任务）**：建议包含 **4 要素**：① 背景与受众、② 分析维度、③ 输出格式（表格/要点/大纲）、④ 长度与排除范围。
-     - *对比效果*：从“帮我写一份新能源车维修调研提纲”（泛泛而谈）升级为“从①三电技术与资质门槛、②独立售后门店转型难点、③配件授权与维修成本三个维度，列一份 500 字以内面向维修厂负责人的访谈提纲”，产出立即可用。
+  1. **System Prompt（系统提示词 = 长期角色、文风与红线）**：相当于给助手立的长期规矩（如各平台的“自定义指令”或“智能体设定”）。
+     - *示例*：“你是城市智能交通与末端物流研究员，语言客观平实，不使用夸张形容词；严格区分事实与推论，缺乏依据的数据必须注明‘待核实’，严禁编造。”
+  2. **User Prompt（用户提示词 = 本次具体任务四要素）**：明确写出 **① 背景与受众、② 分析维度、③ 输出格式、④ 字数与边界**。
+- **无人配送车事例（起草调研提纲）**：
+  - *反例（一句话提问）*：“帮我写一份无人配送车企业调研提纲。” → 产出笼统的 10 个泛泛问题，拿去访谈抓不住重点。
+  - *正例（四要素结构化指令）*：“面向 XX 市准备参与试点示范的无人配送车运营企业负责人，请从①道路通行编码与上牌门槛、②单车日均配送单量与人力替代测算、③园区/社区进门阻力与安全员配置三个维度，列一份 500 字以内、按表格输出（含‘核心问题 + 期望拿到的量化数据’两列）的半结构化访谈提纲。” → 产出可直接用于一线调研。
 
 ---
 
-### 03. 深度思考（Deep Thinking / Reasoning · 思维链）
+### 03. Context（上下文）、Context Window（记忆容量）、对话压缩与 Memory｜2023–2024
 
-- **通俗类比**：
-  - 普通对话模式像人的 **“快思考（脱口而出）”**——拿到问题立刻逐字输出，适合简单任务。
-  - **深度思考模式**像人的 **“慢思考（先在草稿纸上反复推演，再写正式答卷）”**——模型在正式回复前，会先生成一段内部推理链（Chain of Thought，思维链），拆解子问题、检验逻辑漏洞、权衡多方因果，想透彻后再输出最终答案。
-- **主流产品对应**：DeepSeek 深度思考、豆包深度思考、Claude Extended Thinking、Gemini Thinking、ChatGPT 推理模式。
-- **汽车后市场案例**：
-  - 提问：“如果要推动独立汽修门店承接过保新能源车三电维修，最难打破的死循环是什么？政策切入点在哪？”
-  - **关闭深度思考**：几秒内给出“设备贵、缺人才，建议加强培训和补贴”等表层口号。
-  - **开启深度思考**：先在思考草稿中交叉推演“主机厂 BMS 加密与配件渠道 → 险企定损倾向 4S 店整包更换 → 独立门店进厂台次不足 → 买检测设备回本周期过长”的负向循环，从而得出更可落地的政策切入点（维修信息公开 + 第三方 SOH 电池检测互认 + 险企模组级维修定损白名单）。
-- **实用开关原则**：
-  - **建议开启**：课题框架设计、政策因果推演、TCO 成本测算逻辑校验、交叉比对多份报告中的口径冲突。
-  - **建议关闭**：改错别字、简单翻译、润色通知（不开响应更快、且不额外消耗推理 Token）。
+- **代表工具**：Kimi（以长文本阅读在国内率先出圈）、Claude（200K–1M）、Google Gemini（标配 1M Token）。
+- **先看清楚“早期短上下文”和“现在长上下文”的实际区别**：
+  - **早期短上下文（2022–2023 初，4K–16K Token，约几千字）**：一整份 50 页政策 PDF 根本塞不进去，只能人工切成十几段轮流贴；聊到七八轮，最开头立的规矩（如“别扯干线重卡”）就被挤出窗口，AI 聊着聊着就“失忆”，也无法把多份外地办法摊在同一张桌上交叉比对。
+  - **现在长上下文（2024–2026，200K–1M Token，约十几万到七八十万汉字）**：一整本需求书 + 3 份外地办法 + 14 份企业访谈纪要，可以一次性全摊在“会议桌”上跨文件核对。
+  - **但“装得下”不等于“随便塞”**：如果在一个窗口里塞满几十轮无关的试错废稿和报错记录，模型对关键细节的注意力仍会被稀释，且每次追问都要重算整张桌子的 Token，既慢又费额度。
+- **对话压缩（Context Compaction）是怎么自动触发的？**
+  - 过去对话撞到上限会直接报错或静默丢掉最早的话；现在的主流长对话工具和桌面 Agent（如 Claude Code、WorkBuddy 等）都在后台内置了**自动压缩**：
+    1. **触发水位线**：软件实时监测当前对话的 Token 占用率，一旦逼近安全阈值（通常是窗口上限的 **75%–85%** 左右），就会**自动触发**（部分工具也支持手动输入 `/compact` 提前压缩）。
+    2. **后台怎么操作**：系统会先暂停你的下一轮输入，把前几十轮冗长的试错、报错日志和废稿浓缩成几百字的**《阶段摘要》**（保留核心目标、已确认的数字与口径、已修改的文件路径和下一步待办），随后把旧记录清出桌面，只留浓缩摘要继续往下聊。
+    3. **局限与建议**：自动压缩虽然能救场，但必然会丢掉一些早期的逐字原话细节；因此**换一个全新子任务时，最好的习惯仍然是直接新开一个干净对话**。
+- **一句话分清三个高频词**：
+  - **Context Window（会议桌）**：管的是“当前这场会”能摊开多少资料，关掉对话就清空；
+  - **对话压缩（整理桌面）**：桌面快满时把一摞草稿纸压成一页备忘录继续开这场会；
+  - **Memory（工位便签）**：跨对话记住你的长期偏好（如“关注无人配送车、写报告喜欢短句”），下次新开窗口不用重新自我介绍。
+- **2026 年主流上下文窗口速查**：
 
----
-
-### 04. Context（上下文）、Context Window（记忆容量）与 Memory（长期记忆）
-
-- **三者精准区分**：
-  - **Context（上下文）**：本次对话窗口里“已经聊过的所有对话 + 手动上传的参考文献 PDF / 历史 PPT”。大模型本身是“无状态”的，每次你发新消息，软件其实是把整段历史打包重新发给大脑。
-  - **Context Window（上下文窗口）**：这张“会议桌”的面积上限。一旦塞入的文献、PPT 和多轮对话超过桌面容量，最早放上去的口径要求就会被挤出桌外（AI 表现为“失忆”）。
-  - **对话压缩（Context Compaction）**：当单次对话聊得太长、桌面快满时，现代 AI 工具会自动（或手动触发“压缩上下文”）把前面几十轮冗长对话总结成一份精炼的阶段备忘录，释放 70% 以上的桌面空间，同时保住关键决策、文件路径与研究口径不被挤掉。
-  - **Memory（长期记忆）**：把多轮对话中反复出现的核心约束（如“聚焦深圳/大湾区”“排除纯燃油车保养”“语言客观平实”）压缩成精炼标签，跨对话长期生效。
-- **2026 年主流模型上下文容量对比**：
-
-| 模型 / 平台（2026 年现状） | 官方标称上下文窗口 | 课题研究中的直观感受 |
+| 平台 / 模型系列 | 官方标称上下文容量 | 课题研究中的直观感受 |
 | :--- | :--- | :--- |
-| **Google Gemini 系列**（[官方文档](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/long-context)） | 标配 **1M（100 万）Token** | 约 60–80 万汉字，可单次放入几十篇参考文献 + 多份汇报 PPT |
-| **Anthropic Claude 系列**（[官方文档](https://platform.claude.com/docs/en/build-with-claude/context-windows)） | **200K – 1M Token**（4.6+ 已正式支持 1M） | 可覆盖数百页合同、访谈记录与完整调研材料 |
-| **国产旗舰模型（DeepSeek / Kimi 等）**（[2026 行业报道](https://intl.cloud.baidu.com/zh/article/8803919)） | 进入 **1M 百万上下文原生时代** | 单次可处理约 300 页长文本，大幅缓解分段截断问题 |
+| **Google Gemini 系列**（[官方文档](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/long-context)） | 标配 **1M（100 万）Token** | 约 60–80 万汉字，可单次放入整套地方政策汇编与多份 PPT |
+| **Anthropic Claude 系列**（[官方文档](https://platform.claude.com/docs/en/build-with-claude/context-windows)） | **200K – 1M Token** | 可覆盖数百页标书、合同与访谈记录 |
+| **国产旗舰模型（DeepSeek / Kimi 等）** | 迈入长上下文原生时代 | 单次可精读上百页行业报告，显著减少分段截断 |
 
-- **两条重要工程常识（来自长上下文实践）**：
-  1. **API 标称容量 ≠ 免费网页版容量**：很多产品的免费网页版实际可用窗口远小于技术参数（可能仅 16K–32K，参考 [2026 上下文实测](https://medium.com/@adi_leviim/the-million-token-context-window-is-an-api-number-free-chatgpt-gets-16k-7c1ac13f0ee2)）。
-  2. **“装得下”不代表“要乱塞”**：塞入 30 万 Token 的单次消耗是 3 万 Token 的 10 倍，且无关噪音过多会分散注意力（参考 [Claude 1M 使用指南](https://www.codegateway.dev/en/blog/claude-1m-context-window-guide)）。**换一个完全无关的新任务时，务必点击“新建对话/新建任务”。**
+  > 实用提醒：API 白皮书标称容量 ≠ 免费网页版实际可用容量，部分免费网页端会更早触发截断或压缩。
+- **无人配送车事例（长文档需求比对）**：
+  - 把项目需求书 PDF 和 3 份外地无人配送管理办法一起拖入长文本窗口，要求 AI 逐条对照提取“对车辆时速、载重、保险与安全员的要求差异”。当对话聊到 30 多轮接近 80% 占用线时，系统自动触发压缩保住核心口径，或由人直接带着已确认的清单新开对话写初稿。
+---
+
+### 04. Web Search（联网搜索）｜2024 年普及
+
+- **代表工具**：Perplexity、ChatGPT Search、豆包联网搜索、Kimi 探索版。
+- **解决什么瓶颈**：纯大模型受限于**知识截止日期（Knowledge Cutoff）**，无法查到今年刚出台的无人配送车路权试点通知、最新上牌规模或企业最新合作动态。
+- **工作机制**：模型先提炼检索关键词 → 检索公开网页 → 读取高相关页面正文 → 综合整理并附上可点击的原始链接。
+- **无人配送车事例（联网调研行业背景）**：
+  - *任务*：开启联网搜索，调研“2025–2026 年国内主要城市（如北京亦庄、深圳坪山/南山、苏州、合肥等）低速无人配送车编码上牌与开放路权最新进展”。
+  - *人工核查红线*：联网搜出的报道常存在统计口径重叠（例如把用车企业披露的车数与运营企业披露的车数直接相加），或把“征求意见稿”当成“已正式生效政策”。关键数字与生效日期务必点开来源链接做二次确认。
 
 ---
 
-### 05. Web Search（联网搜索 · 获取实时网络数据）
+### 05. 深度思考（Deep Thinking / Reasoning · 思维链）｜2024 下半年–2025 初
 
-- **为什么需要联网？**
-  - 纯大模型受限于**知识截止日期（Knowledge Cutoff）**，无法得知今年刚发布的新能源售后政策、最新保有量统计或近期企业动态。
-- **工作机制**：
-  - 开启联网搜索后，AI 会先提炼搜索关键词 → 检索公开网页 → 抓取并阅读权威页面正文 → 汇总结论并附上可点击的来源链接。
-- **研究场景提醒**：
-  - 涉及“今年最新数据、政策原文、企业最新公告”时，务必确认界面“联网搜索”已开启；生成结论后，关键数字务必点开原文链接做二次核验。
-
----
-
-### 06. RAG（检索增强生成 / 机构内部知识库）
-
-- **为什么联网还不够？**
-  - 互联网搜不到机构内部积累的历年调研报告、企业一手访谈纪要、历史课题汇报 PPT 和内部规章制度。每次手动筛选上传又非常繁琐。
-- **RAG 的四步“开卷考试”机制**（参考 Chip Huyen《[AI Engineering](https://www.oreilly.com/library/view/ai-engineering/9781098166298/ch06.html)》第 6 章 RAG and Agents）：
-  1. **切片入库（Chunking & Indexing）**：把几百份内部 PDF、Word、PPT 自动切成语义连贯的段落片段存入知识库。
-  2. **语义检索（Retrieval）**：当你问“2024 与 2025 年访谈的深圳维修厂痛点有什么变化”时，系统按语义（而不仅是字面关键词）精准找回最相关的 3–5 个原文片段。
-  3. **上下文增强（Augmentation）**：把检索到的原文片段拼接到你的问题旁边。
-  4. **有据生成（Generation）**：大模型照着内部原文作答，并标明出处（如《2025调研报告 P14》），大幅抑制幻觉。
-- **常用办公产品**：腾讯 ima 知识库、腾讯乐享知识库、Google NotebookLM、飞书知识问答。
+- **代表工具**：DeepSeek-R1（2025 年初引爆全民体验）、OpenAI o1 / o3、Claude Extended Thinking、Gemini Thinking、豆包深度思考。
+- **通俗类比**：
+  - **普通模式（快思考）**：拿到问题立刻逐字吐答案，适合翻译、改错别字和简单润色。
+  - **深度思考（慢思考）**：正式作答前，先在内部“草稿纸”上展开一段推理链（Chain of Thought），拆解子问题、检查计算漏洞、推演多方因果，想透后再交正式答卷。
+- **无人配送车事例（商业闭环与政策切入点推演）**：
+  - *提问*：“在 XX 市推动无人配送车从 10 辆小范围测试走向 100 辆以上规模化运营，最难打破的商业死循环是什么？政府试点政策应该切在哪个环节？”
+  - *关闭深度思考*：几秒给出“成本高、法规不完善、建议加大财政补贴”等表层口号。
+  - *开启深度思考*：先在草稿纸推演“路权片段化导致无法跨区串点 → 单车日均单量上不去 → 单票摊销成本打不过传统三轮车 → 快递网点不愿规模采购 → 规模不够又摊不薄远程安全员与运维成本”的负向循环，从而推出更落地的政策切入点（连片开放非机动车道/园区微循环路权 + 允许“一对多”远程安全员配比试点 + 明确商业险与事故定责标准）。
+- **实用开关原则**：框架设计、经济测算校验、政策因果推演时**打开**；改病句、写通知时**关闭**（更快且省额度）。
 
 ---
 
-### 07. Tool（外部工具）、Function Calling 与 MCP（以 `ev-diagnosis-mcp` 为例）
+### 06. RAG（检索增强生成 / 机构内部知识库）｜2024–2025 普及
 
-- **Function Calling 与 MCP 的本质区别**：
-  - **Function Calling（函数调用）**：解决的是**“模型怎么喊工具”**——程序先告诉模型有哪些工具可用，模型判断需要查数据时，输出一段约定格式的结构化调用指令，程序执行完把结果还给模型。
-  - **MCP（Model Context Protocol，模型上下文协议）**：解决的是**“所有外部工具怎么用统一标准接入”**。由 Anthropic 开源（参考 [MCP 官方简介](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro) 与 [架构概览](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture)），相当于 AI 界的 **USB-C 接口**。一个标准 MCP Server 可以向 AI 客户端暴露三类核心能力：
-    - **Tools（可执行工具）**：查询数据库、调用诊断接口、读写文件等动作；
-    - **Resources（数据资源）**：提供只读上下文数据（文档内容、数据库记录）；
-    - **Prompts（模板）**：预设好的标准化交互模板。
-- **行业真实案例：[Ev Diagnosis MCP Server（`ev-diagnosis-mcp`）](https://mcpservers.org/servers/1ouxilisi/ev-diagnosis-mcp)**
-  - **解决痛点**：通用大模型在面对具体新能源汽车三电故障码时，极易混淆病因或编造维修报价。
-  - **核心能力**：一款开源的新能源汽车维修诊断 MCP 服务，内置中文维修专业数据，支持 **① 故障码查询**、**② 按可能性排序的结构化病因诊断**、**③ 维修费用等级评估**。
-  - **接入方式**：在支持 MCP 的客户端（如 WorkBuddy 连接器、Claude 等）中填入标准配置（`npx -y ev-diagnosis-mcp`），即可让 AI 在写研究报告时直接查证典型故障案例（如高压绝缘故障码 `P0AA6` 的排查排序与费用等级跨度）。
-
----
-
-### 08. Agent（智能体）、Workflows 与 CLI（命令行通道）
-
-- **核心定义与工程原则**：
-  - OpenAI《[A Practical Guide to Building AI Agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/)》将 Agent 拆解为三大基石：**Model（推理大脑）+ Tools（外部工具）+ Instructions（规则与护栏）**。
-  - Anthropic《[Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)》特别强调区分两类系统：
-    - **Workflows（固定工作流）**：步骤预先定死，适合路径清晰、重复度高的流程（更稳、更省钱）。
-    - **Agents（自主智能体）**：步骤无法提前写死，由模型根据中间结果动态决定下一步调用什么工具、是否需要重试（适合开放式复杂研究任务）。
-  - **黄金选型原则**：*Start simple, add complexity only when needed*（从简单提示词起步，只有简单方案搞不定时，再升级为多步骤 Agent）。
-- **CLI（命令行界面）在其中的角色**：
-  - 对人来说点鼠标直观，但对 AI 来说，通过命令行（CLI）批量读取几十份本地文献、清洗 Excel 表格、转换文件格式、运行 Python 统计脚本，比模拟点击界面快十倍且稳定得多（代表工具如 [Claude Code](https://code.claude.com/docs/zh-CN/overview)、[Gemini CLI](https://docs.cloud.google.com/gemini/docs/codeassist/gemini-cli?hl=zh-cn)）。
-  - 非计算机专业同事无需自己敲命令——像 **WorkBuddy** 这类桌面工作台已将 CLI 封装在后台，只需在中文界面用自然语言派活。
+- **代表工具**：Google NotebookLM、腾讯 ima 知识库、飞书知识问答、腾讯乐享知识库。
+- **为什么联网还不够？**：公开互联网搜不到单位内部沉淀的历年调研报告、企业一线访谈纪要、历史汇报 PPT 和内部规范；每次手动挑文件上传既麻烦又容易漏。
+- **四步“开卷考试”机制**（参考 Chip Huyen《[AI Engineering](https://www.oreilly.com/library/view/ai-engineering/9781098166298/ch06.html)》第 6 章）：
+  1. **切片入库**：把几百份内部 PDF、Word、PPT 自动切成语义连贯的段落片段并建索引；
+  2. **语义检索**：提问时按语义精准找回最相关的原文片段；
+  3. **上下文增强**：把找回的原文片段拼到问题旁边；
+  4. **有据生成**：大模型照着内部原文作答，并标明出处页码，大幅压低幻觉。
+- **无人配送车事例（查机构历年调研库）**：
+  - 把机构过去两年积累的末端物流调研报告、快递网点访谈纪要导入 NotebookLM 或 ima，提问：“历年访谈中，快递网点和物业最担心的无人配送车安全问题有哪些？请附原文出处。”
+  - *避坑提醒*：知识库一定要做好**“当期项目”与“历史归档”分区隔离**，借历史报告的分析方法，但不要把去年的旧数据误当成本期实绩。
 
 ---
 
-### 09. Agent Skill（领域技能包）与渐进式披露机制
+### 07. Tool（外部工具）、Function Calling 与 MCP（模型上下文协议）｜2024 底–2025
 
-- **Prompt vs. Skill 的精准区别**：
-  - **Prompt** 是一次性话术，像**便签纸**，每次用都得重新粘贴。
-  - **Skill** 是结构化、可复用的能力模块，像一本**岗位 SOP 专业书**（参考 [ChatGPT Skills 构建说明](https://learn.chatgpt.com/docs/build-skills)），包含封面简介、正文操作步骤以及附录模板/脚本。
+- **概念演进（三步看懂）**：
+  1. **Tool 与 Function Calling（函数调用）**：让模型从“只动嘴”变成“能动手”。程序告诉模型有哪些可用工具，模型判断需要查数时发出结构化调用指令，程序查完把结果交回模型。
+  2. **早期痛点（定制 API 孤岛）**：以前每个 AI 软件对接数据库、表格或地图都要各自写一套定制接口，换个软件就得重写。
+  3. **MCP（Model Context Protocol）**：由 Anthropic 开源的统一协议（参考 [MCP 官方简介](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro)），相当于 AI 界的 **USB-C 统一接口**。一个标准 MCP Server 向所有兼容客户端暴露三类能力：**Tools（可执行工具）**、**Resources（只读数据资源）** 与 **Prompts（标准模板）**。
+- **无人配送车事例（零开发挂载高德地图官方 MCP）**：
+  - 规划无人配送车试点线路时，不用自己写接口，直接在 WorkBuddy 里挂载现成的**高德地图官方 MCP（`amap-maps`）**并填入免费高德 API Key。同事用中文问“测算顺丰城南网点到翠湖花园西门、城南雅苑南门的非机动车道距离，顺手查下明天是否有雨”，AI 会通过只读接口调用 `maps_bicycling` 与 `maps_weather` 实时返回精确距离、路线和天气，彻底杜绝拍脑袋估里程。
+
+---
+
+### 08. Agent（智能体）、Workflows 与 CLI（命令行通道）｜2025 年爆发
+
+- **代表工具**：Claude Code、Gemini CLI、腾讯 WorkBuddy、Claude Cowork。
+- **核心公式**：OpenAI《[A Practical Guide to Building AI Agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/)》将 Agent 概括为 **Model（大脑）+ Tools（工具）+ Instructions（规则与护栏）**，加上自主循环执行能力。
+- **区分 Workflows 与 Agents**（参考 Anthropic《[Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)》）：
+  - **Workflows（固定工作流）**：步骤提前定死，适合路径清晰、重复度高的流水线，更稳、更省钱。
+  - **Agents（自主智能体）**：由模型根据中间结果动态决定下一步读什么文件、调什么工具、出错怎么重试，适合开放式复杂研究任务。
+  - **黄金原则**：简单问答能解决的，不要强行上复杂 Agent。
+- **CLI（命令行）为什么重要？**：AI 通过命令行批量读几十份文件、清洗 Excel、跑统计脚本，比模拟人手点鼠标快十倍且稳定得多；非技术同事无需自己敲命令，桌面工作台已把 CLI 封装在中文界面背后。
+- **无人配送车事例（一句话派活出初稿）**：
+  - 将本地《XX市无人配送车试点》文件夹授权给桌面 Agent，要求它“先只读扫描文件夹内 5 份政策与访谈纪要，提炼 3 个核心落地障碍，再结合运行数据表生成一份带图表建议的立项评估初稿，存到输出目录，不改动任何原件”。Agent 自主分步完成读写交付（具体方法学将在第 02 课详细展开）。
+
+---
+
+### 09. Agent Skill（领域技能包）与渐进式披露机制｜2025–2026
+
+- **Prompt vs. Skill 的区别**：
+  - **Prompt** 像一次性的**便签纸**，每次用都要重新翻找复制；
+  - **Skill** 像一本装订好的**岗位 SOP 技能书**（参考 [ChatGPT Skills 说明](https://learn.chatgpt.com/docs/build-skills)），把固定步骤、口径红线、参考模板和校验脚本打包在一起，团队成员可一键复用。
 - **渐进式披露（Progressive Disclosure）三层按需加载**：
-  1. **第 1 层 · 元数据（封面目录）**：平时只加载技能名称与一句话简介，几乎不占上下文。
-  2. **第 2 层 · 指令正文（按需翻开）**：当任务匹配某个技能（或用户手动输入 `/技能名`）时，才读取详细规范与步骤。
-  3. **第 3 层 · 资源附录（执行调取）**：执行到具体环节时，再调用里面的 Word/PPT 模板或脚本。
-- **团队价值**：把中心沉淀的《行业研究简报规范》《政策摘编格式》《企业访谈整理模板》打包成 Skill，既大幅节省 Token，又让团队每位同事一键复用统一标准。
+  1. **第 1 层 · 元数据（书封目录）**：平时只加载技能名称与一句话简介，几乎不占上下文；
+  2. **第 2 层 · 指令正文（按需翻开）**：任务命中该技能时，才读取详细操作步骤；
+  3. **第 3 层 · 模板与脚本（执行调取）**：做到具体环节时再加载 Word/PPT 模板或脚本。
+- **无人配送车事例（沉淀高频研究与宣传 SOP）**：
+  - 把课题组高频重复写的《无人配送试点企业调研报告规范》《示范区进展新闻稿模板》《会议纪要防越权定论规范》封装成 3 个团队 Skill；以后新人接手项目，只需输入 `/调研报告` 或直接派活，即可稳定产出符合机构口径的初稿。
 
 ---
 
-### 10. Harness（驾驭工程 / 马具）与定时自动化任务（Automation）
+### 10. Harness（驾驭工程 / 马具）与定时自动化（Automation）｜2026 年核心议题
 
-- **为什么 2026 年都在讲 Harness？**
-  - 行业核心公式：**Agent = Model（模型大脑）+ Harness（运行外壳）**（参考 [Anthropic 长周期 Agent Harness 研究](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)、[OpenAI Harness Engineering](https://openai.com/index/harness-engineering/) 与 [SSD Nodes 中文解析](https://www.ssdnodes.com/learn/lang/zh-hans/what-is-an-agent-harness)）。
-  - **Harness** 原意是套在马身上的“马具/挽具”。大模型有很强的“马力”，但接管本地文件和外部工具后，能力越大闯祸风险也越大。
-- **Harness 必须管好四件事**（结合 OpenAI 白皮书中的 Guardrails 分级护栏理念）：
-  1. **全面管理上下文与状态**：长任务不断线、不失忆。
-  2. **工具风险分级与高危拦截**：区分低风险只读操作（查资料、读文件）与高风险不可逆操作（删除/覆盖原文件、对外发邮件、支付扣款），高危操作必须弹窗等待人工确认。
-  3. **自动验收任务成果**：生成表格或文档后先自查完整性与格式。
-  4. **报错引导自我修复**：工具调用失败时自动调整策略重试。
-- **终极形态 · 定时自动化任务（Automation）**：
-  - 当“联网抓最新动态 + 查机构知识库 + 调 `ev-diagnosis-mcp` 核对热点故障 + 按研究 Skill 排版”整套流程验证可靠后，即可在桌面工作台（如 WorkBuddy 左侧“自动化 / 定时任务”）设为定时运行：例如**每周一 08:30 自动产出《汽车后市场与维修周度监测简报》存入指定文件夹**，上班后直接人工复核定稿。
+- **先看反面教训（为什么不能“裸奔”全自动）**：
+  - 早期开源自主代理（如社区热议的 OpenClaw 早期裸奔形态）直接放开高权限执行，一旦遇到提示注入或模型理解偏差，就可能发生误删本地目录、错发外部邮件或死循环刷爆额度等事故。
+- **Harness 的本质**：
+  - 行业共识公式：**Agent = Model（模型大脑）+ Harness（驾驭外壳）**（参考 [Anthropic 长周期 Agent Harness 研究](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents) 与 [OpenAI Harness Engineering](https://openai.com/index/harness-engineering/)）。
+  - Harness 原意是套在马身上的“马具”。它负责管好四件事：**① 上下文与长任务状态管理**、**② 目录最小授权与高危操作人工拦截弹窗**、**③ 产物自动验收**、**④ 工具报错引导自修**。
+- **成熟后的定时自动化（Automation）**：
+  - 当“联网抓最新无人配送政策 + 查内部知识库 + 只读拉取本周试点运行数据 + 按周报 Skill 排版”整套流程跑稳后，可在桌面工作台（如 WorkBuddy 左侧“自动化 / 定时任务”）设为**每周一 08:30 自动产出《XX市无人配送车试点监测周报（待审草稿）》**存入指定目录，同事上班后人工复核定稿即可，**严禁无人值守自动对外群发**。
 
 ---
 
-## 三、Web 对话式 vs. Harness 桌面工作台（以免费腾讯 WorkBuddy 为例）
+## 三、Web 对话式 vs. Harness 桌面工作台（以腾讯 WorkBuddy 为例）
 
 | 对比维度 | 传统 Web 对话式（网页聊天） | Harness 桌面工作台（如 [腾讯 WorkBuddy](https://www.workbuddy.cn/)） |
 | :--- | :--- | :--- |
-| **角色定位** | 问答顾问：只能对话，提供文字思路 | 执行同事：自主拆解步骤并交付可验收成品 |
-| **本地文件** | 人工分批上传、复制文字、再手动排版 | 授权指定课题文件夹后，直接批量读取文献/PPT/表格 |
-| **专业扩展** | 局限于网页自带功能 | 支持接入 `ev-diagnosis-mcp`、机构知识库与 Skills 技能包 |
-| **并发与定时** | 单线程逐轮问答；每次手动重来 | 支持多任务并行推进，并可将成熟流程设为定时周报 |
-| **安全边界** | 依赖人工复制粘贴筛选 | 目录级最小授权 + 高危指令自动拦截确认 |
+| **角色定位** | 随身问答顾问：给思路、改文字 | 数字执行同事：进目录读原件、交可验收草稿 |
+| **本地文件** | 手动分批上传、复制文字再排版 | 单目录最小授权，批量读写文献、表格与纪要 |
+| **能力扩展** | 局限于网页自带功能 | 支持接入只读 MCP、机构知识库与团队 Skill |
+| **并发与定时** | 单线程逐轮问答，每次重头来 | 多任务并行，成熟流程可设为定时待审周报 |
+| **安全边界** | 靠人手复制粘贴把关 | 目录隔离 + 高危动作（删除/覆盖/外发）拦截确认 |
 
-### WorkBuddy 免费政策与实战速览
-- **平台支持**：Windows、Mac 及国产系统（统信 UOS、银河麒麟），默认内置“日常办公”模式，零代码门槛（参考 [WorkBuddy 产品介绍](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Product-Guide)）。
-- **免费可用**：提供免费版/体验版。据官方 [订阅政策](https://www.workbuddy.ai/docs/zh/workbuddy/Subscription)，国际站个人 Free 版每月包含 100 积分，新用户注册即赠 250 积分（有效期 14 天），客户端每日有效活跃还可额外获赠 30 积分；国内站同样提供免费体验版（[国内站定价详情](https://www.workbuddy.cn/docs/workbuddy/Pricing)）。
-- **非研发岗位验证**：据官方介绍，WorkBuddy 已成为超 **12,000 名**腾讯员工的常态化办公工作台，广泛覆盖 HR、行政、运营、销售等非技术岗位。
-- **界面三区速记**（参考 [官方快速开始](https://www.workbuddy.ai/docs/zh/workbuddy/Quickstart)）：
-  1. **左侧边栏**：新建多任务、助理/专家设定、技能与连接器（MCP）、自动化定时任务。
-  2. **中间对话区**：用 `@` 引用本地文献/PPT，用 `/` 调用技能，底部设置授权文件夹与模型切换。
-  3. **右侧结果区**：集中展示产物、全部文件、变更记录与实时预览，直接验收。
+### 腾讯 WorkBuddy 快速上手要点
+- **零代码门槛**：支持 Windows、macOS 及国产系统（统信 UOS、银河麒麟），默认提供“日常办公”模式（参考 [WorkBuddy 产品介绍](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Product-Guide)）。
+- **免费体验政策**：提供免费体验版与个人 Free 档位（具体积分与权益以官方最新页面为准：[国际站订阅政策](https://www.workbuddy.ai/docs/zh/workbuddy/Subscription) · [国内站定价](https://www.workbuddy.cn/docs/workbuddy/Pricing)）。
+- **三区界面速记**（参考 [官方快速开始](https://www.workbuddy.ai/docs/zh/workbuddy/Quickstart)）：左侧管理多任务、专家设定、技能/MCP 连接器与定时任务；中间对话区用 `@` 引用文件、`/` 调技能并设置授权目录；右侧集中查看产物、文件变更与实时预览。
+
+---
+
+### 手头不同活儿，平时到底开哪个工具？（速查表）
+
+| 手头要干的活 | 优先开什么工具 | 顺手原因 |
+| :--- | :--- | :--- |
+| **查最新政策 / 行业动态** | 豆包联网 / Kimi / Perplexity | 免费、响应快，直接附可点击核对的来源链接 |
+| **复杂方案推演 / 经济账逻辑** | DeepSeek（开深度思考）/ Gemini Thinking | 先在草稿纸推演多层因果，不容易流于表面口号 |
+| **一次精读几百页 PDF / 外文汇编** | Gemini（1M 长窗口）/ Kimi / NotebookLM | 整套政策与标书一次摊开，跨文件比对带页码出处 |
+| **日常改通知 / 邮件 / 英文润色** | 任意顺手网页版（关深度思考） | 几秒出结果，不需要折腾本地目录和配置 |
+| **多文件写报告 / 洗表画图 / 定时周报** | 桌面工作台（WorkBuddy / Claude Cowork） | 直接读本地项目文件夹、跑 Python 算准数、落盘新文件 |
 
 ---
 
 ## 四、日常研究与办公安全底线（3 条红线）
 
-1. **最小目录授权原则**：每次仅把当前课题用到的**单个独立文件夹**授权给桌面 AI，绝不直接开放整个电脑硬盘、桌面或包含财务、合同、人事资料的目录。
-2. **涉密与隐私信息先脱敏**：未公开的政府内部文稿、合作企业保密数据、具体合同金额与个人身份证号/手机号等敏感信息，严禁直接输入公网模型；如需用 AI 梳理结构，须先脱敏。
-3. **产物必须人工复核把关**：AI 负责把“0 到 70 分”的资料搜集、初稿和定时周报整理做完，但**统计口径、政策原文出处、专业维修参数与对外表述**必须由同事亲自核对确认。
+1. **最小目录授权**：每次仅授权当前课题对应的**单个独立文件夹**，绝不向桌面 AI 开放整个系统盘、桌面或含财务/合同/人事隐私的目录。
+2. **涉密与隐私先脱敏**：未公开政府内部文稿、企业商业机密、具体合同金额与个人手机号/身份证号，严禁直接输入公网模型；需要梳理结构时须先脱敏。
+3. **关键结论必须人工复核**：AI 负责把“0 到 70 分”的检索、清洗与初稿做完，但**政策原文出处、统计口径、经济测算关键公式与对外发布表述**必须由人亲自核对签发。
 
 ---
 
 ## 五、常见问题速答（Q&A）
 
-- **Q1：我完全不会写代码，能装 `ev-diagnosis-mcp` 或用 WorkBuddy 吗？**
-  - 可以。WorkBuddy 默认是“日常办公”中文图形界面；像 `ev-diagnosis-mcp` 这类连接器由技术同事或管理员在“连接器”里一次配置好后，大家在对话框里直接用大白话提问即可调用。
-- **Q2：用了 AI 之后，以前常用的网页版豆包、Kimi、DeepSeek 还要用吗？**
-  - 要用。随手查概念、改一段措辞、头脑风暴，网页聊天最快；碰到多份本地文献/PPT 汇总、数据制表、调 MCP 专业库或每周定时周报，再切换到桌面工作台。
-- **Q3：怎么防止 AI 在写研究报告时“一本正经胡说八道”？**
-  - 记住四件套：**① 开联网搜索**（查最新公开信息）、**② 用 RAG 知识库**（照着机构内部原文答）、**③ 接专业 MCP**（如 `ev-diagnosis-mcp` 查准故障与费用）、**④ 关键数字务必人工点开来源链接核验**。
+- **Q1：我不会写代码，能用桌面 Agent、MCP 或 Skill 吗？**
+  - 可以。WorkBuddy 等桌面工作台提供全中文图形界面；MCP 连接器由管理员或技术同事配置好后，研究和办公同事直接用自然语言提问即可调用。
+- **Q2：有了桌面工作台，网页版 DeepSeek、Kimi、豆包还要用吗？**
+  - 要用。随手查概念、改一段话、头脑风暴用网页版最快；涉及多份本地文件汇总、表格清洗、规则持久化或定时周报，再切到桌面工作台。
+- **Q3：怎么最大程度防止 AI“一本正经胡说八道”？**
+  - 记住四步组合：**① 传原件并限定仅据材料作答**、**② 查新必开联网并点开原文链接**、**③ 查内部资料用分区隔离的 RAG 知识库**、**④ 关键数字与政策日期人工二次复核**。
 
 ---
 
 ## 六、延伸阅读与权威参考书目
 
-1. **Chip Huyen**，《[AI Engineering](https://www.oreilly.com/library/view/ai-engineering/9781098166298/)》（O'Reilly，系统讲解基础模型、提示词、评估方法、RAG 与 Agents 工程实践）
+1. **Chip Huyen**，《[AI Engineering](https://www.oreilly.com/library/view/ai-engineering/9781098166298/)》（O'Reilly，系统讲解基础模型、提示词、评估、RAG 与 Agents）
 2. **Anthropic**，《[Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)》与《[Effective Harnesses for Long-Running Agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)》
 3. **OpenAI**，《[A Practical Guide to Building AI Agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/)》与《[Harness Engineering](https://openai.com/index/harness-engineering/)》
-4. **Model Context Protocol**：[官方文档与架构概览](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro) · [Ev Diagnosis MCP Server](https://mcpservers.org/servers/1ouxilisi/ev-diagnosis-mcp)
-5. **腾讯 WorkBuddy**：[国内官网](https://www.workbuddy.cn/) · [快速开始](https://www.workbuddy.ai/docs/zh/workbuddy/Quickstart) · [免费与订阅政策](https://www.workbuddy.ai/docs/zh/workbuddy/Subscription)
+4. **Model Context Protocol**：[官方文档与架构概览](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro)
+5. **腾讯 WorkBuddy**：[国内官网](https://www.workbuddy.cn/) · [快速开始](https://www.workbuddy.ai/docs/zh/workbuddy/Quickstart) · [订阅政策](https://www.workbuddy.ai/docs/zh/workbuddy/Subscription)

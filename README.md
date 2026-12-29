@@ -1,23 +1,21 @@
 # AI入门很简单
 
-面向非计算机专业人士的体系化 AI 办公与行业研究入门课程官网。不堆砌黑话，通过产品级交互展示页、真实行业研究案例与配套文字讲义，带你从基础对话一步步走向桌面智能体与定时自动化。
+给非计算机专业人士的 AI 办公与研究实战课。纯静态离线网页，不依赖外部 CDN 或字体，双击即可在浏览器打开。
 
-**在线官网主页**：[https://haookun.github.io/AI-ABC/](https://haookun.github.io/AI-ABC/)
+- 在线访问：<https://haookun.github.io/AI-ABC/>
+- 本地预览：直接双击打开 `index.html`
 
-## 课程目录
+> **贯穿演练项目（教学模拟）**：《XX市无人配送车规模化应用路径研究及试点示范项目》，随课程推进展开，学完方法可直接套用到自己的日常工作。
+
+## 课程目录（共 6 课）
 
 | 课次 | 主题 | 状态 | 入口 |
 | :--- | :--- | :--- | :--- |
-| **第 01 课** | 核心能力全景与实战（LLM → 深度思考 → 联网 → RAG → MCP → Agent → Skill → Harness） | 已上线 | [进入第 01 课](https://haookun.github.io/AI-ABC/lessons/01-ai-basics/) · [网页讲义](https://haookun.github.io/AI-ABC/docs/01-handbook.html) · [Markdown 讲义](https://haookun.github.io/AI-ABC/docs/01-handbook.md) |
-| **第 02 课** | 如何使用 Agent：从“聊天提问”到“项目化协同”的方法学 | 已上线 | [进入第 02 课](./lessons/02-agent-workflow/index.html) · [网页讲义](./docs/02-handbook.html) · [Markdown 讲义](./docs/02-handbook.md) |
-| **第 03 课** | 长文档精读与机构知识库（RAG）搭建 | 筹备中 | [见官网首页大纲](https://haookun.github.io/AI-ABC/#curriculum) |
-| **第 04 课** | 深度思考、数据清洗与可视化图表自动化 | 筹备中 | [见官网首页大纲](https://haookun.github.io/AI-ABC/#curriculum) |
-| **第 05 课** | MCP 连接器实战：接入专业诊断与外部数据 | 筹备中 | [见官网首页大纲](https://haookun.github.io/AI-ABC/#curriculum) |
-| **第 06 课** | Agent Skill 技能包编写与团队规范沉淀 | 筹备中 | [见官网首页大纲](https://haookun.github.io/AI-ABC/#curriculum) |
-| **第 07 课** | Harness 安全护栏与每周定时自动化落地 | 筹备中 | [见官网首页大纲](https://haookun.github.io/AI-ABC/#curriculum) |
+| **第 01 课** | 按时间线看懂 AI 核心概念、代表工具与实战 | 已上线 | [交互展示页](./lessons/01-ai-basics/index.html) · [网页讲义](./docs/01-handbook.html) · [Markdown](./docs/01-handbook.md) |
+| **第 02 课** | 用好桌面 Agent：为什么要装本地工作台，怎么项目化协作 | 已上线 | [交互展示页](./lessons/02-agent-workflow/index.html) · [网页讲义](./docs/02-handbook.html) · [Markdown](./docs/02-handbook.md) |
+| **第 03 课** | 用 AI 写好一篇像人写的报告：拆解“AI 味”与文风提取 | 已上线（交互页） | [交互展示页](./lessons/03-writing-and-research/index.html) |
+| **第 04 课** | 不算错数、不做丑图：用 AI 搞定表格、图表和汇报 PPT | 已上线（交互页） | [交互展示页](./lessons/04-excel-chart-ppt/index.html) |
+| **第 05 课** | MCP 连接器实战：安全接入业务系统与外部数据 | 筹备中 | 见首页课程目录 |
+| **第 06 课** | 把常用套路做成 Skill 技能包，再配好定时自动化 | 筹备中 | 见首页课程目录 |
 
-## 本地预览与 GitHub Pages 部署
-
-- **本地预览**：直接双击根目录的 `index.html` 即可在浏览器打开完整官网。
-- **GitHub Pages**：在仓库 `Settings → Pages` 中将 Source 设为 `Deploy from a branch`，Branch 选择 `main` / `/ (root)` 即可发布为公网页面。
-- **协作规范**：后续新增课程请遵循 [AGENTS.md](./AGENTS.md)。
+> 实践是最好的老师，听一万节课不如自己下个软件过来尝尝咸淡。

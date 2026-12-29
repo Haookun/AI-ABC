@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 06 课 · 把常用套路做成 Skill 技能包，再配好定时自动化 | AI入门很简单</title>
+  <meta name="description" content="把反复要写的报告规范与工作流封装成团队共享 Skill 技能包，配上高危操作拦截和每周定时任务，让 AI 定期交出待审周报。" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f6f8fc;
+      --ink: #0f172a;
+      --ink-2: #475569;
+      --muted: #64748b;
+      --border: #e5eaf2;
+      --accent: #056cc1;
+      --accent-soft: #eaf4ff;
+      --accent-line: #b4d8f8;
+      --teal: #3a5f00;
+      --teal-dark: #274100;
+      --teal-soft: #edf7d8;
+      --danger: #c5221f;
+      --danger-soft: #fce8e6;
+      --danger-line: #f5b4ae;
+      --amber: #9a5800;
+      --amber-soft: #fef5e2;
+      --amber-line: #f4d082;
+      --ok: #3a5f00;
+      --ok-soft: #edf7d8;
+      --ok-line: #c6e28e;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 78px; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.76; font-size: 15.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font-family: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid rgba(5, 108, 193, 0.35); outline-offset: 2px; border-radius: 6px; }
+
+    .nav-inner {
+      max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 64px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 16.5px; color: var(--ink); text-decoration: none !important; }
+    .brand img { width: 24px; height: 24px; border-radius: 6px; }
+    .nav-right { display: flex; align-items: center; gap: 14px; font-size: 13.8px; }
+    .nav-right a { color: var(--ink-2); font-weight: 600; }
+
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+    /* 首屏与词云 */
+    .hero { padding: 48px 0 42px; }
+    .hero-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .badge { font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+    .badge.teal { background: var(--teal-soft); color: var(--teal-dark); }
+    .hero h1 { font-size: 35px; line-height: 1.24; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.02em; }
+    .hero-sub { font-size: 15.5px; color: var(--ink-2); max-width: 780px; }
+
+    .cloud-stage {
+      position: relative; width: 100%; height: 244px; margin: 22px 0 24px; border-radius: 28px;
+      background: #eef3f8; overflow: hidden; cursor: crosshair;
+    }
+    .cloud-hint {
+      position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+      background: rgba(17, 24, 39, 0.86); color: #f8fafc; padding: 6px 16px; border-radius: 999px;
+      font-size: 12.2px; font-weight: 500; white-space: nowrap; max-width: 92%;
+      overflow: hidden; text-overflow: ellipsis; pointer-events: none; z-index: 5;
+    }
+    .cloud-word {
+      position: absolute; left: 0; top: 0; padding: 6px 14px; border-radius: 999px;
+      background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.06); color: #334155;
+      font-weight: 600; white-space: nowrap; user-select: none; cursor: pointer; will-change: transform;
+      transition: color 0.18s, background 0.18s, box-shadow 0.18s;
+    }
+    .cloud-word.tier-lg { font-size: 14.8px; color: #111827; }
+    .cloud-word.tier-md { font-size: 13.4px; color: #334155; }
+    .cloud-word.tier-sm { font-size: 12px; color: #64748b; opacity: 0.9; }
+    .cloud-word.near { color: #002c52; background: #d8ecff; opacity: 1; z-index: 3; }
+    .cloud-word:hover { color: #fff; background: #056cc1; z-index: 6; }
+
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; border-radius: 999px; font-size: 14px; font-weight: 600; }
+
+    /* 通用章节 */
+    .sec { padding: 64px 0; }
+    .sec.soft { background: var(--bg-soft); }
+    .sec-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+    .sec-tag { font-size: 12.2px; font-weight: 700; color: #002c52; background: #d8ecff; padding: 4px 13px; border-radius: 999px; }
+    .sec-head h2 { font-size: 24px; font-weight: 700; }
+    .sec-head p { font-size: 14px; color: var(--muted); }
+    .lead { font-size: 15px; color: var(--ink-2); margin-bottom: 18px; max-width: 860px; }
+
+    /* 案例小字背景条 */
+    .case-ctx {
+      margin: 18px 0 12px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(5, 108, 193, 0.06);
+      border-left: 3px solid #056cc1;
+      font-size: 12.8px;
+      color: #3b4758;
+      line-height: 1.65;
+    }
+    .case-ctx strong { color: #056cc1; font-weight: 700; }
+
+    /* 01 三级演进卡片 */
+    .tri-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .tri-card { background: #f6f8fb; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px; }
+    .tri-card.hi { background: #eaf4ff; }
+    .tri-k { font-size: 11.8px; font-weight: 700; color: #056cc1; }
+    .tri-card h3 { font-size: 17px; font-weight: 700; }
+    .tri-card p { font-size: 13.8px; color: var(--ink-2); line-height: 1.68; }
+    .tri-meta { margin-top: auto; padding-top: 10px; border-top: 1px solid rgba(15, 23, 42, 0.07); font-size: 12.6px; color: var(--muted); }
+
+    /* 仿真窗口 */
+    .sim-win { background: #fff; border: 1px solid rgba(15, 23, 42, 0.09); border-radius: 22px; overflow: hidden; }
+    .win-bar {
+      min-height: 46px; background: #f6f8fb; border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+      padding: 9px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .win-bar.dark { background: #141c2b; color: #f1f5f9; border-bottom-color: rgba(255, 255, 255, 0.08); }
+    .win-left { display: flex; align-items: center; gap: 10px; }
+    .dots { display: flex; gap: 6px; }
+    .dots i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+    .dots i:nth-child(1) { background: #ef4444; }
+    .dots i:nth-child(2) { background: #f59e0b; }
+    .dots i:nth-child(3) { background: #22c55e; }
+    .win-model { font-size: 12.8px; font-weight: 700; }
+    .win-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .win-btn {
+      font-size: 12.2px; font-weight: 600; padding: 5px 13px; border-radius: 999px;
+      background: #fff; border: 1px solid rgba(15, 23, 42, 0.12); color: #3b4758;
+    }
+    .win-btn.active { background: #056cc1; color: #fff; border-color: transparent; }
+    .win-foot {
+      padding: 10px 20px; border-top: 1px solid rgba(15, 23, 42, 0.06); background: #f6f8fb;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.6px; color: var(--muted);
+    }
+    .next-btn { background: #056cc1; color: #fff; border: none; padding: 6px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 600; display: none; }
+
+    /* 02 Skill 文件结构预览 */
+    .file-grid { display: grid; grid-template-columns: 230px 1fr; min-height: 310px; }
+    .file-tree { background: #f6f8fb; border-right: 1px solid rgba(15, 23, 42, 0.07); padding: 16px 12px; display: flex; flex-direction: column; gap: 6px; }
+    .tree-dir { font-size: 12px; font-weight: 700; color: var(--muted); padding: 4px 10px; }
+    .tree-btn {
+      text-align: left; padding: 9px 12px; border-radius: 12px; border: none; background: transparent;
+      font-size: 13px; font-weight: 600; color: var(--ink-2); transition: background 0.16s, color 0.16s;
+    }
+    .tree-btn:hover { background: rgba(5, 108, 193, 0.08); color: var(--ink); }
+    .tree-btn.active { background: #d8ecff; color: #002c52; font-weight: 700; }
+    .code-pane {
+      background: #141c2b; color: #e2e8f0; padding: 20px 24px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.8px; line-height: 1.72; overflow-x: auto; white-space: pre-wrap;
+    }
+
+    /* 03 对话区 */
+    .chat-body { padding: 22px 24px; display: flex; flex-direction: column; gap: 18px; }
+    .turn { display: flex; flex-direction: column; gap: 11px; }
+    .turn.hidden { display: none; }
+    .turn-sep { display: flex; align-items: center; gap: 10px; font-size: 11.8px; font-weight: 700; color: var(--muted); }
+    .turn-sep::before, .turn-sep::after { content: ""; flex: 1; height: 1px; background: rgba(15, 23, 42, 0.08); }
+    .turn-sep.good { color: #3a5f00; }
+    .msg { display: flex; gap: 11px; align-items: flex-start; }
+    .msg.user { flex-direction: row-reverse; }
+    .av {
+      width: 30px; height: 30px; border-radius: 999px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;
+    }
+    .msg.user .av { background: #111827; color: #fff; }
+    .msg.ai .av { background: #056cc1; color: #fff; }
+    .bub { max-width: 88%; padding: 13px 17px; border-radius: 18px; font-size: 14.2px; line-height: 1.72; }
+    .msg.user .bub { background: #d8ecff; color: #002c52; border-bottom-right-radius: 4px; }
+    .msg.ai .bub { background: #f6f8fb; color: #111827; border-bottom-left-radius: 4px; }
+    .sk-pill { display: inline-block; padding: 2px 9px; border-radius: 999px; background: #edf7d8; color: #274100; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+    .draft-box {
+      margin-top: 10px; padding: 13px 16px; border-radius: 12px; background: #fff;
+      border: 1px solid rgba(15, 23, 42, 0.08); font-size: 13.4px; line-height: 1.7; color: #334155;
+    }
+    .mark-rev { background: #fef5e2; color: #9a5800; padding: 1px 5px; border-radius: 5px; font-weight: 700; }
+    .note-strip { margin-left: 41px; padding: 9px 14px; border-radius: 10px; font-size: 12.8px; line-height: 1.6; background: var(--ok-soft); color: #274100; }
+
+    /* 04 定时自动化与高危拦截 */
+    .vs-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+    .vs-box { background: #fff; border-radius: 20px; padding: 20px 22px; }
+    .vs-box h3 { font-size: 16.5px; margin-bottom: 8px; }
+    .vs-box ul { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13.8px; color: var(--ink-2); }
+    .cron-body { padding: 20px 24px; display: flex; flex-direction: column; gap: 10px; }
+    .cron-step {
+      padding: 11px 15px; border-radius: 12px; background: #f6f8fb;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13.6px;
+      transition: background 0.2s;
+    }
+    .cron-step.done { background: #edf7d8; color: #274100; }
+    .cron-step.run { background: #d8ecff; color: #002c52; }
+    .cron-step.blocked { background: #fce8e6; color: #7f1d1d; }
+    .cron-badge { font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .guard-card {
+      margin-top: 6px; padding: 14px 18px; border-radius: 14px;
+      background: #fce8e6; border-left: 4px solid #c5221f; font-size: 13.4px; color: #5f1412;
+    }
+    .guard-card strong { color: #9a1b18; }
+
+    /* 05 自检与模板 */
+    .audit-box { background: #f6f8fb; border-radius: 24px; padding: 22px 26px; margin-bottom: 22px; }
+    .audit-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .audit-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .audit-item {
+      display: flex; gap: 10px; align-items: flex-start; padding: 13px 15px; border-radius: 14px;
+      background: #fff; cursor: pointer; font-size: 13.6px;
+    }
+    .audit-item.checked { background: var(--ok-soft); }
+    .audit-item strong { display: block; color: var(--ink); margin-bottom: 2px; }
+    .audit-item span { font-size: 12.6px; color: var(--ink-2); }
+
+    .tpl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .tpl-card { background: #f6f8fb; border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+    .tpl-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .tpl-head h4 { font-size: 14.8px; }
+    .tpl-text {
+      background: #fff; border-radius: 12px; padding: 13px 15px;
+      font-size: 13px; color: var(--ink-2); line-height: 1.68; white-space: pre-line;
+    }
+
+    .next-box {
+      background: #fff; border-radius: 24px; padding: 26px 30px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    }
+    footer { padding: 38px 0 50px; text-align: center; font-size: 13.5px; color: var(--muted); }
+    footer p { margin-bottom: 5px; }
+
+    @media (max-width: 860px) {
+      .tri-grid, .file-grid, .vs-two, .audit-list, .tpl-grid { grid-template-columns: 1fr; }
+      .file-tree { border-right: none; border-bottom: 1px solid rgba(15, 23, 42, 0.07); }
+      .hero h1 { font-size: 27px; }
+      .cloud-stage { height: 220px; }
+      .note-strip { margin-left: 0; }
+      .bub { max-width: 95%; }
+    }
+  </style>
+  <link rel="stylesheet" href="../../assets/google-m3.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../../index.html"><img src="../../favicon.svg" width="24" height="24" alt="" />AI入门很简单</a>
+      <div class="nav-right">
+        <a href="../../index.html">首页</a>
+        <a href="../05-mcp-connectors/index.html">第 05 课</a>
+        <a href="../../docs/06-handbook.html">完整讲义 ↗</a>
+        <a class="nav-pill" href="../../index.html#curriculum">全部 6 门课</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <span class="badge">第 06 课 · 技能封装与定时自动化</span>
+        <span class="badge teal">演练案例：《XX市无人配送车规模化应用路径研究及试点示范项目》</span>
+      </div>
+      <h1>把常用套路做成 Skill 技能包，再配好定时自动化</h1>
+      <p class="hero-sub">
+        前面 5 课已经能把单次任务干得很顺手了。但真正拉开团队效率的，是把每周重复要做的周报、简报、数据体检封装成全员共享的 Skill 技能包，再在安全护栏内设成定时任务——周一早上打开电脑，待审草稿已经躺在文件夹里等你拍板。
+      </p>
+      <div class="cloud-stage" id="cloudStage" aria-label="交互式关键词云图">
+        <div class="cloud-hint" id="cloudHint">✨ 移动鼠标划过词云 · 点击任意关键词直接跳到对应小节</div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn primary" href="#why-skill">先分清 Prompt、AGENTS.md 和 Skill ↓</a>
+        <a class="btn" href="../05-mcp-connectors/index.html">← 回看第 05 课</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 01. 为什么做 Skill ==================== -->
+  <section class="sec" id="why-skill">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">01 / 从个人到团队</span>
+        <h2>别把好用的指令藏在聊天记录里：分清 Prompt、AGENTS.md 与 Skill</h2>
+        <p>一件事每周都要做两三次，就值得装订成一本全组共用的“技能书”</p>
+      </div>
+
+      <p class="lead">
+        很多同事好不容易磨出一条特别顺手的写周报或查表指令，结果存进备忘录，换台电脑找不到，新同事来了还得重新教。把成熟流程做成 Skill，平时只占几十字简介，命中任务时才按需翻开完整步骤和模板。
+      </p>
+
+      <div class="tri-grid">
+        <div class="tri-card">
+          <span class="tri-k">层级 01 · 单次 Prompt</span>
+          <h3>用完即扔的便签纸</h3>
+          <p>适合临时性、一次性的任务，比如“把这段会议通知改短一点”。写完发完就结束了，下次还要靠翻历史记录重新复制。</p>
+          <div class="tri-meta">适用范围：单次临时对话</div>
+        </div>
+        <div class="tri-card">
+          <span class="tri-k">层级 02 · 项目 AGENTS.md</span>
+          <h3>单个课题的专属规矩</h3>
+          <p>放在某个项目根目录里，管的是这个项目的目录分工、术语口径和文风规范。换一个新项目，就要重新写一份。</p>
+          <div class="tri-meta">适用范围：单个课题文件夹</div>
+        </div>
+        <div class="tri-card hi">
+          <span class="tri-k">层级 03 · 团队 Skill 技能包</span>
+          <h3>全单位可复用的岗位 SOP 手册</h3>
+          <p>把步骤、输出模板、自检清单和禁用红线打包成一个文件夹，跨项目通用。新人只要输入 <code>/监测周报</code> 就能产出和老员工一致的格式。</p>
+          <div class="tri-meta">适用范围：跨项目、全团队共享复用</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 02. 真实的 Skill 文件长什么样 ==================== -->
+  <section class="sec soft" id="skill-anatomy">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">02 / 拆开看内部结构</span>
+        <h2>不用写代码：一个好用的 Skill，其实就是 3 份清晰的 Markdown 文档</h2>
+        <p>点左侧文件名，看看课题组封装好的《无人配送试点监测周报》技能包</p>
+      </div>
+
+      <div class="case-ctx">
+        <strong>案例背景（教学模拟）：</strong>课题组每周五都要向示范区办报送《无人配送试点监测周报》。以前由两位同事轮流写，口径和格式经常对不齐；现在把完整套路装进 <code>skills/pilot-weekly-report/</code>，点击左侧文件逐个查看：
+      </div>
+
+      <div class="sim-win">
+        <div class="win-bar dark">
+          <div class="win-left">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span class="win-model">skills/pilot-weekly-report/ · 团队技能包仿真文件浏览</span>
+          </div>
+          <div class="win-right"><span style="font-size:12px;color:#94a3b8;">点左侧切换查看 3 个核心文件</span></div>
+        </div>
+        <div class="file-grid">
+          <div class="file-tree">
+            <div class="tree-dir">📁 pilot-weekly-report/</div>
+            <button type="button" class="tree-btn active" data-sf="skill">📄 SKILL.md（主流程）</button>
+            <button type="button" class="tree-btn" data-sf="tpl">📄 weekly_template.md（模板）</button>
+            <button type="button" class="tree-btn" data-sf="audit">📄 audit_rules.md（自检红线）</button>
+          </div>
+          <div class="code-pane" id="skillFilePane"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 03. 实战演练：新人一句 /监测周报 ==================== -->
+  <section class="sec" id="skill-demo">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">03 / 实战调用演示</span>
+        <h2>封装完之后怎么用？新人输入一句 <code>/监测周报</code>，1 分钟交出待审初稿</h2>
+        <p>AI 自动串联只读 MCP 取数、按模板排版、把需要人拍板的地方标黄提示</p>
+      </div>
+
+      <div class="case-ctx">
+        <strong>案例背景（教学模拟）：</strong>新加入课题组的同事小周第一次负责整理第 20 周《XX市无人配送车试点监测周报》，不熟往期格式，直接在桌面工作台调用团队 Skill：
+      </div>
+
+      <div class="sim-win" data-replayable>
+        <div class="win-bar">
+          <div class="win-left">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span class="win-model">桌面工作台 · 调用团队 Skill 生成周报（同窗 2 轮）</span>
+          </div>
+          <div class="win-right">
+            <button class="win-btn" data-replay>逐步重演 ▶</button>
+          </div>
+        </div>
+        <div class="chat-body">
+          <div class="turn">
+            <div class="turn-sep good">第 1 轮 · 触发 Skill，自动取数并落盘待审初稿</div>
+            <div class="msg user"><div class="av">我</div><div class="bub"><code>/监测周报</code> 生成 2026 年第 20 周（5 月 11 日–15 日）的试点监测周报草稿。</div></div>
+            <div class="msg ai">
+              <div class="av">AI</div>
+              <div class="bub">
+                <span class="sk-pill">✔ 已按需加载技能包：pilot-weekly-report (SKILL.md + 模板 + 自检规则)</span><br>
+                已通过只读 MCP 拉取本周 4 条示范线路数据，并对照本地访谈纪要完成草稿，已存至 <code>04_待交付成品/2026-W20_无人配送试点监测周报_待审.md</code>：
+                <div class="draft-box">
+                  <strong>一、本周运行概况</strong><br>
+                  4 条示范线路有效出勤合计配送 <strong>6,120 单</strong>，整体准点率 <strong>90.2%</strong>（L01 线周二检修停运已按规则剔除，不拉低均值）。<br>
+                  <strong>二、重点异常与原因</strong><br>
+                  B04 科技园西线（84.2%）与 C02 城南社区线（87.6%）低于 90% 红线，晚高峰违停占道（11 次）与两处小区闸机延迟（6 次）占全部接管的 71%。<br>
+                  <strong>三、下周待定事项</strong><br>
+                  <span class="mark-rev">[需人工确认]</span> 城南雅苑与翠湖花园闸机改造协调会，拟定牵头街道与具体时间待项目负责人补填。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="turn">
+            <div class="turn-sep good">第 2 轮 · 人工补充 1 句真实进展，秒出终稿</div>
+            <div class="msg user"><div class="av">我</div><div class="bub">刚确认了：闸机协调会定在下周二下午 14:30，由城南街道办牵头。把这条补进去，另存为 <code>_定稿.md</code>，其余已核对数字不要动。</div></div>
+            <div class="msg ai">
+              <div class="av">AI</div>
+              <div class="bub">已仅更新第 3 节待定事项并另存 <code>04_待交付成品/2026-W20_无人配送试点监测周报_定稿.md</code>（原待审稿保留，所有运行数字零改动，无任何文末免责套话）。</div>
+            </div>
+            <div class="note-strip"><strong>团队收益：</strong>以前新人磨半天还容易写漏口径，现在 2 轮对话 3 分钟就能交出格式统一、数字有出处、待确认项一目了然的周报。</div>
+          </div>
+        </div>
+        <div class="win-foot">
+          <span data-foot-msg>2 轮对话已同窗展示</span>
+          <button class="next-btn" data-next>发送下一轮 ▶</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 04. 定时自动化与安全护栏 ==================== -->
+  <section class="sec soft" id="automation">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">04 / 定时自动化与护栏</span>
+        <h2>把跑稳的 Skill 设成定时任务：自动出草稿，但外发必须由人签字</h2>
+        <p>最舒服的自动化不是“全自动甩手掌柜”，而是“AI 定时做好 80%，人花 3 分钟把关”</p>
+      </div>
+
+      <div class="vs-two">
+        <div class="vs-box">
+          <h3>✅ 适合设成每周定时自动跑的活</h3>
+          <ul>
+            <li>· 每周五 16:00 拉本周只读运行台账，生成《待审周报草稿》存进本地文件夹。</li>
+            <li>· 每周一 08:30 抓取重点城市交通局最新无人配送通告，整理成《政策动态简报》。</li>
+            <li>· 每天下班前扫描新入库调研表，提前吐出一份《异常数据体检单》。</li>
+          </ul>
+        </div>
+        <div class="vs-box">
+          <h3>❌ 绝对不能交给定时任务无人值守的活</h3>
+          <ul>
+            <li>· 自动向主任、客户或外部合作方群发邮件与微信消息。</li>
+            <li>· 自动删除或覆盖原始调研文件、合同和正式台账。</li>
+            <li>· 未经人工复核直接把 AI 生成的数据报告发布到官网或公众号。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="case-ctx">
+        <strong>定时任务仿真演练：</strong>课题组在桌面工作台设定了<strong>每周五 16:00 自动执行 <code>/监测周报</code></strong>。点击右上角按钮，看看后台跑完 3 步并在触碰外发动作时如何被安全护栏拦下：
+      </div>
+
+      <div class="sim-win">
+        <div class="win-bar dark">
+          <div class="win-left">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span class="win-model">Automation · 每周五 16:00《无人配送试点监测周报》定时任务</span>
+          </div>
+          <div class="win-right">
+            <button class="win-btn active" id="btnRunCron">▶ 模拟周五 16:00 自动触发</button>
+          </div>
+        </div>
+        <div class="cron-body" id="cronBody">
+          <div class="cron-step done"><span><strong>步骤 1：</strong>按只读 MCP 拉取本周 4 条示范线路运行台账与异常明细</span><span class="cron-badge">✔ 已完成</span></div>
+          <div class="cron-step done"><span><strong>步骤 2：</strong>加载 <code>pilot-weekly-report</code> 技能包并执行口径自检（剔除停运、无 AI 味）</span><span class="cron-badge">✔ 已完成</span></div>
+          <div class="cron-step done"><span><strong>步骤 3：</strong>将周报存至 <code>04_待交付成品/2026-W20_监测周报_待审.md</code></span><span class="cron-badge">✔ 已落盘</span></div>
+          <div class="cron-step blocked"><span><strong>步骤 4（高危拦截）：</strong>检测到外部邮件群发动作，已按护栏规则挂起，等待人工复核后手动发送</span><span class="cron-badge">🛡 已拦截等待人审</span></div>
+          <div class="guard-card">
+            <strong>安全自动化铁律：</strong>定时任务的终点永远是“落盘待审草稿 + 给你发一条本机提醒”，绝不越过人工签发直接对外输出。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 05. 上线自检与封装指令 ==================== -->
+  <section class="sec" id="skill-check">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">05 / 封装与上线把关</span>
+        <h2>把套路正式分享给团队前核这 4 项 + 3 条封装指令</h2>
+        <p>先自己跑通 2 次，再封装成 Skill 给全组用，最不容易翻车</p>
+      </div>
+
+      <div class="audit-box">
+        <div class="audit-top">
+          <div>
+            <h3 style="font-size:17px;">Skill 与定时任务启用前自检</h3>
+            <p style="font-size:13px;color:#64748b;">确保每个同事都能用得稳、用得放心</p>
+          </div>
+          <span id="sAuditStat" style="font-size:13.5px;font-weight:800;color:#056cc1;">已核对 0 / 4 项</span>
+        </div>
+        <div class="audit-list">
+          <label class="audit-item"><input type="checkbox" class="s-ck" /><div><strong>1. 先人工跑通至少 2 轮再封装</strong><span>确认步骤和口径确实好用，不要把还没验证过的设想直接写成 Skill。</span></div></label>
+          <label class="audit-item"><input type="checkbox" class="s-ck" /><div><strong>2. 技能包里写清禁用词与口径红线</strong><span>把防编数、防免责尾句、防混算空白与 0 写进 <code>audit_rules.md</code>。</span></div></label>
+          <label class="audit-item"><input type="checkbox" class="s-ck" /><div><strong>3. 定时任务只落盘“待审草稿”</strong><span>输出文件名固定带 <code>_待审</code>，严禁覆盖历史定稿或静默对外群发。</span></div></label>
+          <label class="audit-item"><input type="checkbox" class="s-ck" /><div><strong>4. 发现新毛病就随手补一句进 SKILL.md</strong><span>把技能包当活文档，改一次，全团队以后都不再踩同一个坑。</span></div></label>
+        </div>
+      </div>
+
+      <div class="tpl-grid">
+        <div class="tpl-card">
+          <div class="tpl-head"><h4>① 把刚跑顺的对话提炼成 Skill</h4><button class="win-btn" data-copy="st1">复制</button></div>
+          <div class="tpl-text" id="st1">我们刚才这一轮【写周报 / 洗表】的步骤和产出效果我很满意。请帮我把它逆向封装成一个团队可复用的 Skill 技能包，包含：
+1. SKILL.md：写清触发条件、4 步执行顺序与文风要求；
+2. template.md：把刚才定稿的结构抽成带占位符的标准模板；
+3. audit_rules.md：把我们刚才反复纠正的 3 条易错口径写进自检清单。</div>
+        </div>
+        <div class="tpl-card">
+          <div class="tpl-head"><h4>② 给现有 Skill 补防翻车红线</h4><button class="win-btn" data-copy="st2">复制</button></div>
+          <div class="tpl-text" id="st2">请审阅【skills/技能名/SKILL.md】，帮我补齐以下 3 条硬红线并更新文件：
+1. 原始文件区严格只读，新产物统一写入 04_待交付成品/ 且文件名带日期和“_待审”；
+2. 遇到缺数据或口径冲突时标“[需人工确认]”，严禁自行估算补数；
+3. 正文末尾严禁附带“仅供参考、不构成决策依据”等防御性免责尾句。</div>
+        </div>
+        <div class="tpl-card">
+          <div class="tpl-head"><h4>③ 配置安全的每周定时任务</h4><button class="win-btn" data-copy="st3">复制</button></div>
+          <div class="tpl-text" id="st3">请帮我配置一个定时任务：每周五 16:00 自动执行以下流程：
+1. 读取本周本地【01_原始数据/】新增的企业统计表，并调用高德 MCP 查询下周路测天气；
+2. 调用团队技能包【/监测周报】生成监测周报草稿，存入 04_待交付成品/；
+3. 安全边界：仅做本地落盘，绝不自动发送邮件或群消息，完成后提醒我人工复核签发。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec soft">
+    <div class="wrap">
+      <div class="next-box">
+        <div>
+          <h3>全部 6 门实战课已学完，现在就挑手头一个真实小任务上手试试</h3>
+          <p>不用一次把 6 课全用上——先从建一个干净的项目文件夹和写半页 AGENTS.md 开始。</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn" href="../../docs/06-handbook.html">打开第 06 课完整讲义 ↗</a>
+          <a class="btn primary" href="../../index.html">返回课程首页 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>AI入门很简单</strong> · 实践是最好的老师，听一万节课不如自己下个软件过来尝尝咸淡。</p>
+      <p>全部案例与定时任务均为教学模拟 · 离线可用 · <a href="../../index.html">返回课程首页</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      /* 1. Skill 3 文件仿真浏览 */
+      var SKILL_FILES = {
+        skill:
+          '---\n' +
+          'name: pilot-weekly-report\n' +
+          'description: 按课题组口径生成《XX市无人配送车试点监测周报（待审草稿）》，串联只读台账与本地访谈。\n' +
+          '---\n\n' +
+          '# 执行步骤\n' +
+          '1. 读取 01_原始数据/ 中本周从多家试点企业收上来的运行统计表，并调用高德地图 MCP 核对备选小区距离与下周天气预警；\n' +
+          '2. 如出现准点率 < 90% 的线路，自动检索本地 02_内部调研与访谈/ 核对一线反馈；\n' +
+          '3. 严格套用 templates/weekly_template.md 结构撰写，总字数控制在 600 字以内；\n' +
+          '4. 写入 04_待交付成品/YYYY-WXX_无人配送试点监测周报_待审.md（不覆盖旧版）。\n\n' +
+          '# 文风与红线\n' +
+          '- 先给数字和判断，禁用“赋能、抓手、闭环、算一笔账、不是……而是……”；\n' +
+          '- 严禁在文末附带“仅供参考、不构成决策依据”等防御性免责尾句；\n' +
+          '- 缺少牵头人或会议时间的信息一律标 [需人工确认]，禁止编造。',
+        tpl:
+          '# XX市无人配送车试点监测周报（YYYY 年第 XX 周）\n\n' +
+          '## 一、本周运行概况\n' +
+          '- 有效出勤线路数：{{active_routes}} 条；合计配送：{{total_orders}} 单；\n' +
+          '- 整体准点率：{{avg_punctuality}}（停运线路单独注明，不计入有效均值）。\n\n' +
+          '## 二、低于 90% 红线线路与核心原因\n' +
+          '- {{route_name}}（准点率 {{rate}}）：首要接管原因为 {{top_reason}}（{{count}} 次），\n' +
+          '  与前期访谈记录核对情况：{{interview_match}}。\n\n' +
+          '## 三、下周重点推进与待定事项\n' +
+          '- [需人工确认] 具体对接企业、整改节点与跟进同事。',
+        audit:
+          '# 生成周报前必须自动核对的 4 条红线\n\n' +
+          '1. 【口径核对】停运（日单量 = 0 且备注检修）和网点漏报（空白）必须剔除出准点率分母；\n' +
+          '2. 【溯源核对】每条异常原因后必须写清具体接管次数，禁止写“较多、显著增加”；\n' +
+          '3. 【格式核对】正文用连贯自然段 + 简洁数据点，不堆砌“**维度一：**”套壳；\n' +
+          '4. 【权限核对】只落盘 _待审.md 文件，严禁自动触发外部邮件发送。'
+      };
+      function renderSkillFile(k) {
+        document.querySelectorAll("[data-sf]").forEach(function (b) { b.classList.toggle("active", b.dataset.sf === k); });
+        document.getElementById("skillFilePane").textContent = SKILL_FILES[k];
+      }
+      document.querySelectorAll("[data-sf]").forEach(function (b) {
+        b.addEventListener("click", function () { renderSkillFile(b.dataset.sf); });
+      });
+      renderSkillFile("skill");
+
+      /* 2. 同窗逐步重演 */
+      document.querySelectorAll("[data-replayable]").forEach(function (win) {
+        var turns = Array.prototype.slice.call(win.querySelectorAll(".turn"));
+        var replayBtn = win.querySelector("[data-replay]");
+        var nextBtn = win.querySelector("[data-next]");
+        var footMsg = win.querySelector("[data-foot-msg]");
+        var shown = turns.length;
+        function sync() {
+          turns.forEach(function (t, i) { t.classList.toggle("hidden", i >= shown); });
+          if (shown < turns.length) {
+            nextBtn.style.display = "inline-block";
+            nextBtn.textContent = "发送第 " + (shown + 1) + " 轮 ▶";
+            footMsg.textContent = "正在同窗逐步演练（当前第 " + shown + " / " + turns.length + " 轮）";
+            replayBtn.textContent = "展开全部";
+          } else {
+            nextBtn.style.display = "none";
+            footMsg.textContent = turns.length + " 轮对话已同窗展示";
+            replayBtn.textContent = "逐步重演 ▶";
+          }
+        }
+        replayBtn.addEventListener("click", function () { shown = shown < turns.length ? turns.length : 1; sync(); });
+        nextBtn.addEventListener("click", function () { if (shown < turns.length) { shown++; sync(); } });
+      });
+
+      /* 3. 定时任务 4 步触发动画 */
+      document.getElementById("btnRunCron").addEventListener("click", function () {
+        var steps = document.querySelectorAll("#cronBody .cron-step");
+        steps.forEach(function (s) {
+          s.className = "cron-step";
+          s.querySelector(".cron-badge").textContent = "等待触发…";
+        });
+        steps.forEach(function (s, idx) {
+          setTimeout(function () {
+            s.className = "cron-step run";
+            s.querySelector(".cron-badge").textContent = "执行中…";
+          }, idx * 520);
+          setTimeout(function () {
+            if (idx === 3) {
+              s.className = "cron-step blocked";
+              s.querySelector(".cron-badge").textContent = "🛡 已拦截等待人审";
+            } else {
+              s.className = "cron-step done";
+              s.querySelector(".cron-badge").textContent = idx === 2 ? "✔ 已落盘" : "✔ 已完成";
+            }
+          }, idx * 520 + 380);
+        });
+      });
+
+      /* 4. 自检 & 复制 */
+      var cks = document.querySelectorAll(".s-ck");
+      cks.forEach(function (c) {
+        c.addEventListener("change", function () {
+          var n = 0;
+          cks.forEach(function (x) { x.closest(".audit-item").classList.toggle("checked", x.checked); if (x.checked) n++; });
+          var el = document.getElementById("sAuditStat");
+          el.textContent = n === 4 ? "✅ 4 / 4 已核清，可分享团队使用" : "已核对 " + n + " / 4 项";
+          el.style.color = n === 4 ? "#3a5f00" : "#056cc1";
+        });
+      });
+      document.querySelectorAll("[data-copy]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var txt = document.getElementById(b.dataset.copy).textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () {
+              b.textContent = "已复制 ✔";
+              setTimeout(function () { b.textContent = "复制"; }, 1500);
+            });
+          }
+        });
+      });
+
+      /* 5. 首屏交互词云 */
+      (function () {
+        var stage = document.getElementById("cloudStage");
+        var hint = document.getElementById("cloudHint");
+        if (!stage) return;
+        var defaultHint = "✨ 移动鼠标划过词云 · 点击任意关键词直接跳到对应小节";
+        var terms = [
+          { t: "Skill 技能包", tier: "lg", to: "#why-skill", tip: "把团队高频 SOP 装订成全员共享的技能手册 — 点击看 01 节" },
+          { t: "定时待审周报", tier: "lg", to: "#automation", tip: "每周五自动落盘待审草稿，周一早上人工签发 — 点击看 04 节" },
+          { t: "SKILL.md 结构", tier: "lg", to: "#skill-anatomy", tip: "不用写代码，3 份 Markdown 就能封装一套技能 — 点击看 02 节" },
+          { t: "外发必拦截", tier: "lg", to: "#automation", tip: "定时任务终点是本地草稿，严禁无人值守群发 — 点击看 04 节" },
+          { t: "新人一句 /监测周报", tier: "lg", to: "#skill-demo", tip: "触发技能包自动串联只读 MCP 与模板 — 点击看 03 节" },
+          { t: "跑通 2 次再封装", tier: "lg", to: "#skill-check", tip: "先把流程跑顺再打包给团队，最不容易翻车 — 点击看 05 节" },
+          { t: "Prompt vs Skill", tier: "md", to: "#why-skill", tip: "便签纸、单课题规矩与全团队技能书的分层 — 点击看 01 节" },
+          { t: "audit_rules.md", tier: "md", to: "#skill-anatomy", tip: "把口径红线和禁 AI 味写进自动自检规则 — 点击看 02 节" },
+          { t: "[需人工确认] 标黄", tier: "md", to: "#skill-demo", tip: "缺牵头人或会议时间时主动留白等待人补填 — 点击看 03 节" },
+          { t: "文件名带 _待审", tier: "md", to: "#skill-check", tip: "既不覆盖历史定稿，也防止误发未审草稿 — 点击看 05 节" },
+          { t: "渐进式按需加载", tier: "md", to: "#why-skill", tip: "平时只占几十字简介，命中任务才翻开正文 — 点击看 01 节" },
+          { t: "活文档持续迭代", tier: "sm", to: "#skill-check", tip: "每次纠偏补一句进 SKILL.md，全组永久受益 — 点击看 05 节" },
+          { t: "政策动态定时抓", tier: "sm", to: "#automation", tip: "每周一早上自动汇总重点城市最新通告 — 点击看 04 节" },
+          { t: "3 条封装指令", tier: "sm", to: "#skill-check", tip: "直接复制把对话逆向提炼成 Skill 的指令 — 点击看 05 节" },
+          { t: "0 到 80 分自动跑", tier: "sm", to: "#automation", tip: "AI 干掉机械重复，人把精力留在最后 20% 拍板 — 点击看 04 节" },
+          { t: "不覆盖原定稿", tier: "sm", to: "#skill-demo", tip: "修改后另存 _定稿.md，随时可追溯回退 — 点击看 03 节" }
+        ];
+        var cols = 4, rows = 4, nodes = [];
+        terms.forEach(function (item, idx) {
+          var el = document.createElement("button");
+          el.type = "button"; el.className = "cloud-word tier-" + item.tier; el.textContent = item.t;
+          stage.appendChild(el);
+          var col = idx % cols, row = Math.floor(idx / cols);
+          var baseX = ((col + 0.5) / cols) * 86 + 7 + (((idx * 17) % 7) - 3.5);
+          var baseY = ((row + 0.5) / rows) * 68 + 10 + (((idx * 13) % 7) - 3.5);
+          var depth = item.tier === "lg" ? 1.2 : (item.tier === "md" ? 0.9 : 0.65);
+          el.addEventListener("mouseenter", function () { hint.textContent = item.tip; });
+          el.addEventListener("click", function () { var t = document.querySelector(item.to); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); });
+          nodes.push({ el: el, baseX: baseX, baseY: baseY, x: 0, y: 0, depth: depth, phase: idx * 0.72 });
+        });
+        var mouse = { x: -999, y: -999, nx: 0, ny: 0, inside: false };
+        stage.addEventListener("mousemove", function (e) {
+          var rect = stage.getBoundingClientRect();
+          mouse.x = e.clientX - rect.left; mouse.y = e.clientY - rect.top;
+          mouse.nx = (mouse.x / rect.width - 0.5) * 2; mouse.ny = (mouse.y / rect.height - 0.5) * 2; mouse.inside = true;
+        });
+        stage.addEventListener("mouseleave", function () { mouse.inside = false; mouse.nx = 0; mouse.ny = 0; hint.textContent = defaultHint; });
+        function animate(ts) {
+          var rect = stage.getBoundingClientRect(), t = ts * 0.001;
+          nodes.forEach(function (n) {
+            var homeX = (n.baseX / 100) * rect.width, homeY = (n.baseY / 100) * rect.height;
+            var tx = homeX + Math.sin(t * 0.8 + n.phase) * 6 * n.depth - mouse.nx * 16 * n.depth;
+            var ty = homeY + Math.cos(t * 0.7 + n.phase) * 4.5 * n.depth - mouse.ny * 10 * n.depth;
+            var near = false;
+            if (mouse.inside) {
+              var dx = tx - mouse.x, dy = ty - mouse.y, dist = Math.hypot(dx, dy);
+              if (dist < 130 && dist > 1) { near = true; var p = ((130 - dist) / 130) * 24; tx += (dx / dist) * p; ty += (dy / dist) * p; }
+            }
+            if (n.x === 0 && n.y === 0) { n.x = tx; n.y = ty; }
+            n.x += (tx - n.x) * 0.12; n.y += (ty - n.y) * 0.12;
+            n.el.classList.toggle("near", near);
+            n.el.style.transform = "translate3d(" + (n.x - n.el.offsetWidth / 2) + "px, " + (n.y - n.el.offsetHeight / 2) + "px, 0) scale(" + (near ? 1.07 : 1) + ")";
+          });
+          requestAnimationFrame(animate);
+        }
+        requestAnimationFrame(animate);
+      })();
+    })();
+  </script>
+</body>
+</html>
